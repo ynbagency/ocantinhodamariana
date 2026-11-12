@@ -1,1 +1,6 @@
-@extends('public.layout') @section('title','O Cantinho · Mariana') @section('content')<section class="public-section"><p class="kicker">O CANTINHO</p><h1>Uma casa daqui. Com sabores que vieram de longe.</h1><p class="lead">A história da Mariana e a ligação à Bulgária serão contadas sem inventar factos biográficos que ainda não tenham sido aprovados.</p><div class="story-grid">@foreach($stories as $s)<article class="story-tile">@if($s->media)<img src="{{ $s->media->publicUrl('web') }}" alt="">@endif<div><h3>{{ $s->title }}</h3><p>{{ $s->body }}</p></div></article>@endforeach</div></section>@endsection
+@extends('public.layout') @section('title','O Cantinho · O Cantinho da Mariana') @section('content')
+<section class="section"><div class="wrap">
+<h1 class="page-title narrow">Uma casa de grelhados em Condeixa, com raízes na Bulgária</h1>
+<p class="lead">O branco, o verde e o vermelho que vê na sala e na carta são as cores da bandeira búlgara.</p>
+@if($stories->isNotEmpty())<div class="story-grid">@foreach($stories as $s)<article class="story-tile">@if($s->media)<img src="{{ $s->media->publicUrl('web') }}" alt="" loading="lazy">@endif<div><h3>{{ $s->title }}</h3><p>{{ $s->body }}</p></div></article>@endforeach</div>@endif
+</div></section>@endsection

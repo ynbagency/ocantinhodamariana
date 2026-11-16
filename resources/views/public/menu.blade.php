@@ -5,6 +5,11 @@
 <section class="section tight"><div class="wrap">
 <h1 class="page-title">Grelhados, menus rápidos, cafetaria e bebidas</h1>
 <p class="lead">Os menus de grelhados incluem sopa, bebida e café. Preços com IVA.</p>
+<div class="carta-search" data-carta-search hidden>
+<label for="procurar-carta">Procurar na carta</label>
+<input id="procurar-carta" type="search" placeholder="Ex.: picanha, galão, croissant" autocomplete="off" spellcheck="false">
+<p class="carta-search-empty" data-search-empty hidden>Nada encontrado para “<span></span>”.</p>
+</div>
 @if($publication)
 <div class="narrow" style="margin-top:var(--s-6)"><h2 style="font-size:var(--t-xl)">Pratos do dia</h2>
 @if(collect($publication->payload['items']??[])->contains(fn($item)=>$item['available']??true))
@@ -17,7 +22,11 @@
 <nav class="carta-index" aria-label="Secções da carta"><div class="wrap">@foreach($sections as $c)<a href="#{{ $c->slug ?? 'categoria-'.$c->id }}">{{ $c->name }}</a>@endforeach</div></nav>
 <div class="section patterned"><div class="wrap carta">
 @foreach($sections as $category) @include('public.menu-category',['category'=>$category]) @endforeach
-<p class="carta-footnote">Informação sobre alergénios disponível no restaurante. Para levar, veja a <a class="link" href="/takeaway">lista de takeaway ao quilo</a>.</p>
+<div class="carta-footnote">
+<p><strong>Substâncias alergénicas.</strong> Caro cliente, caso seja alérgico a algum dos seguintes alimentos (ou derivados), por favor contacte um dos nossos funcionários antes de consumir os nossos produtos: cereais, glúten, crustáceos, ovos, peixes, amendoins, soja, leite (incluindo lactose), frutos de casca rija, aipos, mostarda, sementes de sésamo, dióxido de enxofre e sulfitos, tremoço, moluscos.</p>
+<p><strong>Observação.</strong> Nenhum prato, produto ou bebida, incluindo o couvert, pode ser cobrado se não for solicitado pelo cliente ou por este inutilizado.</p>
+<p><strong>Todos os preços incluem o IVA à taxa legal em vigor.</strong> Para levar, veja o <a class="link-red" href="/takeaway">take away ao quilo e os menus take-away</a>.</p>
+</div>
 </div></div>
 @else<div class="section"><p class="wrap muted">A carta permanente ainda não foi disponibilizada.</p></div>@endif
 @endsection

@@ -5,7 +5,7 @@
  if($current==='/hoje')$current='/';
  $tel=!empty($f['phone'])?preg_replace('/\s+/','',$f['phone']):null;
 @endphp
-<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#9C3C26">
+<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#A61E3D">
 <meta name="description" content="Grelhados em {{ $f['locality']??'Condeixa-a-Nova' }}. {{ $f['claim']??'Uma casa daqui. Com sabores que vieram de longe.' }}">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,4 +23,5 @@
 <nav aria-label="Rodapé"><h2>Páginas</h2>@foreach($nav as $href=>$label)<a href="{{ $href }}">{{ $label }}</a>@endforeach</nav>
 </div></footer>
 <nav class="pwa-tabs" aria-label="Atalhos">@foreach(['/'=>'Hoje','/menu'=>'Carta','/takeaway'=>'Takeaway','/contactos'=>'Contactos'] as $href=>$label)<a href="{{ $href }}" @if($current===$href) aria-current="page" @endif>{{ $label }}</a>@endforeach</nav>
+<script src="/site.js" defer></script>
 <script>if("serviceWorker"in navigator){addEventListener("load",()=>navigator.serviceWorker.register("/service-worker.js"))}</script></body></html>

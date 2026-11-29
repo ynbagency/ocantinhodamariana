@@ -24,7 +24,7 @@
   "w": 390,
   "h": 844,
   "implemented": false,
-  "notes": "Ficha: progresso 6/10 em carimbos, histórico do ledger (ganho/resgate/ajuste com autor), acção primária +1 visita. Hoje as acções estão na lista; não há ficha nem histórico visível."
+  "notes": "Ficha: progresso 6/10 em carimbos, histórico do ledger (ganho/resgate/ajuste com autor), ação primária +1 visita. Hoje as ações estão na lista; não há ficha nem histórico visível."
  },
  {
   "file": "fid-criar.html",
@@ -51,7 +51,7 @@
   "w": 390,
   "h": 844,
   "implemented": true,
-  "notes": "Confirmação grande após +1 visita (a acção existe; hoje é só um aviso «Visita registada.»). Anular gera uma reversão no ledger."
+  "notes": "Confirmação grande após +1 visita (a ação existe; hoje é só um aviso «Visita registada.»). Anular gera uma reversão no ledger."
  },
  {
   "file": "fid-qr-expirado.html",
@@ -78,7 +78,7 @@
   "w": 390,
   "h": 844,
   "implemented": true,
-  "notes": "Correcção do saldo (só Admin hoje): ±1–50, motivo obrigatório, não pode deixar saldo negativo, fica na auditoria."
+  "notes": "Correção do saldo (só Admin hoje): ±1–50, motivo obrigatório, não pode deixar saldo negativo, fica na auditoria."
  },
  {
   "file": "fid-recompensas.html",
@@ -87,7 +87,7 @@
   "w": 390,
   "h": 844,
   "implemented": true,
-  "notes": "Lista e criação de recompensas (existe, só Admin cria/activa). Recompensa e custo por aprovar."
+  "notes": "Lista e criação de recompensas (existe, só Admin cria/ativa). Recompensa e custo por aprovar."
  },
  {
   "file": "fid-regras.html",
@@ -132,7 +132,7 @@
   "w": 390,
   "h": 844,
   "implemented": false,
-  "notes": "Lista técnica (Suporte/Admin): online, offline, conteúdo desactualizado, último heartbeat. Hoje o painel só mostra Online/Aviso/Offline."
+  "notes": "Lista técnica (Suporte/Admin): online, offline, conteúdo desatualizado, último heartbeat. Hoje o painel só mostra Online/Aviso/Offline."
  },
  {
   "file": "ecr-detalhe.html",
@@ -141,7 +141,7 @@
   "w": 390,
   "h": 844,
   "implemented": false,
-  "notes": "Heartbeat, versões agente/bundle, disco, rede, temperatura, último restart, playlist. O heartbeat actual só envia versões, sync e erro."
+  "notes": "Heartbeat, versões agente/bundle, disco, rede, temperatura, último restart, playlist. O heartbeat atual só envia versões, sync e erro."
  },
  {
   "file": "ecr-registar.html",
@@ -177,7 +177,7 @@
   "w": 390,
   "h": 844,
   "implemented": false,
-  "notes": "Lista de utilizadores com papel (Admin/Gestor/Operador/Suporte), convite pendente e desactivado. Hoje só existem operator/admin, criados por consola."
+  "notes": "Lista de utilizadores com papel (Admin/Gestor/Operador/Suporte), convite pendente e desativado. Hoje só existem operator/admin, criados por consola."
  },
  {
   "file": "adm-convidar.html",
@@ -258,7 +258,7 @@
   "w": 390,
   "h": 844,
   "implemented": false,
-  "notes": "Avanço de estados Aceite → Em preparação → Pronta → Levantada; uma acção grande por etapa."
+  "notes": "Avanço de estados Aceite → Em preparação → Pronta → Levantada; uma ação grande por etapa."
  },
  {
   "file": "enc-janelas.html",
@@ -276,7 +276,7 @@
   "w": 1280,
   "h": 800,
   "implemented": false,
-  "notes": "Lista pesquisável de clientes com ficha ao lado (visitas, histórico, acções). Hoje a vista é só mobile/lista."
+  "notes": "Lista pesquisável de clientes com ficha ao lado (visitas, histórico, ações). Hoje a vista é só mobile/lista."
  },
  {
   "file": "desk-ecras.html",

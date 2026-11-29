@@ -6,7 +6,7 @@
   "w": 390,
   "h": 844,
   "implemented": true,
-  "notes": "Home final em direcção A (âncora 01-anchors/site-home adaptada). Hierarquia §41: marca + foto, Ver pratos de hoje, Ligar, hoje, carta, take away, história, Bulgária (bloco marcado Não implementado), morada/horário, fidelização. Rodapé com privacidade, termos, cookies e Livro de Reclamações. Verificar também a 1280."
+  "notes": "Home final em direção A (âncora 01-anchors/site-home adaptada). Hierarquia §41: marca + foto, Ver pratos de hoje, Ligar, hoje, carta, take away, história, Bulgária (bloco marcado Não implementado), morada/horário, fidelização. Rodapé com privacidade, termos, cookies e Livro de Reclamações. Verificar também a 1280."
  },
  {
   "file": "hoje-publicado.html",
@@ -15,7 +15,7 @@
   "w": 390,
   "h": 844,
   "implemented": true,
-  "notes": "Rota /hoje (hoje mostra a home). Pratos do dia com leader, Menu do dia 9,50 € e acção Ligar para encomendar. Cada prato liga ao detalhe (prato.html, sem rota)."
+  "notes": "Rota /hoje (hoje mostra a home). Pratos do dia com leader, Menu do dia 9,50 € e ação Ligar para encomendar. Cada prato liga ao detalhe (prato.html, sem rota)."
  },
  {
   "file": "hoje-sem-menu.html",
@@ -60,7 +60,7 @@
   "w": 390,
   "h": 844,
   "implemented": true,
-  "notes": "Pesquisa sem resultados com .empty, «Limpar pesquisa» e Ligar. Implementado como linha de texto «Nada encontrado para …» (site.js); falta a acção de contacto."
+  "notes": "Pesquisa sem resultados com .empty, «Limpar pesquisa» e Ligar. Implementado como linha de texto «Nada encontrado para …» (site.js); falta a ação de contacto."
  },
  {
   "file": "menu-alergenios.html",
@@ -105,7 +105,7 @@
   "w": 390,
   "h": 844,
   "implemented": false,
-  "notes": "Conteúdo editorial (§6 Story/BulgariaContent: categoria, fonte/direitos). Banitsa como destaque; todos os textos .tbd. Sem rota /bulgaria nem item na navegação actual."
+  "notes": "Conteúdo editorial (§6 Story/BulgariaContent: categoria, fonte/direitos). Banitsa como destaque; todos os textos .tbd. Sem rota /bulgaria nem item na navegação atual."
  },
  {
   "file": "takeaway.html",
@@ -123,7 +123,7 @@
   "w": 390,
   "h": 844,
   "implemented": true,
-  "notes": "Rota /contactos existe (morada, Ligar, mapa, horário). O indicador «Aberto agora / fecha às 22h» só existe na home: marcado inline como Não implementado. Mapa placeholder; direcções e e-mail .tbd."
+  "notes": "Rota /contactos existe (morada, Ligar, mapa, horário). O indicador «Aberto agora / fecha às 22h» só existe na home: marcado inline como Não implementado. Mapa placeholder; direções e e-mail .tbd."
  },
  {
   "file": "contactos-fechado.html",

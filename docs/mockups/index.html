@@ -2,7 +2,7 @@
 <title>Mockups Cantinho da Mariana</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-/* Galeria da Fase 2: catálogo de todos os ecrãs (direcção A) com visualizador. Os manifestos de cada pasta alimentam a lista. */
+/* Galeria da Fase 2: catálogo de todos os ecrãs (direção A) com visualizador. Os manifestos de cada pasta alimentam a lista. */
 @font-face{font-family:"Lemon Smash";src:url("assets/fonts/LemonSmash-Regular.otf") format("opentype");font-display:swap}
 @font-face{font-family:"Mona Sans";src:url("assets/fonts/MonaSans-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:"Mona Sans";src:url("assets/fonts/MonaSans-SemiBold.ttf") format("truetype");font-weight:600;font-display:swap}
@@ -93,14 +93,14 @@ footer{color:var(--fg-2);font-size:13px}
 <div class="page">
 <header class="intro">
   <div>
-    <span class="eyebrow">Fase 2 · Direcção A «Casa portuguesa»</span>
+    <span class="eyebrow">Fase 2 · Direção A «Casa portuguesa»</span>
     <h1>O Cantinho da Mariana — todos os ecrãs</h1>
-    <p>Este é o projecto inteiro desenhado na direcção escolhida: site, PWA, backoffice, televisão e Raspberry Pi, redes sociais, impressos e emails, com os estados vazio, erro, offline e sucesso. O selo «Não implementado» indica que o ecrã ainda não existe no código e que o mockup serve também de especificação. O realce amarelo marca conteúdo que ainda está por aprovar.</p>
+    <p>Este é o projecto inteiro desenhado na direção escolhida: site, PWA, backoffice, televisão e Raspberry Pi, redes sociais, impressos e emails, com os estados vazio, erro, offline e sucesso. O selo «Não implementado» indica que o ecrã ainda não existe no código e que o mockup serve também de especificação. O realce amarelo marca conteúdo que ainda está por aprovar.</p>
   </div>
   <div class="ctl">
     <label for="pal-site">Paleta (por escolher)</label>
     <div class="seg" role="group" aria-label="Paleta">
-      <button id="pal-site" type="button" aria-pressed="true" data-pal="site"><i class="sw" style="background:#A61E3D"></i><i class="sw" style="background:#0E7350"></i>Site actual</button>
+      <button id="pal-site" type="button" aria-pressed="true" data-pal="site"><i class="sw" style="background:#A61E3D"></i><i class="sw" style="background:#0E7350"></i>Site atual</button>
       <button id="pal-spec" type="button" aria-pressed="false" data-pal="spec"><i class="sw" style="background:#7A1E1E"></i><i class="sw" style="background:#245B38"></i><i class="sw" style="background:#C46A3A"></i>Especificação</button>
     </div>
   </div>
@@ -136,7 +136,7 @@ footer{color:var(--fg-2);font-size:13px}
   <p>Os mockups expõem escolhas que o código ainda não fez. Ficam aqui reunidas, com os ecrãs onde aparecem.</p>
   <div class="cols">
     <div class="card"><h3>Marca e conteúdo</h3><ul>
-      <li><b>Paleta:</b> a do site actual ou a do MASTER_SPEC. Medido em contraste: na do MASTER_SPEC, a terracota sobre branco dá 3,78:1, o que chega para ícones e títulos grandes mas não para texto corrido.</li>
+      <li><b>Paleta:</b> a do site atual ou a do MASTER_SPEC. Medido em contraste: na do MASTER_SPEC, a terracota sobre branco dá 3,78:1, o que chega para ícones e títulos grandes mas não para texto corrido.</li>
       <li><b>Logótipo:</b> precisa de versão vectorial, de uma versão monocromática para o talão e o vinil, e de uma versão numa só linha para o sinal exterior.</li>
       <li><b>Textos por escrever:</b> história da Mariana, Bulgária à Mesa, textos legais, NIF, e-mail de contacto, redes sociais e domínio do site (de que dependem todos os QR).</li>
       <li><b>Fidelização:</b> que recompensa, quantas visitas, quanto tempo valem e se há limite de uma visita por dia.</li>
@@ -160,15 +160,15 @@ footer{color:var(--fg-2);font-size:13px}
       <li>«Tentar novamente» por canal e publicação manual nas redes (copiar o texto, descarregar a imagem).</li>
       <li>Recortes 4:5 e 9:16 para as redes, e templates sociais gerados.</li>
       <li>Recuperar palavra-passe, autenticação em dois passos, convites, gestão de utilizadores e visualizador da auditoria.</li>
-      <li>Registo de ecrãs com token no backoffice, estado «conteúdo desactualizado», ecrã de comissionamento e fallback do Pi com a marca.</li>
+      <li>Registo de ecrãs com token no backoffice, estado «conteúdo desatualizado», ecrã de comissionamento e fallback do Pi com a marca.</li>
       <li>Envio de e-mail e alertas: hoje nenhum e-mail sai e nenhuma falha avisa ninguém.</li>
     </ul></div>
   </div>
 </section>
 
 <section class="block">
-  <h2>Fase 1 · direcções comparadas</h2>
-  <p>Ficou escolhida a direcção A. As outras duas continuam acessíveis para consulta.</p>
+  <h2>Fase 1 · direções comparadas</h2>
+  <p>Ficou escolhida a direção A. As outras duas continuam acessíveis para consulta.</p>
   <div class="anchors" id="anchors"></div>
 </section>
 
@@ -179,9 +179,9 @@ footer{color:var(--fg-2);font-size:13px}
 (function(){
   var SECTIONS=[
     {dir:'00-fundacoes',name:'Fundações',items:[
-      {file:'paleta.html',title:'Paleta e contraste',group:'Fundações',w:1280,h:1500,implemented:false,notes:'Tokens da paleta activa e rácio de contraste WCAG calculado no navegador para cada par de uso.'},
+      {file:'paleta.html',title:'Paleta e contraste',group:'Fundações',w:1280,h:1500,implemented:false,notes:'Tokens da paleta ativa e rácio de contraste WCAG calculado no navegador para cada par de uso.'},
       {file:'tipografia.html',title:'Tipografia',group:'Fundações',w:1280,h:1700,implemented:false,notes:'Papéis das três famílias e escalas para telemóvel, computador e televisão.'},
-      {file:'componentes.html',title:'Componentes',group:'Fundações',w:1280,h:1800,implemented:false,notes:'Componentes do MASTER_SPEC §38.3 em direcção A (shared/a.css).'}]},
+      {file:'componentes.html',title:'Componentes',group:'Fundações',w:1280,h:1800,implemented:false,notes:'Componentes do MASTER_SPEC §38.3 em direção A (shared/a.css).'}]},
     {dir:'10-site',name:'Site público',m:['manifest.json']},
     {dir:'20-pwa',name:'PWA de cliente',m:['manifest.json']},
     {dir:'30-backoffice',name:'Backoffice',m:['manifest-1.json','manifest-2.json']},
@@ -213,7 +213,7 @@ footer{color:var(--fg-2);font-size:13px}
     var html='<div class="stat"><b>'+all.length+'</b><span>ecrãs e peças</span></div>'+
       '<div class="stat"><b>'+SECTIONS.length+'</b><span>secções</span></div>'+
       '<div class="stat warn"><b>'+ni+'</b><span>ainda não existem no código</span></div>'+
-      '<div class="stat"><b>A</b><span>direcção escolhida · paleta por decidir</span></div>';
+      '<div class="stat"><b>A</b><span>direção escolhida · paleta por decidir</span></div>';
     document.getElementById('stats').innerHTML=html;
   }
   function tree(){

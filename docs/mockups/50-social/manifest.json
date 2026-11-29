@@ -55,12 +55,12 @@
  },
  {
   "file": "aviso.html",
-  "title": "Aviso de fecho excepcional",
+  "title": "Aviso de fecho excecional",
   "group": "Feed 4:5",
   "w": 1080,
   "h": 1350,
   "implemented": false,
-  "notes": "Template opening-hours (§44), variante fecho excepcional. Datas em .tbd; horário habitual real. Lacuna: não há modelo de horário excepcional no produto."
+  "notes": "Template opening-hours (§44), variante fecho excecional. Datas em .tbd; horário habitual real. Lacuna: não há modelo de horário excecional no produto."
  },
  {
   "file": "evento.html",

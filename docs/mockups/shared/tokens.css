@@ -1,6 +1,6 @@
 /* Mockups O Cantinho da Mariana — tokens partilhados.
-   Duas paletas em comparação: data-palette="site" (brand.css actual) e "spec" (MASTER_SPEC §38.2).
-   Direcções: data-dir="a" (Casa), "b" (Contemporânea), "c" (Raízes). Ver docs/mockups/index.html. */
+   Duas paletas em comparação: data-palette="site" (brand.css atual) e "spec" (MASTER_SPEC §38.2).
+   Direções: data-dir="a" (Casa), "b" (Contemporânea), "c" (Raízes). Ver docs/mockups/index.html. */
 @font-face{font-family:"Lemon Smash";src:url("../assets/fonts/LemonSmash-Regular.otf") format("opentype");font-display:block}
 @font-face{font-family:"Mona Sans";src:url("../assets/fonts/MonaSans-Light.ttf") format("truetype");font-weight:300;font-display:block}
 @font-face{font-family:"Mona Sans";src:url("../assets/fonts/MonaSans-Regular.ttf") format("truetype");font-weight:400;font-display:block}
@@ -47,4 +47,4 @@ h1,h2,h3,p{margin:0}
  color-mix(in srgb,var(--warm) 22%,var(--cream));overflow:hidden}
 .ph::after{content:attr(data-label);position:absolute;left:12px;top:10px;font:600 11px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);background:color-mix(in srgb,var(--surface) 85%,transparent);padding:5px 8px;border-radius:4px}
 .tbd{background:color-mix(in srgb,var(--warn) 18%,transparent);border-bottom:1px dashed var(--warn);padding:0 2px}
-.tag-ni{position:fixed;right:8px;top:8px;z-index:999;font:600 11px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;background:#1d1d1d;color:#fff;padding:6px 9px;border-radius:4px;opacity:.85}
+.tag-ni{position:fixed;right:0;top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;z-index:999;font:600 10px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;background:#1d1d1d;color:#fff;padding:9px 4px;border-radius:0 4px 4px 0;opacity:.75;pointer-events:none}

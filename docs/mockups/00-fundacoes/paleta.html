@@ -18,8 +18,8 @@ td .sample{display:inline-flex;align-items:center;min-height:36px;padding:0 12px
 <body>
 <header class="top"><div class="wrap"><img class="logo" src="../assets/logo-ink.png" alt="O Cantinho da Mariana"><span class="eyebrow">Fundações</span></div></header>
 <main class="wrap">
-  <div class="stack"><p class="eyebrow brand">Direcção A · Casa portuguesa</p><h1 class="h1">Paleta e contraste</h1>
-  <p class="lead">As cores desta página são as da paleta activa (<b id="pal"></b>). Troque a paleta na galeria para comparar. O contraste de cada par é calculado no navegador a partir dos tokens, por isso nenhum valor está escrito à mão.</p></div>
+  <div class="stack"><p class="eyebrow brand">Direção A · Casa portuguesa</p><h1 class="h1">Paleta e contraste</h1>
+  <p class="lead">As cores desta página são as da paleta ativa (<b id="pal"></b>). Troque a paleta na galeria para comparar. O contraste de cada par é calculado no navegador a partir dos tokens, por isso nenhum valor está escrito à mão.</p></div>
   <section class="stack"><h2 class="h2">Tokens</h2><div class="sw" id="sw"></div></section>
   <section class="stack"><h2 class="h2">Pares de texto</h2>
     <p class="muted small">Limiares WCAG 2.2 AA: 4,5:1 para texto normal e 3:1 para texto grande (24 px, ou 18,7 px em negrito) e para elementos gráficos.</p>
@@ -34,7 +34,7 @@ function v(n){return n[0]==='#'?n:cs.getPropertyValue('--'+n).trim()}
 function rgb(h){h=h.replace('#','');if(h.length===3)h=h.replace(/./g,'$&$&');return [0,2,4].map(function(i){return parseInt(h.substr(i,2),16)})}
 function L(c){return rgb(c).map(function(x){x/=255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)}).reduce(function(a,x,i){return a+x*[.2126,.7152,.0722][i]},0)}
 function ratio(a,b){var x=L(a),y=L(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
-document.getElementById('pal').textContent=document.documentElement.dataset.palette==='spec'?'MASTER_SPEC':'site actual';
+document.getElementById('pal').textContent=document.documentElement.dataset.palette==='spec'?'MASTER_SPEC':'site atual';
 document.getElementById('sw').innerHTML=T.map(function(t){return '<div class="chip"><i style="background:var(--'+t+')"></i><div><b>--'+t+'</b><code>'+v(t)+'</code></div></div>'}).join('');
 document.getElementById('pairs').innerHTML=P.map(function(p){var r=ratio(v(p[1]),v(p[2]));function m(t){return r>=t?'<span class="pass">✓ passa</span>':'<span class="fail">✕ falha</span>'}
 return '<tr><td>'+p[0]+'<br><small class="muted">'+(p[1][0]==='#'?p[1]:'--'+p[1])+' sobre --'+p[2]+'</small></td><td><span class="sample" style="color:'+v(p[1])+';background:var(--'+p[2]+')">Hoje 9,50 €</span></td><td class="num">'+r.toFixed(2).replace('.',',')+':1</td><td>'+m(4.5)+'</td><td>'+m(3)+'</td></tr>'}).join('');

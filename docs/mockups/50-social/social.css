@@ -1,5 +1,5 @@
-/* 50-social · peças partilhadas dos templates sociais (direcção A «Casa portuguesa»).
-   Cada página define html,body{width;height} exactos. Só tokens: as paletas continuam alternáveis por ?p=site|spec.
+/* 50-social · peças partilhadas dos templates sociais (direção A «Casa portuguesa»).
+   Cada página define html,body{width;height} exatos. Só tokens: as paletas continuam alternáveis por ?p=site|spec.
    Escala de referência a 1080 px de largura: margem 72, título 150, prato 54, corpo 34, rodapé 28. */
 html,body{overflow:hidden}
 body{background:var(--paper)}

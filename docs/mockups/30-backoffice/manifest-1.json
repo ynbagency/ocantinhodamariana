@@ -42,7 +42,7 @@
   "w": 390,
   "h": 844,
   "implemented": true,
-  "notes": "Nada publicado hoje: acção única «Publicar pratos de hoje», atalho «Usar os de ontem», fallback da TV explicado. Existe (dashboard com «Definir pratos de hoje»)."
+  "notes": "Nada publicado hoje: ação única «Publicar pratos de hoje», atalho «Usar os de ontem», fallback da TV explicado. Existe (dashboard com «Definir pratos de hoje»)."
  },
  {
   "file": "inicio-publicado.html",
@@ -69,7 +69,7 @@
   "w": 390,
   "h": 844,
   "implemented": true,
-  "notes": "Falha de canal acima da dobra, com «Tentar novamente» como acção primária (§40). Canais com sucesso não são revertidos. O alerta existe; a repetição por canal não existe (marcada)."
+  "notes": "Falha de canal acima da dobra, com «Tentar novamente» como ação primária (§40). Canais com sucesso não são revertidos. O alerta existe; a repetição por canal não existe (marcada)."
  },
  {
   "file": "pd-editor-vazio.html",
@@ -78,7 +78,7 @@
   "w": 390,
   "h": 844,
   "implemented": true,
-  "notes": "Editor sem pratos: «Usar os de ontem» como acção primária com pré-visualização do que vai ser copiado. Campos sopa, prato 1, prato 2, preço, fotografia (§40). Existe (copy-yesterday). «Adicionar outro prato» (3.º prato) não existe hoje."
+  "notes": "Editor sem pratos: «Usar os de ontem» como ação primária com pré-visualização do que vai ser copiado. Campos sopa, prato 1, prato 2, preço, fotografia (§40). Existe (copy-yesterday). «Adicionar outro prato» (3.º prato) não existe hoje."
  },
  {
   "file": "pd-editor.html",
@@ -96,7 +96,7 @@
   "w": 390,
   "h": 1500,
   "implemented": true,
-  "notes": "Pré-visualização com .seg TV/Site/Social e mini-render de cada canal (os três mostrados para comparação). TV e Site existem (rota preview/{channel}); Social e o recorte para redes não existem (marcado). Acção única «Publicar agora»."
+  "notes": "Pré-visualização com .seg TV/Site/Social e mini-render de cada canal (os três mostrados para comparação). TV e Site existem (rota preview/{channel}); Social e o recorte para redes não existem (marcado). Ação única «Publicar agora»."
  },
  {
   "file": "pd-confirmar.html",
@@ -150,7 +150,7 @@
   "w": 390,
   "h": 844,
   "implemented": true,
-  "notes": "Editar secção com nome, endereço curto (slug), tipo, ícone a escolher dos SVG da marca ou «Sem ícone», nota e activa. Nome/tipo/ordem/activa existem; slug, ícone e nota existem na base de dados mas não no formulário (marcados)."
+  "notes": "Editar secção com nome, endereço curto (slug), tipo, ícone a escolher dos SVG da marca ou «Sem ícone», nota e ativa. Nome/tipo/ordem/ativa existem; slug, ícone e nota existem na base de dados mas não no formulário (marcados)."
  },
  {
   "file": "carta-prato.html",
@@ -168,7 +168,7 @@
   "w": 390,
   "h": 844,
   "implemented": false,
-  "notes": "Confirmação no próprio ecrã (folha inferior, sem diálogo do browser), com alternativa «Ocultar». Não há rota para apagar pratos hoje (só desactivar)."
+  "notes": "Confirmação no próprio ecrã (folha inferior, sem diálogo do browser), com alternativa «Ocultar». Não há rota para apagar pratos hoje (só desativar)."
  },
  {
   "file": "cont-lista.html",
@@ -186,7 +186,7 @@
   "w": 390,
   "h": 1500,
   "implemented": true,
-  "notes": "Editar conteúdo da TV (família, título, etiqueta, texto, fotografia, tempo 8–30 s, peso, início/fim, activo) com mini-render da coluna da TV. Existe; o mini-render e «Frequência» em vez de «Peso» numérico são desenho novo."
+  "notes": "Editar conteúdo da TV (família, título, etiqueta, texto, fotografia, tempo 8–30 s, peso, início/fim, ativo) com mini-render da coluna da TV. Existe; o mini-render e «Frequência» em vez de «Peso» numérico são desenho novo."
  },
  {
   "file": "cont-apagar.html",
@@ -195,7 +195,7 @@
   "w": 390,
   "h": 844,
   "implemented": false,
-  "notes": "Confirmação no ecrã antes de apagar, com alternativa «Desactivar». Apagar existe hoje mas é imediato, sem confirmação."
+  "notes": "Confirmação no ecrã antes de apagar, com alternativa «Desativar». Apagar existe hoje mas é imediato, sem confirmação."
  },
  {
   "file": "promo-lista.html",

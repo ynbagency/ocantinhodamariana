@@ -1,4 +1,4 @@
-/* 40-tv · base comum dos ecrãs de TV e do Raspberry Pi (direcção A «Casa portuguesa»).
+/* 40-tv · base comum dos ecrãs de TV e do Raspberry Pi (direção A «Casa portuguesa»).
    Copiado de 01-anchors/tv.html, blocos [data-dir="a"], e endurecido para o MASTER_SPEC §8/§39:
    canvas fixo 1920×1080, zona segura 48px, todo o texto do painel HOJE ≥ 40px.
    Tudo vem com o prefixo .tv para ganhar a a.css (.dish, .list, .eyebrow) sem !important. */

@@ -32,7 +32,7 @@
 .stage{background:color-mix(in srgb,var(--ink) 40%,var(--paper));border-radius:var(--r-lg);padding:28px 12px 12px}
 
 .auth{max-width:480px;margin-inline:auto;min-height:100vh;padding:40px 16px 32px;display:flex;flex-direction:column;gap:22px}
-.auth .logo{height:48px;width:auto}
+.auth .logo{height:48px;width:auto;align-self:flex-start;object-fit:contain}
 .auth .card{--pad:22px;display:flex;flex-direction:column;gap:16px}
 .auth h1{font:400 40px/1 var(--f-display)}
 .code{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
@@ -41,7 +41,7 @@
 <body>
 <div class="auth">
 <img class="logo" src="../assets/logo-ink.png" alt="O Cantinho da Mariana">
-<div><h1>Bom dia</h1><p class="muted" style="margin-top:8px">Entre para actualizar os pratos e publicar.</p></div>
+<div><h1>Bom dia</h1><p class="muted" style="margin-top:8px">Entre para atualizar os pratos e publicar.</p></div>
 <form class="card" action="inicio-publicado.html">
   
   <div class="field"><label for="em">Email</label><input class="input" id="em" type="email" value="" autocomplete="username"></div>

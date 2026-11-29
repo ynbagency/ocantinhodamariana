@@ -33,7 +33,7 @@
   "w": 390,
   "h": 844,
   "implemented": false,
-  "notes": "Prancha 512 any, 192, Apple 180, 512 maskable com zona segura de 80 %, pré-visualização no ecrã principal e comparação com o ícone actual (existe em public/assets/icons, com texto ilegível em tamanho pequeno)."
+  "notes": "Prancha 512 any, 192, Apple 180, 512 maskable com zona segura de 80 %, pré-visualização no ecrã principal e comparação com o ícone atual (existe em public/assets/icons, com texto ilegível em tamanho pequeno)."
  },
  {
   "file": "offline.html",
@@ -42,7 +42,7 @@
   "w": 390,
   "h": 844,
   "implemented": false,
-  "notes": "Shell offline: últimos pratos em cache com hora, aviso de que a disponibilidade pode ter mudado, telefone (funciona sem dados) e cartão limitado. O service worker actual devolve a página em cache mas sem aviso nem hora."
+  "notes": "Shell offline: últimos pratos em cache com hora, aviso de que a disponibilidade pode ter mudado, telefone (funciona sem dados) e cartão limitado. O service worker atual devolve a página em cache mas sem aviso nem hora."
  },
  {
   "file": "nova-versao.html",
@@ -51,7 +51,7 @@
   "w": 390,
   "h": 844,
   "implemented": false,
-  "notes": "Toast acima da barra de navegação. Hoje o service worker faz skipWaiting e actualiza sozinho, sem aviso: decidir se se mantém automático ou se se pede ao cliente."
+  "notes": "Toast acima da barra de navegação. Hoje o service worker faz skipWaiting e atualiza sozinho, sem aviso: decidir se se mantém automático ou se se pede ao cliente."
  },
  {
   "file": "hoje.html",
@@ -60,7 +60,7 @@
   "w": 390,
   "h": 844,
   "implemented": true,
-  "notes": "Pratos de hoje com estado de publicação, esgotado, menu do dia, telefone como acção principal, horário e convite à fidelização. Conteúdo existe em /hoje; a barra Hoje/Menu/Fidelização/Mais não (hoje: Hoje/Carta/Takeaway/Contactos)."
+  "notes": "Pratos de hoje com estado de publicação, esgotado, menu do dia, telefone como ação principal, horário e convite à fidelização. Conteúdo existe em /hoje; a barra Hoje/Menu/Fidelização/Mais não (hoje: Hoje/Carta/Takeaway/Contactos)."
  },
  {
   "file": "hoje-vazio.html",
@@ -123,7 +123,7 @@
   "w": 390,
   "h": 844,
   "implemented": false,
-  "notes": "6 campos numéricos com autocomplete one-time-code; Entrar fica inactivo até 6 dígitos; reenviar só depois de 30 s."
+  "notes": "6 campos numéricos com autocomplete one-time-code; Entrar fica inativo até 6 dígitos; reenviar só depois de 30 s."
  },
  {
   "file": "entrar-codigo-errado.html",
@@ -141,7 +141,7 @@
   "w": 390,
   "h": 844,
   "implemented": false,
-  "notes": "Direcção A aprovada (âncora pwa-loyalty): QR rotativo «Renova-se em 24 s», selos 6/10. O modelo Customer não tem hoje token de QR; o backoffice marca visitas à mão."
+  "notes": "Direção A aprovada (âncora pwa-loyalty): QR rotativo «Renova-se em 24 s», selos 6/10. O modelo Customer não tem hoje token de QR; o backoffice marca visitas à mão."
  },
  {
   "file": "cartao-offline.html",
@@ -195,7 +195,7 @@
   "w": 390,
   "h": 844,
   "implemented": false,
-  "notes": "Livro de movimentos do cliente (§6): ganho, resgate, correcção e anulação com motivo, nunca só um total."
+  "notes": "Livro de movimentos do cliente (§6): ganho, resgate, correção e anulação com motivo, nunca só um total."
  },
  {
   "file": "historico-vazio.html",
@@ -204,7 +204,7 @@
   "w": 390,
   "h": 844,
   "implemented": false,
-  "notes": "Estado vazio do histórico, com acção para o cartão."
+  "notes": "Estado vazio do histórico, com ação para o cartão."
  },
  {
   "file": "perfil.html",
@@ -240,7 +240,7 @@
   "w": 390,
   "h": 844,
   "implemented": false,
-  "notes": "Horário, ligar, direcções, morada, perfil, encomendas e favoritos (Fase F), sobre, privacidade, Livro de Reclamações e instalar. A informação existe no site (/contactos, /privacidade) mas não este ecrã."
+  "notes": "Horário, ligar, direções, morada, perfil, encomendas e favoritos (Fase F), sobre, privacidade, Livro de Reclamações e instalar. A informação existe no site (/contactos, /privacidade) mas não este ecrã."
  },
  {
   "file": "enc-lista.html",
@@ -294,7 +294,7 @@
   "w": 390,
   "h": 844,
   "implemented": false,
-  "notes": "Estados terminais alternativos de §15 na mesma prancha, cada um com acção de saída (ligar ou refazer). Expirada deixa claro que a encomenda não existe."
+  "notes": "Estados terminais alternativos de §15 na mesma prancha, cada um com ação de saída (ligar ou refazer). Expirada deixa claro que a encomenda não existe."
  },
  {
   "file": "enc-historico.html",

@@ -1,6 +1,6 @@
-# Brief da Fase 2: mockups em direcção A
+# Brief da Fase 2: mockups em direção A
 
-O dono escolheu a **direcção A «Casa portuguesa»**. A paleta continua alternável (`?p=site|spec`), por isso usa **só tokens CSS** e nunca cores da marca escritas à mão.
+O dono escolheu a **direção A «Casa portuguesa»**. A paleta continua alternável (`?p=site|spec`), por isso usa **só tokens CSS** e nunca cores da marca escritas à mão.
 
 ## Esqueleto obrigatório de cada página
 
@@ -34,7 +34,7 @@ O dono escolheu a **direcção A «Casa portuguesa»**. A paleta continua altern
 - **Tipografia:**
   - Títulos em `var(--f-display)` (Lemon Smash).
   - Corpo em `var(--f-body)` (Mona Sans, pesos 300, 400 e 600).
-  - Script (`--f-script`) não se usa na direcção A, excepto se te for pedido.
+  - Script (`--f-script`) não se usa na direção A, excepto se te for pedido.
 - **Uma página HTML por ecrã e estado.** Estados próximos podem ficar na mesma página lado a lado, com `.state-label` por cima de cada um, quando isso tornar a comparação mais clara.
 - Sem JavaScript além de `frame.js`, excepto o mínimo indispensável (por exemplo, desenhar um QR ilustrativo). Sem dependências externas.
 
@@ -58,13 +58,13 @@ O dono escolheu a **direcção A «Casa portuguesa»**. A paleta continua altern
   - NIF, e-mail de contacto, redes sociais.
   - Textos legais.
   - Tempos e capacidades das encomendas.
-- **Português de Portugal** com acentos: «ecrã», «telemóvel», «utilizador», «registo», «actualizar», «fotografia», «Take away». Trata o cliente por «você» na 3.ª pessoa, sem «tu».
+- **Português de Portugal** com acentos: «ecrã», «telemóvel», «utilizador», «registo», «atualizar», «fotografia», «Take away». Trata o cliente por «você» na 3.ª pessoa, sem «tu».
 - **Tom:** caloroso e directo, frases curtas. O operador tem pouco tempo: os rótulos são verbos («Publicar», «Tentar novamente»).
 
 ## Regras de UX do MASTER_SPEC (docs/MASTER_SPEC.md)
 
 - **Alvos e larguras:** alvos táteis de 44 px ou mais; sem scroll horizontal a 390 px.
-- **Backoffice:** mobile-first com uma acção primária por ecrã. Depois de publicar, mostra o estado por canal (TV, Site, Instagram, Facebook) e, em caso de falha, «Tentar novamente» (§7, §40). O operador não vê ecrãs técnicos (§20).
+- **Backoffice:** mobile-first com uma ação primária por ecrã. Depois de publicar, mostra o estado por canal (TV, Site, Instagram, Facebook) e, em caso de falha, «Tentar novamente» (§7, §40). O operador não vê ecrãs técnicos (§20).
 - **Fidelização:** QR **rotativo**, nunca estático (§14, §43).
 - **TV:**
   - Canvas fixo de 1920×1080, com zonas 34/32/34 em três colunas.

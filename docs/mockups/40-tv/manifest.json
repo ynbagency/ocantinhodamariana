@@ -33,7 +33,7 @@
   "w": 1920,
   "h": 1080,
   "implemented": false,
-  "notes": "Takeover excepcional (§8.4/§39): só por instantes e com limite de frequência; texto de exemplo por aprovar. Sem painel HOJE, por isso nunca deve durar mais do que um ciclo curto."
+  "notes": "Takeover excecional (§8.4/§39): só por instantes e com limite de frequência; texto de exemplo por aprovar. Sem painel HOJE, por isso nunca deve durar mais do que um ciclo curto."
  },
  {
   "file": "tv-hoje-sem-sopa.html",
@@ -177,6 +177,6 @@
   "w": 1920,
   "h": 1080,
   "implemented": false,
-  "notes": "Prancha 1920×1080 com 6 fotogramas: crossfade 500–800 ms, Ken Burns ≤ 6 % lento, zonas desfasadas, HOJE estável (só crossfade de conteúdo ao publicar). O renderer actual já faz fade de 0,7 s; Ken Burns e desfasamento não existem."
+  "notes": "Prancha 1920×1080 com 6 fotogramas: crossfade 500–800 ms, Ken Burns ≤ 6 % lento, zonas desfasadas, HOJE estável (só crossfade de conteúdo ao publicar). O renderer atual já faz fade de 0,7 s; Ken Burns e desfasamento não existem."
  }
 ]

@@ -1,4 +1,4 @@
-/* Direcção A · «Casa portuguesa» — componentes partilhados da Fase 2.
+/* Direção A · «Casa portuguesa» — componentes partilhados da Fase 2.
    Escolhida pelo dono a 2026-11-29. Usa os tokens de tokens.css (as duas paletas continuam alternáveis por ?p=site|spec).
    Linguagem: papel (--paper) + cartões brancos (--surface) raio 20, sombra 0 1px 0 --rule; títulos em Lemon Smash;
    corpo Mona Sans; botões em pílula; leaders pontilhados nas listas de pratos; ícones da marca a --warm. */
@@ -133,7 +133,7 @@ section.s{padding-block:64px}
 /* Backoffice em computador (1280) */
 .desk{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
 .side{background:var(--surface);border-right:1px solid var(--rule);padding:20px 14px;display:flex;flex-direction:column;gap:4px}
-.side img{height:38px;margin:0 8px 18px}
+.side img{height:38px;width:auto;align-self:flex-start;margin:0 8px 18px}
 .side a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:var(--r-md);text-decoration:none;color:var(--ink);font:600 15px var(--f-body)}
 .side a .ico{font-size:20px;color:var(--warm)}
 .side a[aria-current]{background:var(--tint);color:var(--brand)}

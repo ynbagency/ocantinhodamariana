@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PWA · Fidelização — recompensa desbloqueada</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>.lcard{position:relative;padding:22px;display:flex;flex-direction:column;gap:16px;overflow:hidden;background:var(--brand);color:var(--on-brand);border-radius:var(--r-lg)}
+.lcard .top2{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.lcard .nm{font:600 18px/1.2 var(--f-body)}
+.lcard .id{font:400 13px var(--f-body);opacity:.85}
+.lcard img{height:40px;filter:brightness(0) invert(1)}
+.qrwrap{align-self:center;background:#fff;padding:14px;display:grid;gap:8px;justify-items:center;border-radius:var(--r-md)}
+canvas.qr{width:188px;height:188px;image-rendering:pixelated}
+.qrwrap small{font:600 12px var(--f-body);color:var(--ink-2);display:flex;align-items:center;gap:6px}
+.qrwrap small::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.explain{font-size:14px;text-align:center}
+.panel{background:var(--surface);border-radius:var(--r-lg);padding:20px;display:grid;gap:16px;box-shadow:0 1px 0 var(--rule)}
+.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.prog{display:flex;justify-content:space-between;align-items:baseline}
+.prog b{font:600 28px var(--f-body);font-variant-numeric:tabular-nums}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.st{aspect-ratio:1;display:grid;place-items:center;border-radius:50%;border:2px dashed var(--rule);color:var(--rule)}
+.st .ico{font-size:26px}
+.st.on{border:0;background:var(--tint);color:var(--brand)}</style></head>
+<body><div class="app has-tabbar">
+<header class="appbar"><h1>Cartão Cantinho</h1><a class="av" href="perfil.html" aria-label="Perfil de Ana M.">AM</a></header><main>
+  <section class="lcard" style="text-align:center;align-items:center">
+    <span class="eyebrow" style="color:var(--on-brand-2)">Cartão completo</span>
+    <h2 class="h2">Tem uma recompensa à sua espera!</h2>
+    <p style="font-size:18px"><span class="tbd">[recompensa por definir]</span></p>
+    <div class="stamps" aria-hidden="true" style="width:100%;--tint:color-mix(in srgb,#fff 90%,transparent)"><span class="st on"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st on"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st on"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st on"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st on"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st on"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st on"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st on"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st on"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st on"><i class="ico" style="--i:url(../assets/sobremesas.svg)"></i></span></div>
+    <p class="small" style="color:var(--on-brand-2)">Válida até <span class="tbd">data por definir</span></p>
+  </section>
+  <a class="btn primary block" href="resgate.html">Usar agora</a>
+  <a class="btn ghost block" href="cartao.html">Guardar para depois</a>
+  <p class="small muted" style="text-align:center">Só a use quando estiver ao balcão: o código de resgate é válido durante pouco tempo.</p>
+</main>
+<nav class="tabbar" aria-label="Navegação">
+  <a href="hoje.html"><i class="ico" style="--i:url(../assets/rapidos.svg)"></i>Hoje</a>
+  <a href="menu.html"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i>Menu</a>
+  <a href="cartao.html" aria-current="page"><i class="ico" style="--i:url(../assets/sobremesas.svg)"></i>Fidelização</a>
+  <a href="mais.html"><i class="ico" style="--i:url(../assets/cafetaria.svg)"></i>Mais</a>
+</nav>
+</div>
+<span class="tag-ni">Não implementado</span>
+</body></html>

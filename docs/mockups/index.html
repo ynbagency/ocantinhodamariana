@@ -1,0 +1,287 @@
+<meta charset="utf-8">
+<title>Mockups Cantinho da Mariana</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Galeria da Fase 2: catálogo de todos os ecrãs (direcção A) com visualizador. Os manifestos de cada pasta alimentam a lista. */
+@font-face{font-family:"Lemon Smash";src:url("assets/fonts/LemonSmash-Regular.otf") format("opentype");font-display:swap}
+@font-face{font-family:"Mona Sans";src:url("assets/fonts/MonaSans-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Mona Sans";src:url("assets/fonts/MonaSans-SemiBold.ttf") format("truetype");font-weight:600;font-display:swap}
+:root{
+ --bg:#F4F2EF; --panel:#FFFFFF; --fg:#231B17; --fg-2:#625750; --rule:#E2DAD3;
+ --accent:#A61E3D; --chip:#EFE7E1; --warn-bg:#F6ECD8; --warn-fg:#7A5210; --ok:#287A45; --sel:#F6E8EB;
+ --f-display:"Lemon Smash",Georgia,serif; --f-body:"Mona Sans",ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+ --bg:#1A1514; --panel:#241E1C; --fg:#F2ECE8; --fg-2:#B4A9A2; --rule:#3A312E;
+ --accent:#E06A84; --chip:#2F2725; --warn-bg:#3A2E18; --warn-fg:#E9C987; --ok:#7CCB98; --sel:#3A2528; color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#1A1514; --panel:#241E1C; --fg:#F2ECE8; --fg-2:#B4A9A2; --rule:#3A312E;
+ --accent:#E06A84; --chip:#2F2725; --warn-bg:#3A2E18; --warn-fg:#E9C987; --ok:#7CCB98; --sel:#3A2528; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font:400 15px/1.5 var(--f-body);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+.page{max-width:1560px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px;display:flex;flex-direction:column;gap:28px}
+header.intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+header.intro h1{font:400 clamp(30px,4vw,48px)/1.1 var(--f-display);text-wrap:balance;margin-top:14px}
+header.intro p{color:var(--fg-2);max-width:72ch;margin-top:10px}
+.eyebrow{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:999px;padding:3px;background:var(--panel)}
+.seg button{border:0;background:transparent;color:var(--fg-2);font:600 13px var(--f-body);min-height:38px;padding:0 14px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+.seg button:focus-visible,.item:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sw{width:12px;height:12px;border-radius:50%;display:inline-block;box-shadow:0 0 0 1px rgba(0,0,0,.15)}
+.ctl{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.ctl label{font:600 11px var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--fg-2)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;min-width:0}
+.stat b{display:block;font:600 26px/1.1 var(--f-body);font-variant-numeric:tabular-nums}
+.stat span{color:var(--fg-2);font-size:13px}
+.stat.warn{background:var(--warn-bg);border-color:transparent}.stat.warn b,.stat.warn span{color:var(--warn-fg)}
+
+.browser{display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px;align-items:start}
+.list{background:var(--panel);border:1px solid var(--rule);border-radius:14px;max-height:calc(100vh - 40px);overflow:auto;position:sticky;top:20px}
+.filter{position:sticky;top:0;background:var(--panel);padding:12px;border-bottom:1px solid var(--rule);z-index:2;display:flex;flex-direction:column;gap:8px}
+.filter input[type=search]{width:100%;min-height:40px;border:1px solid var(--rule);border-radius:10px;padding:0 12px;font:400 14px var(--f-body);background:var(--bg);color:var(--fg)}
+.filter .chk{display:flex;gap:8px;align-items:center;min-height:32px;font-size:13px;color:var(--fg-2)}
+.filter .chk input{width:18px;height:18px;accent-color:var(--accent)}
+details.sec{border-bottom:1px solid var(--rule)}
+details.sec>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;font:600 14px var(--f-body)}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary .n{color:var(--fg-2);font-weight:400;font-size:13px;font-variant-numeric:tabular-nums}
+.grp{font:600 11px/1 var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--fg-2);padding:10px 14px 4px}
+.item{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border:0;background:transparent;color:var(--fg);font:400 14px/1.3 var(--f-body);padding:8px 14px;min-height:36px;cursor:pointer}
+.item:hover{background:var(--chip)}
+.item[aria-current="true"]{background:var(--sel);color:var(--accent);font-weight:600}
+.item .t{flex:1;min-width:0}
+.item .ni{flex:none;font:600 10px/1 var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--warn-fg);background:var(--warn-bg);padding:4px 6px;border-radius:4px}
+.item .ok{flex:none;width:8px;height:8px;border-radius:50%;background:var(--ok)}
+
+.viewer{display:flex;flex-direction:column;gap:12px;min-width:0}
+.vhead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.vhead h2{font:400 30px/1.1 var(--f-display);text-wrap:balance}
+.vhead .meta{color:var(--fg-2);font-size:13px;margin-top:4px}
+.vhead .notes{color:var(--fg-2);max-width:80ch;margin-top:8px;font-size:14px}
+.vctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vctl a{font:600 13px var(--f-body);color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor}
+.stage{position:relative;width:100%;overflow:hidden;border-radius:12px;border:1px solid var(--rule);background:var(--panel);margin-inline:auto}
+.stage.phone{max-width:390px;border-radius:24px}
+.stage iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff}
+.nav2{display:flex;justify-content:space-between;gap:12px}
+.nav2 button{min-height:40px;border:1px solid var(--rule);background:var(--panel);color:var(--fg);border-radius:999px;padding:0 16px;font:600 13px var(--f-body);cursor:pointer}
+
+section.block{display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--rule);padding-top:24px}
+section.block h2{font:400 30px/1.1 var(--f-display)}
+section.block>p{color:var(--fg-2);max-width:80ch}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:12px;padding:16px 18px;min-width:0}
+.card h3{font:600 15px var(--f-body);margin-bottom:8px}
+.card ul{margin:0;padding-left:18px;color:var(--fg-2);font-size:14px;display:flex;flex-direction:column;gap:6px}
+.card b{color:var(--fg)}
+.anchors{display:flex;flex-wrap:wrap;gap:8px}
+.anchors a{font:600 13px var(--f-body);color:var(--fg);text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:8px 14px;background:var(--panel)}
+footer{color:var(--fg-2);font-size:13px}
+@media (max-width:980px){
+ header.intro{grid-template-columns:1fr}.ctl{align-items:flex-start}
+ .browser{grid-template-columns:1fr}
+ .list{position:static;max-height:60vh}
+ .stats,.cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px){.stats,.cols{grid-template-columns:1fr}}
+</style>
+
+<div class="page">
+<header class="intro">
+  <div>
+    <span class="eyebrow">Fase 2 · Direcção A «Casa portuguesa»</span>
+    <h1>O Cantinho da Mariana — todos os ecrãs</h1>
+    <p>Este é o projecto inteiro desenhado na direcção escolhida: site, PWA, backoffice, televisão e Raspberry Pi, redes sociais, impressos e emails, com os estados vazio, erro, offline e sucesso. O selo «Não implementado» indica que o ecrã ainda não existe no código e que o mockup serve também de especificação. O realce amarelo marca conteúdo que ainda está por aprovar.</p>
+  </div>
+  <div class="ctl">
+    <label for="pal-site">Paleta (por escolher)</label>
+    <div class="seg" role="group" aria-label="Paleta">
+      <button id="pal-site" type="button" aria-pressed="true" data-pal="site"><i class="sw" style="background:#A61E3D"></i><i class="sw" style="background:#0E7350"></i>Site actual</button>
+      <button id="pal-spec" type="button" aria-pressed="false" data-pal="spec"><i class="sw" style="background:#7A1E1E"></i><i class="sw" style="background:#245B38"></i><i class="sw" style="background:#C46A3A"></i>Especificação</button>
+    </div>
+  </div>
+</header>
+
+<div class="stats" id="stats"></div>
+
+<div class="browser">
+  <nav class="list" aria-label="Ecrãs">
+    <div class="filter">
+      <input id="q" type="search" placeholder="Procurar ecrã…" aria-label="Procurar ecrã">
+      <label class="chk"><input type="checkbox" id="only-ni"> Só os não implementados</label>
+    </div>
+    <div id="tree"></div>
+  </nav>
+  <div class="viewer">
+    <div class="vhead">
+      <div><h2 id="v-title">A carregar…</h2><p class="meta" id="v-meta"></p><p class="notes" id="v-notes"></p></div>
+      <div class="vctl">
+        <div class="seg" role="group" aria-label="Largura" id="v-width" hidden>
+          <button type="button" data-w="390">Telemóvel</button><button type="button" data-w="1280">Computador</button>
+        </div>
+        <a id="v-open" href="#" target="_blank" rel="noopener">Abrir em separado</a>
+      </div>
+    </div>
+    <div class="stage" id="stage"><iframe id="frame" title="Ecrã seleccionado"></iframe></div>
+    <div class="nav2"><button type="button" id="prev">← Anterior</button><button type="button" id="next">Seguinte →</button></div>
+  </div>
+</div>
+
+<section class="block">
+  <h2>Decisões que o dono tem de tomar</h2>
+  <p>Os mockups expõem escolhas que o código ainda não fez. Ficam aqui reunidas, com os ecrãs onde aparecem.</p>
+  <div class="cols">
+    <div class="card"><h3>Marca e conteúdo</h3><ul>
+      <li><b>Paleta:</b> a do site actual ou a do MASTER_SPEC. Medido em contraste: na do MASTER_SPEC, a terracota sobre branco dá 3,78:1, o que chega para ícones e títulos grandes mas não para texto corrido.</li>
+      <li><b>Logótipo:</b> precisa de versão vectorial, de uma versão monocromática para o talão e o vinil, e de uma versão numa só linha para o sinal exterior.</li>
+      <li><b>Textos por escrever:</b> história da Mariana, Bulgária à Mesa, textos legais, NIF, e-mail de contacto, redes sociais e domínio do site (de que dependem todos os QR).</li>
+      <li><b>Fidelização:</b> que recompensa, quantas visitas, quanto tempo valem e se há limite de uma visita por dia.</li>
+    </ul></div>
+    <div class="card"><h3>Comportamento</h3><ul>
+      <li><b>Prato esgotado:</b> hoje o site e a TV escondem-no; os mockups mostram-no riscado com «Esgotado». Escolher um dos dois.</li>
+      <li><b>Ecrã offline:</b> o código considera-o offline aos 10 min e o brief diz 15 min.</li>
+      <li><b>Texto do fallback da TV:</b> o renderer diz «pratos disponíveis», o MASTER_SPEC diz «pratos de hoje».</li>
+      <li><b>Ementa de ontem:</b> se o Pi ficar sem rede depois da meia-noite, mostra a ementa de ontem como «Hoje». Precisa de passar ao fallback.</li>
+      <li><b>Registo de clientes:</b> por e-mail, por telefone ou pelos dois.</li>
+      <li><b>Papéis:</b> o código só tem Admin e Operador; o MASTER_SPEC §20 prevê também Gestor e Suporte.</li>
+    </ul></div>
+    <div class="card"><h3>O que falta construir: produto</h3><ul>
+      <li>Página Bulgária à Mesa, páginas de categoria e de prato, alergénios, termos e páginas de erro com a marca.</li>
+      <li>Área de cliente na PWA: registo, entrada por código e QR rotativo do lado do servidor (hoje o QR seria só decoração).</li>
+      <li>Consentimento de marketing separado do consentimento de serviço (§21), e exportação e eliminação de dados.</li>
+      <li>Promoções com dias e horas recorrentes, confirmação antes de apagar e texto alternativo nas fotografias.</li>
+      <li>Fase F, encomendas: nada existe ainda.</li>
+    </ul></div>
+    <div class="card"><h3>O que falta construir: operação e técnica</h3><ul>
+      <li>«Tentar novamente» por canal e publicação manual nas redes (copiar o texto, descarregar a imagem).</li>
+      <li>Recortes 4:5 e 9:16 para as redes, e templates sociais gerados.</li>
+      <li>Recuperar palavra-passe, autenticação em dois passos, convites, gestão de utilizadores e visualizador da auditoria.</li>
+      <li>Registo de ecrãs com token no backoffice, estado «conteúdo desactualizado», ecrã de comissionamento e fallback do Pi com a marca.</li>
+      <li>Envio de e-mail e alertas: hoje nenhum e-mail sai e nenhuma falha avisa ninguém.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="block">
+  <h2>Fase 1 · direcções comparadas</h2>
+  <p>Ficou escolhida a direcção A. As outras duas continuam acessíveis para consulta.</p>
+  <div class="anchors" id="anchors"></div>
+</section>
+
+<footer>Mockups de validação · <code>docs/mockups/</code> no repositório · 29 de novembro de 2026</footer>
+</div>
+
+<script>
+(function(){
+  var SECTIONS=[
+    {dir:'00-fundacoes',name:'Fundações',items:[
+      {file:'paleta.html',title:'Paleta e contraste',group:'Fundações',w:1280,h:1500,implemented:false,notes:'Tokens da paleta activa e rácio de contraste WCAG calculado no navegador para cada par de uso.'},
+      {file:'tipografia.html',title:'Tipografia',group:'Fundações',w:1280,h:1700,implemented:false,notes:'Papéis das três famílias e escalas para telemóvel, computador e televisão.'},
+      {file:'componentes.html',title:'Componentes',group:'Fundações',w:1280,h:1800,implemented:false,notes:'Componentes do MASTER_SPEC §38.3 em direcção A (shared/a.css).'}]},
+    {dir:'10-site',name:'Site público',m:['manifest.json']},
+    {dir:'20-pwa',name:'PWA de cliente',m:['manifest.json']},
+    {dir:'30-backoffice',name:'Backoffice',m:['manifest-1.json','manifest-2.json']},
+    {dir:'40-tv',name:'Televisão e Raspberry Pi',m:['manifest.json']},
+    {dir:'50-social',name:'Redes sociais',m:['manifest.json']},
+    {dir:'60-impressos',name:'Impressos',m:['manifest.json']},
+    {dir:'70-emails',name:'Emails e notificações',m:['manifest.json']}
+  ];
+  var RESPONSIVE={'10-site':1,'70-emails':1};
+  var palette='site',all=[],cur=-1,width=null;
+  try{var s=localStorage.getItem('cm-palette');if(s==='site'||s==='spec')palette=s}catch(e){}
+
+  function slug(e){return (e.dir+'-'+e.file.replace(/\.html$/,'')).replace(/[^A-Za-z0-9-]/g,'-')}
+  function url(e){return e.dir+'/'+e.file+'?p='+palette}
+
+  Promise.all(SECTIONS.map(function(s){
+    if(s.items){s.items.forEach(function(i){i.dir=s.dir});return Promise.resolve(s.items)}
+    return Promise.all(s.m.map(function(m){return fetch(s.dir+'/'+m).then(function(r){return r.json()}).catch(function(){return []})}))
+      .then(function(ls){var a=[].concat.apply([],ls);a.forEach(function(i){i.dir=s.dir});s.items=a;return a});
+  })).then(function(){
+    SECTIONS.forEach(function(s){s.items.forEach(function(i){i.section=s.name;all.push(i)})});
+    stats();tree();
+    var h=location.hash.slice(1),idx=all.findIndex(function(e){return slug(e)===h});
+    show(idx>=0?idx:0);
+  });
+
+  function stats(){
+    var ni=all.filter(function(e){return !e.implemented}).length;
+    var html='<div class="stat"><b>'+all.length+'</b><span>ecrãs e peças</span></div>'+
+      '<div class="stat"><b>'+SECTIONS.length+'</b><span>secções</span></div>'+
+      '<div class="stat warn"><b>'+ni+'</b><span>ainda não existem no código</span></div>'+
+      '<div class="stat"><b>A</b><span>direcção escolhida · paleta por decidir</span></div>';
+    document.getElementById('stats').innerHTML=html;
+  }
+  function tree(){
+    var q=(document.getElementById('q').value||'').toLowerCase(),only=document.getElementById('only-ni').checked;
+    var out='';
+    SECTIONS.forEach(function(s){
+      var vis=s.items.filter(function(e){return (!only||!e.implemented)&&(!q||(e.title+' '+(e.group||'')+' '+e.file).toLowerCase().indexOf(q)>=0)});
+      if(!vis.length)return;
+      out+='<details class="sec"'+(q||only||vis.indexOf(all[cur])>=0||cur<0?' open':'')+'><summary>'+s.name+'<span class="n">'+vis.length+'</span></summary>';
+      var g=null;
+      vis.forEach(function(e){
+        if((e.group||'')!==g){g=e.group||'';if(g)out+='<div class="grp">'+esc(g)+'</div>'}
+        var i=all.indexOf(e);
+        out+='<button class="item" type="button" data-i="'+i+'"'+(i===cur?' aria-current="true"':'')+'><span class="t">'+esc(e.title)+'</span>'+(e.implemented?'<span class="ok" title="Existe no código"></span>':'<span class="ni">Novo</span>')+'</button>';
+      });
+      out+='</details>';
+    });
+    document.getElementById('tree').innerHTML=out||'<p style="padding:14px;color:var(--fg-2)">Nenhum ecrã corresponde à procura.</p>';
+  }
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+
+  var stage=document.getElementById('stage'),frame=document.getElementById('frame');
+  function show(i,keepWidth){
+    if(i<0||i>=all.length)return;
+    if(i!==cur&&!keepWidth)width=null;
+    cur=i;var e=all[i];
+    var w=width||e.w,h=e.h;
+    if(width===1280)h=900;
+    document.getElementById('v-title').textContent=e.title;
+    document.getElementById('v-meta').textContent=e.section+(e.group?' · '+e.group:'')+' · '+e.w+'×'+e.h+(e.implemented?' · existe no código':' · ainda não implementado');
+    document.getElementById('v-notes').textContent=e.notes||'';
+    var wsel=document.getElementById('v-width');wsel.hidden=!RESPONSIVE[e.dir];
+    wsel.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(+b.dataset.w===w))});
+    document.getElementById('v-open').href=url(e);
+    stage.classList.toggle('phone',w<=480);
+    stage.style.aspectRatio=w+' / '+Math.min(h,w<=480?h:Math.max(h,1));
+    frame.style.width=w+'px';frame.style.height=h+'px';frame.width=w;frame.height=h;
+    frame.src=url(e);frame.title=e.title;
+    fit(w);
+    try{history.replaceState(null,'','#'+slug(e))}catch(_){location.hash=slug(e)}
+    tree();
+    var b=document.querySelector('.item[aria-current="true"]');if(b&&b.scrollIntoView)b.scrollIntoView({block:'nearest'});
+  }
+  function fit(w){frame.style.transform='scale('+(stage.clientWidth/w)+')'}
+  if('ResizeObserver' in window)new ResizeObserver(function(){if(cur>=0)fit(parseFloat(frame.style.width))}).observe(stage);
+
+  document.getElementById('tree').addEventListener('click',function(ev){var b=ev.target.closest('.item');if(b)show(+b.dataset.i)});
+  document.getElementById('q').addEventListener('input',tree);
+  document.getElementById('only-ni').addEventListener('change',tree);
+  document.getElementById('prev').addEventListener('click',function(){show(cur-1)});
+  document.getElementById('next').addEventListener('click',function(){show(cur+1)});
+  document.getElementById('v-width').addEventListener('click',function(ev){var b=ev.target.closest('button');if(!b)return;width=+b.dataset.w;show(cur,true)});
+  window.addEventListener('hashchange',function(){var h=location.hash.slice(1),i=all.findIndex(function(e){return slug(e)===h});if(i>=0&&i!==cur)show(i)});
+
+  function setPalette(p){
+    palette=p;try{localStorage.setItem('cm-palette',p)}catch(e){}
+    document.querySelectorAll('[data-pal]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.pal===p))});
+    if(cur>=0){frame.src=url(all[cur]);document.getElementById('v-open').href=url(all[cur])}
+    anchors();
+  }
+  document.querySelectorAll('[data-pal]').forEach(function(b){b.addEventListener('click',function(){setPalette(b.dataset.pal)})});
+  document.querySelectorAll('[data-pal]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.pal===palette))});
+
+  function anchors(){
+    var A=[['tv','Televisão'],['site-home','Site'],['backoffice-home','Backoffice'],['pwa-loyalty','PWA']],D=[['a','A'],['b','B'],['c','C']],o='';
+    A.forEach(function(a){D.forEach(function(d){o+='<a href="01-anchors/'+a[0]+'.html?d='+d[0]+'&p='+palette+'" target="_blank" rel="noopener">'+a[1]+' · '+d[1]+'</a>'})});
+    document.getElementById('anchors').innerHTML=o;
+  }
+  anchors();
+})();
+</script>

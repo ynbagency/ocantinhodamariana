@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Impressos · Carta take away DL</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<link rel="stylesheet" href="print.css">
+<script src="../shared/frame.js"></script>
+<script src="print.js"></script>
+<style>
+/* Folheto take away 105×210 mm (1/3 de A4; o DL estrito é 99×210 mm). Frente única: Menus Take Away + ao quilo.
+   Telefone dominante no topo. Corpo a 10 px (≈ 7,5 pt) — o mínimo legível; não descer. Margem 6 mm (22 px). */
+html,body{width:397px;height:794px}
+.page{padding:22px 22px 18px;display:flex;flex-direction:column;gap:12px}
+.hd{display:flex;justify-content:space-between;align-items:center}
+.hd .logo{width:70px}
+.hd .disp{font-size:30px;color:var(--brand);display:flex;align-items:center;gap:8px}
+.hd .disp .ico{font-size:26px;color:var(--warm)}
+.call{background:var(--brand);color:var(--on-brand);border-radius:14px;padding:10px 14px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.call b{font:600 30px/1 var(--f-body);font-variant-numeric:tabular-nums;white-space:nowrap}
+.call small{font:600 9px/1.3 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--on-brand-2);text-align:right}
+.menu{font-size:10px}
+.cat h2{font-size:1.9em}
+.cat+.cat{margin-top:1em}
+.cat .note{font-size:.9em}
+.it{padding:.12em 0}
+.foot{margin-top:auto;border-top:1px solid var(--rule);padding-top:7px;font:600 9.5px/1.4 var(--f-body);color:var(--ink-2);display:flex;justify-content:space-between;gap:8px}
+</style></head>
+<body>
+<div class="page">
+  <div class="hd">
+    <h1 class="disp"><i class="ico" style="--i:url(../assets/take_away.svg)"></i>Take Away</h1>
+    <img class="logo" src="../assets/logo-ink.png" alt="O Cantinho da Mariana">
+  </div>
+  <div class="call"><b>964 776 766</b><small>Ligue e<br>encomende</small></div>
+  <div class="menu">
+    <section class="cat">
+      <h2>Menus Take Away</h2>
+      <div class="it"><span>Frango no churrasco</span><span class="p">9,00 €</span></div>
+      <div class="it"><span>Grelhada mista</span><span class="p">11,00 €</span></div>
+      <div class="it"><span>Picanha</span><span class="p">13,00 €</span></div>
+      <div class="it"><span>Secretos de porco</span><span class="p">13,00 €</span></div>
+      <div class="it"><span>Entrecosto</span><span class="p">11,00 €</span></div>
+      <div class="it"><span>Costeleta com ovo</span><span class="p">10,00 €</span></div>
+      <div class="it"><span>Entremeada</span><span class="p">9,00 €</span></div>
+      <div class="it"><span>Alheira com ovo</span><span class="p">9,00 €</span></div>
+      <div class="it"><span>Hambúrguer com ovo</span><span class="p">9,00 €</span></div>
+      <div class="it"><span>Salsichas (2 unid.) com ovo</span><span class="p">9,00 €</span></div>
+      <div class="it"><span>Dourada</span><span class="p">11,00 €</span></div>
+      <div class="it"><span>Robalo</span><span class="p">11,00 €</span></div>
+      <p class="note">Preços exclusivos para take-away. Incluem 3 acompanhamentos à escolha. Não incluem sopa, pão, azeitonas, bebida ou café.</p>
+    </section>
+    <section class="cat">
+      <h2>Ao quilo</h2>
+      <div class="it"><span>Frango churrasco</span><span class="p">14,90 € <small>/kg</small></span></div>
+      <div class="it"><span>Grelhada mista</span><span class="p">16,50 € <small>/kg</small></span></div>
+      <div class="it"><span>Entrecosto</span><span class="p">18,50 € <small>/kg</small></span></div>
+      <div class="it"><span>Secretos de porco preto</span><span class="p">19,50 € <small>/kg</small></span></div>
+      <div class="it"><span>Plumas de porco preto</span><span class="p">19,50 € <small>/kg</small></span></div>
+      <div class="it"><span>Espetadas</span><span class="p">15,50 € <small>/kg</small></span></div>
+      <div class="it"><span>Costeletas de porco</span><span class="p">15,50 € <small>/kg</small></span></div>
+      <div class="it"><span>Febras</span><span class="p">15,50 € <small>/kg</small></span></div>
+      <div class="it"><span>Entremeada</span><span class="p">16,50 € <small>/kg</small></span></div>
+      <div class="it"><span>Salsichas</span><span class="p">15,50 € <small>/kg</small></span></div>
+      <div class="it"><span>Alheira</span><span class="p">15,50 € <small>/kg</small></span></div>
+      <div class="it"><span>Batata frita</span><span class="p">9,50 € <small>/kg</small></span></div>
+      <div class="it"><span>Batatas a murro</span><span class="p">7,00 € <small>/kg</small></span></div>
+      <div class="it"><span>Arroz</span><span class="p">6,50 € <small>/kg</small></span></div>
+      <div class="it"><span>Arroz de feijão</span><span class="p">6,50 € <small>/kg</small></span></div>
+      <div class="it"><span>Feijão preto</span><span class="p">7,00 € <small>/kg</small></span></div>
+      <div class="it"><span>Migas</span><span class="p">7,50 € <small>/kg</small></span></div>
+      <div class="it"><span>Sopa pequena</span><span class="p">2,00 €</span></div>
+      <div class="it"><span>Sopa grande</span><span class="p">4,00 €</span></div>
+    </section>
+  </div>
+  <footer class="foot"><span>Av. Visconde de Alverca, n.º 46<br>3150-120 Condeixa-a-Nova</span><span style="text-align:right">Todos os dias<br>das 8h às 22h</span></footer>
+  <div class="safe"></div>
+</div>
+<span class="tag-ni">Não implementado</span>
+</body></html>

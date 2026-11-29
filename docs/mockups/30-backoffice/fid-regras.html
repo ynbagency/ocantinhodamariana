@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fidelização · Regras do programa — definições</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:14px;word-break:break-all}
+.kv{display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center;font-size:15px}
+.kv>span:first-child{color:var(--ink-2)}
+.kv>b{font-weight:600;text-align:right}
+.list.card{padding-block:4px}
+</style></head>
+<body><span class="tag-ni">Não implementado</span>
+<div class="app">
+<header class="appbar"><a class="back" href="#" aria-label="Voltar">‹</a><h1>Regras</h1><span class="av" aria-label="Operadora AM">AM</span></header>
+<main>
+  <div class="notice warn"><span>Valores por aprovar pelo dono antes do lançamento.</span></div>
+  <form class="card stack" style="--gap:18px">
+    <div class="between"><span><b>Programa activo</b><br><small class="muted">Os clientes vêem o cartão na app.</small></span><span class="switch on" role="switch" aria-checked="true"></span></div>
+    <hr class="divider">
+    <div class="field"><label for="v">Visitas para uma recompensa</label><input class="input" id="v" type="number" value="10" inputmode="numeric"><span class="hint"><span class="tbd">Valor de exemplo: 10</span></span></div>
+    <div class="field"><label for="l">Máximo de visitas por dia</label><input class="input" id="l" type="number" value="1" inputmode="numeric"><span class="hint">Impede registar duas vezes no mesmo dia. <span class="tbd">1 por dia</span></span></div>
+    <div class="field"><label for="val">Validade das visitas</label><select class="select input" id="val"><option>Não expiram</option><option>12 meses</option></select><span class="hint"><span class="tbd">Por decidir</span></span></div>
+    <div class="field"><label for="q">O QR do cliente muda a cada</label><select class="select input" id="q"><option>30 segundos</option><option>60 segundos</option></select><span class="hint"><span class="tbd">Por decidir</span> · nunca há QR fixo.</span></div>
+    <button class="btn brand block" type="button">Guardar regras</button>
+  </form>
+  <p class="small muted">Mudar as regras não altera visitas já registadas. A alteração fica na auditoria.</p>
+</main></div></body></html>

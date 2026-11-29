@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fidelização · Recompensas — lista</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:14px;word-break:break-all}
+.kv{display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center;font-size:15px}
+.kv>span:first-child{color:var(--ink-2)}
+.kv>b{font-weight:600;text-align:right}
+.list.card{padding-block:4px}
+</style></head>
+<body><div class="app">
+<header class="appbar"><a class="back" href="#" aria-label="Voltar">‹</a><h1>Recompensas</h1><span class="av" aria-label="Operadora AM">AM</span></header>
+<main>
+  <section class="card list" style="--pad:4px 18px">
+    <div class="li"><span class="grow"><b class="tbd">Recompensa por aprovar</b><small><span class="tbd">10</span> visitas · 3 entregues este mês</small></span><span class="pill ok">Activa</span></div>
+    <div class="li"><span class="grow"><b>Recompensa de teste</b><small>5 visitas</small></span><span class="pill neutral">Inactiva</span></div>
+  </section>
+  <h2 class="sec">Nova recompensa</h2>
+  <form class="card stack" style="--gap:16px">
+    <div class="field"><label for="rn">Nome</label><input class="input" id="rn" placeholder="Ex.: o que o cliente recebe"></div>
+    <div class="field"><label for="rc">Custo em visitas</label><input class="input" id="rc" type="number" inputmode="numeric" min="1" max="1000" value="10"></div>
+    <div class="between"><span class="label">Activar já</span><span class="switch" role="switch" aria-checked="false"></span></div>
+    <button class="btn brand block" type="button">Criar recompensa</button>
+  </form>
+  <p class="small muted">Criar uma recompensa não muda as regras do programa. Desactivar não apaga as que já foram entregues.</p>
+</main></div></body></html>

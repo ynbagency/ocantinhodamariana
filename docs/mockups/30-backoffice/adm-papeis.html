@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administração · Papéis — matriz de permissões</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:14px;word-break:break-all}
+.kv{display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center;font-size:15px}
+.kv>span:first-child{color:var(--ink-2)}
+.kv>b{font-weight:600;text-align:right}
+.list.card{padding-block:4px}
+
+.mtx{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+.mtx col.c{width:44px}
+.mtx thead th{font:600 11px/1.1 var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);padding:10px 0;text-align:center}
+.mtx tbody th{font-weight:400;text-align:left;padding:10px 8px 10px 0;line-height:1.25}
+.mtx td{text-align:center;font-weight:600}
+.mtx tr+tr>*{border-top:1px solid var(--rule)}
+.mtx td.y{color:var(--ok)}.mtx td.n{color:var(--ink-2);opacity:.6}</style></head>
+<body><span class="tag-ni">Não implementado</span>
+<div class="app">
+<header class="appbar"><a class="back" href="#" aria-label="Voltar">‹</a><h1>Papéis</h1><span class="av" aria-label="Operadora AM">AM</span></header>
+<main>
+  <section class="card" style="--pad:8px 14px">
+    <table class="mtx"><colgroup><col><col class="c"><col class="c"><col class="c"><col class="c"></colgroup>
+      <thead><tr><th scope="col"><span class="sr" style="position:absolute;left:-9999px">Permissão</span></th><th scope="col">Adm</th><th scope="col">Ges</th><th scope="col">Ope</th><th scope="col">Sup</th></tr></thead>
+      <tbody><tr><th scope="row">Pratos de hoje e disponibilidade</th><td class="y" aria-label="Sim">✓</td><td class="y" aria-label="Sim">✓</td><td class="y" aria-label="Sim">✓</td><td class="n" aria-label="Não">—</td></tr><tr><th scope="row">Visitas e recompensas ao balcão</th><td class="y" aria-label="Sim">✓</td><td class="y" aria-label="Sim">✓</td><td class="y" aria-label="Sim">✓</td><td class="n" aria-label="Não">—</td></tr><tr><th scope="row">Promoções</th><td class="y" aria-label="Sim">✓</td><td class="y" aria-label="Sim">✓</td><td class="t"><span class="tbd">?</span></td><td class="n" aria-label="Não">—</td></tr><tr><th scope="row">Carta e preços</th><td class="y" aria-label="Sim">✓</td><td class="y" aria-label="Sim">✓</td><td class="n" aria-label="Não">—</td><td class="n" aria-label="Não">—</td></tr><tr><th scope="row">Fotografias e Bulgária</th><td class="y" aria-label="Sim">✓</td><td class="y" aria-label="Sim">✓</td><td class="n" aria-label="Não">—</td><td class="n" aria-label="Não">—</td></tr><tr><th scope="row">Ficha e histórico de clientes</th><td class="y" aria-label="Sim">✓</td><td class="y" aria-label="Sim">✓</td><td class="n" aria-label="Não">—</td><td class="n" aria-label="Não">—</td></tr><tr><th scope="row">Ajuste manual de visitas</th><td class="y" aria-label="Sim">✓</td><td class="t"><span class="tbd">?</span></td><td class="n" aria-label="Não">—</td><td class="n" aria-label="Não">—</td></tr><tr><th scope="row">Recompensas e regras</th><td class="y" aria-label="Sim">✓</td><td class="n" aria-label="Não">—</td><td class="n" aria-label="Não">—</td><td class="n" aria-label="Não">—</td></tr><tr><th scope="row">Publicações nas redes</th><td class="y" aria-label="Sim">✓</td><td class="y" aria-label="Sim">✓</td><td class="n" aria-label="Não">—</td><td class="n" aria-label="Não">—</td></tr><tr><th scope="row">Ver saúde dos ecrãs</th><td class="y" aria-label="Sim">✓</td><td class="y" aria-label="Sim">✓</td><td class="n" aria-label="Não">—</td><td class="y" aria-label="Sim">✓</td></tr><tr><th scope="row">Registar ecrãs e tokens</th><td class="y" aria-label="Sim">✓</td><td class="n" aria-label="Não">—</td><td class="n" aria-label="Não">—</td><td class="y" aria-label="Sim">✓</td></tr><tr><th scope="row">Registos técnicos</th><td class="y" aria-label="Sim">✓</td><td class="n" aria-label="Não">—</td><td class="n" aria-label="Não">—</td><td class="y" aria-label="Sim">✓</td></tr><tr><th scope="row">Contas ligadas (redes)</th><td class="y" aria-label="Sim">✓</td><td class="n" aria-label="Não">—</td><td class="n" aria-label="Não">—</td><td class="n" aria-label="Não">—</td></tr><tr><th scope="row">Utilizadores e papéis</th><td class="y" aria-label="Sim">✓</td><td class="n" aria-label="Não">—</td><td class="n" aria-label="Não">—</td><td class="n" aria-label="Não">—</td></tr><tr><th scope="row">Auditoria</th><td class="y" aria-label="Sim">✓</td><td class="n" aria-label="Não">—</td><td class="n" aria-label="Não">—</td><td class="n" aria-label="Não">—</td></tr><tr><th scope="row">Dados do restaurante</th><td class="y" aria-label="Sim">✓</td><td class="n" aria-label="Não">—</td><td class="n" aria-label="Não">—</td><td class="n" aria-label="Não">—</td></tr></tbody></table>
+  </section>
+  <p class="small muted">Adm = Admin · Ges = Gestor · Ope = Operador · Sup = Suporte. O Suporte não vê dados de clientes. Ninguém além do Admin vê segredos de infra-estrutura.</p>
+</main></div></body></html>

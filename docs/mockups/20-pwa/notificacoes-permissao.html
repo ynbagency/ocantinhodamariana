@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PWA · Notificações — pedir permissão</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>.bell{color:var(--warm)}</style></head>
+<body><div class="app has-tabbar">
+<header class="appbar"><a class="back" href="preferencias.html" aria-label="Voltar">←</a><h1>Notificações</h1></header><main>
+  <section class="card" style="--pad:8px">
+    <div class="empty"><svg class="bell" viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><h2>Avisamos quando estiver pronta</h2>
+      <p>Uma notificação quando a encomenda for aceite e quando estiver pronta para levantar.</p></div>
+  </section>
+  <section class="card stack small" style="--pad:20px;--gap:8px">
+    <p><b>Enviamos:</b> estado das encomendas e recompensas prontas.</p>
+    <p><b>Não enviamos:</b> publicidade, salvo se a autorizar em Comunicações.</p>
+  </section>
+  <button class="btn primary block" type="button">Activar notificações</button>
+  <button class="btn ghost block" type="button">Agora não</button>
+  <p class="small muted" style="text-align:center">No iPhone, só funciona com a aplicação instalada no ecrã principal.</p>
+  <span class="state-label">Bloqueadas</span>
+  <div class="notice warn small"><span>⚠</span><span>As notificações estão bloqueadas no telemóvel. Para as activar, abra as definições do navegador. Continua a ver o estado aqui na aplicação.</span></div>
+</main>
+<nav class="tabbar" aria-label="Navegação">
+  <a href="hoje.html"><i class="ico" style="--i:url(../assets/rapidos.svg)"></i>Hoje</a>
+  <a href="menu.html"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i>Menu</a>
+  <a href="cartao.html"><i class="ico" style="--i:url(../assets/sobremesas.svg)"></i>Fidelização</a>
+  <a href="mais.html" aria-current="page"><i class="ico" style="--i:url(../assets/cafetaria.svg)"></i>Mais</a>
+</nav>
+</div>
+<span class="tag-ni">Não implementado</span>
+</body></html>

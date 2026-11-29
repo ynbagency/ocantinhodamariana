@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PWA · Menu</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>.chips{display:flex;gap:8px;overflow-x:auto;margin-inline:-16px;padding:2px 16px 6px;scrollbar-width:none}
+.chips a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:var(--r-pill);background:var(--surface);box-shadow:0 1px 0 var(--rule);font:600 14px var(--f-body);color:var(--ink);text-decoration:none}
+.chips a .ico{font-size:18px;color:var(--warm)}
+.chips a[aria-current]{background:var(--brand);color:var(--on-brand)}
+.chips a[aria-current] .ico{color:var(--on-brand)}</style></head>
+<body><div class="app has-tabbar">
+<header class="appbar"><h1>Menu</h1><a class="btn ghost sm" href="entrar.html">Entrar</a></header><main>
+  <nav class="chips" aria-label="Secções do menu">
+    <a href="#gre" aria-current="true"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i>Grelhados</a><a href="#rap"><i class="ico" style="--i:url(../assets/rapidos.svg)"></i>Rápidos</a><a href="#">Baguetes</a><a href="#">Sandes e tostas</a><a href="#">Croissants</a><a href="#"><i class="ico" style="--i:url(../assets/pastelaria.svg)"></i>Pastelaria</a><a href="#sob"><i class="ico" style="--i:url(../assets/sobremesas.svg)"></i>Sobremesas</a><a href="#"><i class="ico" style="--i:url(../assets/take_away.svg)"></i>Take away</a><a href="#caf"><i class="ico" style="--i:url(../assets/cafetaria.svg)"></i>Cafetaria</a><a href="#"><i class="ico" style="--i:url(../assets/water.svg)"></i>Bebidas</a>
+  </nav>
+  <section id="gre" class="card" style="--pad:20px" aria-labelledby="h-gre">
+    <div class="row" style="--gap:10px"><span style="font-size:28px;color:var(--warm)"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><h2 id="h-gre" class="h3">Menu Grelhados</h2></div>
+    <p class="small muted" style="margin:8px 0 4px">Os menus incluem: 3 acompanhamentos à escolha, pão, azeitonas, sopa, bebida (água, refrigerante, copo de vinho* ou fino) e café. *O vinho Vivere não está incluído no menu.</p>
+    <div>
+      <div class="dish"><span class="n">Frango churrasco</span><span class="p">10,50 €</span></div>
+      <div class="dish"><span class="n">Grelhada mista</span><span class="p">12,50 €</span></div>
+      <div class="dish"><span class="n">Picanha</span><span class="p">14,50 €</span></div>
+      <div class="dish"><span class="n">Secretos de porco</span><span class="p">13,50 €</span></div>
+      <div class="dish"><span class="n">Entrecosto</span><span class="p">12,50 €</span></div>
+      <div class="dish"><span class="n">Costeleta com ovo</span><span class="p">11,50 €</span></div>
+      <div class="dish"><span class="n">Entremeada</span><span class="p">10,50 €</span></div>
+      <div class="dish"><span class="n">Alheira com ovo</span><span class="p">10,50 €</span></div>
+      <div class="dish"><span class="n">Hambúrguer com ovo</span><span class="p">10,50 €</span></div>
+      <div class="dish"><span class="n">Salsichas (2 unid.) com ovo</span><span class="p">10,50 €</span></div>
+      <div class="dish"><span class="n">Dourada</span><span class="p">12,50 €</span></div>
+      <div class="dish"><span class="n">Robalo</span><span class="p">12,50 €</span></div>
+    </div>
+  </section>
+  <section id="rap" class="card" style="--pad:20px" aria-labelledby="h-rap">
+    <div class="row" style="--gap:10px"><span style="font-size:28px;color:var(--warm)"><i class="ico" style="--i:url(../assets/rapidos.svg)"></i></span><h2 id="h-rap" class="h3">Menus Rápidos</h2></div>
+    <p class="small muted" style="margin:8px 0 4px">Todos os menus rápidos incluem: sopa, bebida (água, refrigerante, copo de vinho ou fino) e café.</p>
+    <div>
+      <div class="dish"><span class="n">Sanduíche</span><span class="p">7,00 €</span></div>
+      <div class="dish"><span class="n">Fatia de pizza</span><span class="p">6,50 €</span></div>
+      <div class="dish"><span class="n">Salgados (2 unid.)</span><span class="p">6,00 €</span></div>
+    </div>
+  </section>
+  <section id="sob" class="card" style="--pad:20px" aria-labelledby="h-sob">
+    <div class="row" style="--gap:10px"><span style="font-size:28px;color:var(--warm)"><i class="ico" style="--i:url(../assets/sobremesas.svg)"></i></span><h2 id="h-sob" class="h3">Sobremesas</h2></div>
+    <div>
+      <div class="dish"><span class="n">Mousse de chocolate</span><span class="p">2,50 €</span></div>
+      <div class="dish"><span class="n">Natas do céu</span><span class="p">2,50 €</span></div>
+      <div class="dish"><span class="n">Salada de frutas</span><span class="p">1,95 €</span></div>
+      <div class="dish"><span class="n">Gelatina</span><span class="p">1,95 €</span></div>
+    </div>
+  </section>
+  <section id="caf" class="card" style="--pad:20px" aria-labelledby="h-caf">
+    <div class="row" style="--gap:10px"><span style="font-size:28px;color:var(--warm)"><i class="ico" style="--i:url(../assets/cafetaria.svg)"></i></span><h2 id="h-caf" class="h3">Cafetaria</h2></div>
+    <div>
+      <div class="dish"><span class="n">Café</span><span class="p">0,90 €</span></div>
+      <div class="dish"><span class="n">Abatanado</span><span class="p">1,00 €</span></div>
+      <div class="dish"><span class="n">Carioca de café</span><span class="p">0,90 €</span></div>
+      <div class="dish"><span class="n">Carioca de limão</span><span class="p">0,70 €</span></div>
+      <div class="dish"><span class="n">Garoto</span><span class="p">0,95 €</span></div>
+      <div class="dish"><span class="n">Meia de leite</span><span class="p">1,50 €</span></div>
+      <div class="dish"><span class="n">Galão</span><span class="p">1,50 €</span></div>
+      <div class="dish"><span class="n">Chá (variedades disponíveis)</span><span class="p">0,90 €</span></div>
+    </div>
+  </section>
+  <p class="small muted" style="text-align:center">Alergénios: pergunte à equipa. <span class="tbd">informação de alergénios por publicar</span></p>
+</main>
+<nav class="tabbar" aria-label="Navegação">
+  <a href="hoje.html"><i class="ico" style="--i:url(../assets/rapidos.svg)"></i>Hoje</a>
+  <a href="menu.html" aria-current="page"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i>Menu</a>
+  <a href="cartao.html"><i class="ico" style="--i:url(../assets/sobremesas.svg)"></i>Fidelização</a>
+  <a href="mais.html"><i class="ico" style="--i:url(../assets/cafetaria.svg)"></i>Mais</a>
+</nav>
+</div>
+</body></html>

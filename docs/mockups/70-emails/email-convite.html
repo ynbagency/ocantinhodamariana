@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>E-mails · Convite de utilizador — papel Operador</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<link rel="stylesheet" href="email.css">
+<script src="../shared/frame.js"></script>
+<style>/* Convite para o backoffice com papel (MASTER_SPEC §20 «Roles»). Transaccional. */</style></head>
+<body>
+<div class="client">
+  <div class="cbar"><a class="back" href="#" aria-label="Voltar à caixa de entrada">←</a><span class="grow">Caixa de entrada</span></div>
+  <div class="chead">
+    <h1 class="subj">Mariana convidou-o para o backoffice do Cantinho</h1>
+    <div class="from">
+      <span class="av">CM</span>
+      <div class="meta"><b>O Cantinho da Mariana</b> <span class="addr">&lt;<span class="tbd">nao-responder@[domínio por definir]</span>&gt;</span>
+        <div class="to">Para: <span class="tbd">[e-mail do convidado]</span></div></div>
+      <time>09:30</time>
+    </div>
+    <p class="pre"><b>Pré-cabeçalho:</b> Vai entrar como Operador. Aceite o convite e escolha a sua palavra-passe.</p>
+  </div>
+
+  <div class="canvas">
+    <table class="em" role="presentation"><tbody><tr><td>
+      <span class="em-preheader">Vai entrar como Operador. Aceite o convite e escolha a sua palavra-passe.</span>
+      <table class="em-in" role="presentation"><tbody>
+        <tr><td class="em-head"><img src="../assets/logo-ink.png" alt="O Cantinho da Mariana"></td></tr>
+        <tr><td class="em-body">
+          <p class="em-eyebrow">Convite</p>
+          <h2 class="em-h1">Junte-se à equipa do backoffice</h2>
+          <p class="em-p">A Mariana convidou-o para gerir o dia-a-dia do restaurante a partir do telemóvel.</p>
+
+          <table class="em-facts" role="presentation"><tbody>
+            <tr><td>Papel</td><td><span class="em-pill neutral">Operador</span></td></tr>
+            <tr><td>Convidado por</td><td>Mariana</td></tr>
+          </tbody></table>
+
+          <p class="em-p"><b>Como Operador pode:</b></p>
+          <ul class="em-steps">
+            <li>publicar os pratos de hoje;</li>
+            <li>marcar pratos como esgotados ou disponíveis;</li>
+            <li>marcar visitas no cartão de fidelização.</li>
+          </ul>
+
+          <table class="em-btn block" role="presentation"><tbody><tr><td><a href="#">Aceitar convite</a></td></tr></tbody></table>
+
+          <div class="em-box info">O convite é válido durante <span class="tbd">7 dias</span> e só pode ser usado uma vez. Depois de aceitar, escolhe a sua palavra-passe.</div>
+          <p class="em-small">Se o botão não funcionar, copie este endereço para o navegador:<br>
+            <span class="em-raw">https://<span class="tbd">[domínio por definir]</span>/convite/••••••••••••</span></p>
+          <hr class="em-hr">
+          <p class="em-small">Não conhece o Cantinho ou não esperava este convite? Ignore este e-mail: nenhuma conta é criada sem a sua aceitação.</p>
+        </td></tr>
+      </tbody></table>
+
+      <table class="em-in bare" role="presentation"><tbody><tr><td class="em-foot">
+        <p><b>O Cantinho da Mariana</b><br>Av. Visconde de Alverca, n.º 46, 3150-120 Condeixa-a-Nova<br>964 776 766 · Todos os dias, das 8h às 22h</p>
+        <p>Recebe este e-mail porque um administrador do Cantinho o convidou para o backoffice com este endereço. É uma mensagem de serviço.</p>
+        <p><a href="#">Política de privacidade</a> <span class="tbd">[texto legal por aprovar]</span></p>
+      </td></tr></tbody></table>
+    </td></tr></tbody></table>
+
+    <div class="ann"><div class="notice info">Nota do protótipo: não há convites no código; o primeiro administrador é criado pelo <code>ProductionBootstrapSeeder</code>. O código só conhece os papéis <code>admin</code> e <code>operator</code>; o MASTER_SPEC §20 define também Gestor e Suporte técnico. Variantes do texto «Como … pode» por papel ficam por escrever.</div></div>
+  </div>
+</div>
+<span class="tag-ni">Não implementado</span>
+</body></html>

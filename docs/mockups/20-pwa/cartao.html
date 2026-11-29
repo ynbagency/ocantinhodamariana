@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PWA · Fidelização — cartão</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>.lcard{position:relative;padding:22px;display:flex;flex-direction:column;gap:16px;overflow:hidden;background:var(--brand);color:var(--on-brand);border-radius:var(--r-lg)}
+.lcard .top2{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.lcard .nm{font:600 18px/1.2 var(--f-body)}
+.lcard .id{font:400 13px var(--f-body);opacity:.85}
+.lcard img{height:40px;filter:brightness(0) invert(1)}
+.qrwrap{align-self:center;background:#fff;padding:14px;display:grid;gap:8px;justify-items:center;border-radius:var(--r-md)}
+canvas.qr{width:188px;height:188px;image-rendering:pixelated}
+.qrwrap small{font:600 12px var(--f-body);color:var(--ink-2);display:flex;align-items:center;gap:6px}
+.qrwrap small::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.explain{font-size:14px;text-align:center}
+.panel{background:var(--surface);border-radius:var(--r-lg);padding:20px;display:grid;gap:16px;box-shadow:0 1px 0 var(--rule)}
+.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.prog{display:flex;justify-content:space-between;align-items:baseline}
+.prog b{font:600 28px var(--f-body);font-variant-numeric:tabular-nums}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.st{aspect-ratio:1;display:grid;place-items:center;border-radius:50%;border:2px dashed var(--rule);color:var(--rule)}
+.st .ico{font-size:26px}
+.st.on{border:0;background:var(--tint);color:var(--brand)}</style></head>
+<body><div class="app has-tabbar">
+<header class="appbar"><h1>Cartão Cantinho</h1><a class="av" href="perfil.html" aria-label="Perfil de Ana M.">AM</a></header><main>
+  <section class="lcard" aria-label="O seu cartão">
+    <div class="top2"><div><div class="nm">Ana M.</div><div class="id">Membro desde novembro 2026</div></div><img src="../assets/logo-white.png" alt=""></div>
+    <div class="qrwrap"><canvas class="qr" data-seed="1234567" width="29" height="29" aria-label="Código do cartão"></canvas><small>Renova-se em 24 s</small></div>
+    <p class="explain">Mostre este código ao balcão para marcar a visita.</p>
+  </section>
+  <section class="panel" aria-labelledby="sel">
+    <div class="prog"><h2 id="sel" class="sec">Visitas</h2><b>6 / <span class="tbd">10</span></b></div>
+    <div class="stamps" aria-hidden="true"><span class="st on"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st on"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st on"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st on"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st on"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st on"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st"><i class="ico" style="--i:url(../assets/sobremesas.svg)"></i></span></div>
+    <p style="font-size:15px">Faltam 4 visitas para <span class="tbd">[recompensa por definir]</span>.</p>
+  </section>
+  <div class="grid2" style="--gap:10px">
+    <a class="tile" href="recompensas.html"><i class="ico" style="--i:url(../assets/sobremesas.svg)"></i>Recompensas<small>1 em progresso</small></a>
+    <a class="tile" href="historico.html"><i class="ico" style="--i:url(../assets/cafetaria.svg)"></i>Histórico<small>Última: 27 nov</small></a>
+  </div>
+</main>
+<nav class="tabbar" aria-label="Navegação">
+  <a href="hoje.html"><i class="ico" style="--i:url(../assets/rapidos.svg)"></i>Hoje</a>
+  <a href="menu.html"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i>Menu</a>
+  <a href="cartao.html" aria-current="page"><i class="ico" style="--i:url(../assets/sobremesas.svg)"></i>Fidelização</a>
+  <a href="mais.html"><i class="ico" style="--i:url(../assets/cafetaria.svg)"></i>Mais</a>
+</nav>
+</div>
+<span class="tag-ni">Não implementado</span>
+<script>
+// QR ilustrativo (não codifica nada): padrões de posição + módulos pseudo-aleatórios. Mesmo desenho da âncora pwa-loyalty.
+document.querySelectorAll('canvas.qr').forEach(function(el){var c=el.getContext('2d'),n=29;c.fillStyle='#fff';c.fillRect(0,0,n,n);c.fillStyle='#111';
+var x=+(el.dataset.seed||1234567);function r(){x=(x*1103515245+12345)&0x7fffffff;return x/0x7fffffff}
+for(var i=0;i<n;i++)for(var j=0;j<n;j++)if(r()>.52)c.fillRect(i,j,1,1);
+function f(a,b){c.fillStyle='#fff';c.fillRect(a-1,b-1,9,9);c.fillStyle='#111';c.fillRect(a,b,7,7);c.fillStyle='#fff';c.fillRect(a+1,b+1,5,5);c.fillStyle='#111';c.fillRect(a+2,b+2,3,3)}
+f(0,0);f(n-7,0);f(0,n-7)});
+</script>
+</body></html>

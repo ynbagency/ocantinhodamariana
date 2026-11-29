@@ -1,0 +1,45 @@
+/* 60-impressos · peças partilhadas das peças impressas (direcção A «Casa portuguesa»).
+   Canvas = formato final (linha de corte) a 96 dpi: 1 mm ≈ 3,78 px. A4 794×1123 · A3 1123×1587 · A5 559×794 · A6 397×559.
+   Sangria: 3 mm por lado FORA do canvas (o PDF final acrescenta-a); fundos de cor vão até ao corte para sangrar.
+   Margem de segurança: 5 mm (19 px) dentro do corte — nenhum texto fora dela. ?guias=1 mostra-a.
+   Impressão em papel branco: --surface como fundo; --paper só como tinta de apoio. Só tokens (paletas alternáveis). */
+html,body{overflow:hidden}
+body{background:var(--surface)}
+.page{position:relative;width:100%;height:100%;overflow:hidden;background:var(--surface);color:var(--ink)}
+.logo{width:110px;height:auto}
+.eb{font:600 11px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+.eb.brand{color:var(--brand)}.eb.warm{color:var(--warm)}.eb.light{color:var(--on-brand-2)}
+.disp{font-family:var(--f-display);font-weight:400;line-height:1;text-wrap:balance}
+.brand-c{color:var(--brand)}
+.ph{border-radius:14px}
+.ph::after{font-size:9px;left:8px;top:8px;padding:4px 6px}
+
+/* Carta: tudo em em, para a mesma estrutura servir A4, A3, A5 e DL (muda-se o font-size do contentor) */
+.menu{font-size:13px}
+.cat{break-inside:avoid}
+.cat+.cat{margin-top:1.5em}
+.cat h2{display:flex;align-items:center;gap:.4em;font:400 2em/1 var(--f-display);color:var(--brand);padding-bottom:.3em;border-bottom:.12em solid var(--brand);margin-bottom:.35em}
+.cat h2 .ico{font-size:.85em;color:var(--warm)}
+.it{display:flex;align-items:baseline;gap:.55em;padding:.24em 0;font:400 1em/1.25 var(--f-body)}
+.it::after{content:"";flex:1;min-width:1.2em;border-bottom:.14em dotted var(--rule);transform:translateY(-.28em);order:1}
+.it .p{order:2;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.it .p small{font-weight:400;font-size:.82em;color:var(--ink-2)}
+.it.lg{font-size:1.18em;padding:.3em 0}
+.it.lg .n{font-weight:600}
+.cat .note{font:400 .82em/1.4 var(--f-body);color:var(--ink-2);margin-top:.5em;text-wrap:pretty}
+
+/* Caixa de QR: código + explicação legível (§54: «QR codes always need a human-readable explanation») */
+.qr{display:block;image-rendering:pixelated;image-rendering:crisp-edges;background:#fff}
+.qrbox{background:#fff;padding:10px;border-radius:12px;box-shadow:0 0 0 1px var(--rule);display:inline-block}
+.url{font:600 11px/1.2 var(--f-body);font-variant-numeric:tabular-nums;color:var(--ink-2)}
+
+/* Faixa de contactos */
+.contact{display:flex;justify-content:space-between;align-items:center;gap:12px;font:600 11px/1.35 var(--f-body);color:var(--ink-2)}
+.contact .ph-n{color:var(--brand);font-size:1.3em}
+.legal{font:400 9px/1.4 var(--f-body);color:var(--ink-2)}
+
+/* Guias (não imprimem) */
+.safe{position:absolute;inset:19px;border:1px dashed rgba(0,160,255,.75);display:none;pointer-events:none;z-index:50}
+.fold{position:absolute;left:0;right:0;border-top:1px dashed var(--ink-2);opacity:.6;pointer-events:none;z-index:40}
+.fold span{position:absolute;right:8px;top:-14px;font:600 9px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+html.show-safe .safe{display:block}

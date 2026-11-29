@@ -37,7 +37,7 @@
 @if($publication)
 @foreach($publication->attempts as $attempt)
 @php($label=['website'=>'Site','signage'=>'Conteúdo da TV','facebook'=>'Facebook','instagram'=>'Instagram'][$attempt->channel]??'Canal')
-<div class="statusrow"><span>{{ $label }}</span><span class="badge {{ $attempt->status==='published'?'ok':'warn' }}"><span class="dot"></span>{{ $attempt->status==='published'?'Publicado':($attempt->status==='failed'?'Precisa de atenção':'Pendente') }}</span></div>
+<div class="statusrow"><span>{{ $label }}</span><span class="badge {{ $attempt->status==='published'?'ok':($attempt->status==='not_configured'?'':'warn') }}"><span class="dot"></span>{{ ['published'=>'Publicado','failed'=>'Precisa de atenção','queued'=>'Em fila','not_configured'=>'Não configurado'][$attempt->status]??'Pendente' }}</span></div>
 @endforeach
 <p class="muted" style="margin-top:12px">As redes sociais aguardam configuração. O estado da TV acima confirma o contacto com o restaurante.</p>
 @else<p class="muted">Os canais aparecem depois da primeira publicação.</p>@endif
@@ -46,6 +46,6 @@
 <a class="card" href="{{ route('operation.media') }}"><strong>Fotografias</strong><p class="muted">Adicionar e escolher imagens.</p></a>
 <a class="card" href="{{ route('operation.editorial') }}"><strong>Conteúdos e promoções</strong><p class="muted">Mensagens e histórias da TV.</p></a>
 <a class="card" href="{{ route('operation.loyalty') }}"><strong>Clientes</strong><p class="muted">Registar visitas e recompensas.</p></a>
-<a class="card" href="{{ route('operation.settings') }}"><strong>Dados do restaurante</strong><p class="muted">Telefone, morada e horário.</p></a>
+@if(auth()->user()->isAdmin())<a class="card" href="{{ route('operation.settings') }}"><strong>Dados do restaurante</strong><p class="muted">Telefone, morada e horário.</p></a>@endif
 </section>
 @endsection

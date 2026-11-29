@@ -37,7 +37,7 @@ class PublishDailyMenu
 
             // Website and signage are first-party destinations: publication of the
             // immutable snapshot makes them immediately available. External social
-            // channels remain pending until their credentials/adapters are configured.
+            // channels are queued separately (see below).
             foreach (['website', 'signage'] as $channel) {
                 $publication->attempts()->create([
                     'channel' => $channel,
@@ -45,8 +45,12 @@ class PublishDailyMenu
                     'completed_at' => now(),
                 ]);
             }
+            // Social channels never block web/TV. Without Meta configuration the state is
+            // explicit ("not_configured") instead of a pending state that never resolves.
+            $social = config('services.meta.enabled') ? 'queued' : 'not_configured';
             foreach (['facebook', 'instagram'] as $channel) {
-                $publication->attempts()->create(['channel' => $channel, 'status' => 'pending']);
+                $publication->attempts()->create(['channel' => $channel, 'status' => $social]);
+                if ($social === 'queued') \App\Jobs\PublishSocialChannel::dispatch($publication->id, $channel)->afterCommit();
             }
 
             $menu->forceFill([

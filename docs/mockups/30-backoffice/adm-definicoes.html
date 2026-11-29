@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administração · Dados do restaurante — formulário</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:14px;word-break:break-all}
+.kv{display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center;font-size:15px}
+.kv>span:first-child{color:var(--ink-2)}
+.kv>b{font-weight:600;text-align:right}
+.list.card{padding-block:4px}
+</style></head>
+<body><div class="app">
+<header class="appbar"><a class="back" href="#" aria-label="Voltar">‹</a><h1>Restaurante</h1><span class="av" aria-label="Operadora AM">AM</span></header>
+<main>
+  <div class="notice warn"><span>Por confirmar antes do lançamento: NIF, e-mail de privacidade.</span></div>
+  <form class="card stack" style="--gap:16px">
+    <div class="field"><label for="a">Nome</label><input class="input" id="a" value="O Cantinho da Mariana"></div>
+    <div class="field"><label for="b">Telefone</label><input class="input" id="b" inputmode="tel" value="964 776 766"></div>
+    <div class="field"><label for="c">Morada</label><input class="input" id="c" value="Av. Visconde de Alverca, n.º 46"></div>
+    <div class="grid2"><div class="field"><label for="d">Código postal</label><input class="input" id="d" value="3150-120"></div><div class="field"><label for="e">Localidade</label><input class="input" id="e" value="Condeixa-a-Nova"></div></div>
+    <div class="field"><label for="f">Horário</label><textarea class="textarea" id="f">Todos os dias, das 8h às 22h</textarea><span class="hint">Aparece no site, na TV e nas publicações.</span></div>
+    <h2 class="sec">Dados legais</h2>
+    <div class="field"><label for="g">NIF</label><input class="input" id="g" inputmode="numeric" placeholder="9 dígitos"><span class="hint"><span class="tbd">Por confirmar</span></span></div>
+    <div class="field"><label for="h">E-mail para pedidos de privacidade</label><input class="input" id="h" type="email"><span class="hint"><span class="tbd">Por confirmar</span></span></div>
+    <button class="btn brand block" type="button">Guardar dados</button>
+  </form>
+</main></div></body></html>

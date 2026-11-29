@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Início · Pratos de hoje — publicado</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>
+.ph[data-label=""]::after{display:none}
+.hello{font-size:15px;color:var(--ink-2)}
+.hello b{display:block;font:400 30px/1.05 var(--f-display);color:var(--ink);margin-top:2px}
+.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.pc{--pad:22px;display:flex;flex-direction:column;gap:14px}
+.pc h2.t{font:400 34px/1 var(--f-display)}
+.dl{display:flex;align-items:center;gap:12px;min-height:52px;font-size:16px;border-top:1px solid var(--rule)}
+.dl>span{flex:1;min-width:0}
+.sw{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font:600 13px var(--f-body);border:1px solid var(--rule);border-radius:var(--r-pill);background:transparent;color:var(--ink-2)}
+.sw.out{color:var(--danger);border-color:var(--danger)}
+.chs{--pad:0}
+.ch{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 18px;font-size:15px;border-top:1px solid var(--rule)}
+.ch:first-child{border-top:0}
+.ch .s{margin-left:auto;font:600 13px var(--f-body)}
+.ch .s.ok{color:var(--ok)}.ch .s.bad{color:var(--danger)}.ch .s.warn{color:var(--warn)}.ch .s.mut{color:var(--ink-2)}
+.ch small{display:block;color:var(--ink-2);font-size:13px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.health{--pad:14px;display:flex;gap:12px;align-items:center;font-size:14px}
+.ni-mark{display:inline-block;font:600 10px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;background:#1d1d1d;color:#fff;padding:4px 6px;border-radius:4px;vertical-align:middle;white-space:nowrap}
+.tabbar a .ico{color:inherit}
+.app main{padding-bottom:40px}
+.acts{display:flex;flex-direction:column;gap:10px}
+.acts2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sheet.inline{position:relative;left:auto;right:auto;bottom:auto;box-shadow:0 10px 40px -16px rgba(40,10,10,.35);border-radius:24px}
+.stage{background:color-mix(in srgb,var(--ink) 40%,var(--paper));border-radius:var(--r-lg);padding:28px 12px 12px}
+</style></head>
+<body>
+<div class="app has-tabbar">
+<header class="appbar"><img src="../assets/logo-ink.png" alt="O Cantinho da Mariana"><span style="flex:1"></span><span class="av" aria-label="Operadora AM">AM</span></header>
+<main>
+
+<p class="hello">Domingo, 29 de novembro<b>Bom dia</b></p>
+<section class="card pc" aria-labelledby="pd">
+  <span class="eyebrow brand">Pratos de hoje</span>
+  <h2 class="t" id="pd">Publicado às 11:42</h2>
+  <span class="status ok">Na televisão, no site e nas redes</span>
+  <div><div class="dl"><span>Sopa de legumes</span><button class="sw" type="button" aria-pressed="false">Disponível</button></div><div class="dl"><span>Bacalhau à Brás</span><button class="sw out" type="button" aria-pressed="true">Esgotado</button></div><div class="dl"><span>Frango assado com batata</span><button class="sw" type="button" aria-pressed="false">Disponível</button></div></div>
+  <a class="btn brand block" href="pd-editor.html">Editar pratos de hoje</a>
+</section>
+<p class="small muted"><span class="ni-mark">Parcial</span> O botão Disponível/Esgotado hoje existe no editor dos pratos de hoje, não no Início.</p>
+<h2 class="sec">Onde foi publicado</h2>
+<section class="card chs"><div class="ch"><span>Televisão</span><span class="s ok">✓ 11:42</span></div><div class="ch"><span>Site</span><span class="s ok">✓ 11:42</span></div><div class="ch"><span>Instagram</span><span class="s ok">✓ 11:43</span></div><div class="ch"><span>Facebook</span><span class="s ok">✓ 11:43</span></div></section>
+<h2 class="sec">Mais</h2>
+<nav class="tiles" aria-label="Secções"><a class="tile" href="foto-grelha.html"><i class="ico" style="--i:url(../assets/rapidos.svg)" aria-hidden="true"></i>Fotografias<small>24 fotografias</small></a><a class="tile" href="promo-lista.html"><i class="ico" style="--i:url(../assets/take_away.svg)" aria-hidden="true"></i>Promoções<small>1 activa</small></a><a class="tile" href="carta-lista.html"><i class="ico" style="--i:url(../assets/grelhados.svg)" aria-hidden="true"></i>Carta<small>14 secções</small></a><a class="tile" href="cont-lista.html"><i class="ico" style="--i:url(../assets/pastelaria.svg)" aria-hidden="true"></i>Bulgária<small>Conteúdos</small></a><a class="tile" href="fid-procurar.html"><i class="ico" style="--i:url(../assets/sobremesas.svg)" aria-hidden="true"></i>Clientes<small>Fidelização</small></a><a class="tile" href="pd-preview.html"><i class="ico" style="--i:url(../assets/cafetaria.svg)" aria-hidden="true"></i>Ver TV e site<small>Pré-visualizar</small></a></nav>
+<div class="card health"><span class="dot" style="color:var(--ok)"></span><span>Televisão ligada · conteúdo actualizado há 2 min</span></div>
+</main>
+<nav class="tabbar" aria-label="Operação"><a href="inicio-publicado.html" aria-current="page"><i class="ico" style="--i:url(../assets/cafetaria.svg)" aria-hidden="true"></i>Início</a><a href="pd-editor.html"><i class="ico" style="--i:url(../assets/juices.svg)" aria-hidden="true"></i>Hoje</a><a href="carta-lista.html"><i class="ico" style="--i:url(../assets/grelhados.svg)" aria-hidden="true"></i>Carta</a><a href="foto-grelha.html"><i class="ico" style="--i:url(../assets/rapidos.svg)" aria-hidden="true"></i>Fotografias</a></nav>
+</div>
+</body></html>

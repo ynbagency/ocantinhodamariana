@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Encomendas · Rejeitar — motivo</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:14px;word-break:break-all}
+.kv{display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center;font-size:15px}
+.kv>span:first-child{color:var(--ink-2)}
+.kv>b{font-weight:600;text-align:right}
+.list.card{padding-block:4px}
+</style></head>
+<body><span class="tag-ni">Não implementado</span>
+<div class="app">
+<header class="appbar"><a class="back" href="#" aria-label="Voltar">‹</a><h1>Rejeitar #0412</h1><span class="av" aria-label="Operadora AM">AM</span></header>
+<main>
+  <form class="card stack" style="--gap:12px">
+    <span class="label">Porque não pode aceitar?</span>
+    <label class="check"><input type="radio" name="m" checked><span>Esgotado: Frango no churrasco</span></label>
+    <label class="check"><input type="radio" name="m"><span>Sem capacidade para as 12:30</span></label>
+    <label class="check"><input type="radio" name="m"><span>Fora do horário de encomendas</span></label>
+    <label class="check"><input type="radio" name="m"><span>Outro motivo</span></label>
+    <textarea class="textarea" placeholder="Mensagem para o cliente (opcional)" aria-label="Mensagem para o cliente"></textarea>
+    <label class="check"><input type="checkbox" checked><span>Marcar Frango no churrasco como esgotado para hoje</span></label>
+  </form>
+  <div class="notice info"><span>O cliente recebe o motivo e o telefone 964 776 766.</span></div>
+  <button class="btn danger solid block" type="button">Rejeitar encomenda</button>
+  <a class="btn ghost block" href="#">Voltar</a>
+</main></div></body></html>

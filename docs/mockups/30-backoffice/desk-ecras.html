@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ecrãs · Computador — saúde</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:14px;word-break:break-all}
+.kv{display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center;font-size:15px}
+.kv>span:first-child{color:var(--ink-2)}
+.kv>b{font-weight:600;text-align:right}
+.list.card{padding-block:4px}
+.desk main h1{font:400 40px/1 var(--f-display)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.table tr.sel td{background:var(--tint)}
+.toolbar{display:flex;gap:12px;align-items:center}
+.toolbar .input{max-width:420px}</style></head>
+<body><span class="tag-ni">Não implementado</span>
+<div class="desk">
+<nav class="side" aria-label="Backoffice"><img src="../assets/logo-ink.png" alt="O Cantinho da Mariana">
+<a href="#"><i class="ico" style="--i:url(../assets/cafetaria.svg)"></i>Início</a>
+<a href="#"><i class="ico" style="--i:url(../assets/juices.svg)"></i>Pratos de hoje</a>
+<a href="#"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i>Carta</a>
+<a href="#"><i class="ico" style="--i:url(../assets/rapidos.svg)"></i>Fotografias</a>
+<a href="#"><i class="ico" style="--i:url(../assets/take_away.svg)"></i>Promoções</a>
+<a href="#"><i class="ico" style="--i:url(../assets/sobremesas.svg)"></i>Clientes</a>
+<span class="eyebrow grp">Administração</span>
+<a href="#"><i class="ico" style="--i:url(../assets/icon-pattern.svg)"></i>Publicações</a>
+<a href="#" aria-current="page"><i class="ico" style="--i:url(../assets/cafetaria.svg)"></i>Ecrãs</a>
+<a href="#"><i class="ico" style="--i:url(../assets/decoration.svg)"></i>Utilizadores</a>
+<a href="#"><i class="ico" style="--i:url(../assets/icon-pattern.svg)"></i>Auditoria</a>
+<a href="#"><i class="ico" style="--i:url(../assets/water.svg)"></i>Saúde do sistema</a>
+<a href="#"><i class="ico" style="--i:url(../assets/decoration.svg)"></i>Definições</a>
+</nav>
+<main>
+  <div class="between"><h1>Ecrãs</h1><a class="btn brand" href="#">Registar ecrã</a></div>
+  <div class="notice bad"><span><b>Balcão está offline há 2 h 30.</b> A TV mostra o último conteúdo guardado.</span></div>
+  <div class="cols">
+    <section class="card" style="--pad:8px 0">
+      <table class="table"><thead><tr><th>Ecrã</th><th>Estado</th><th>Último contacto</th><th>Agente</th><th>Conteúdo</th></tr></thead>
+      <tbody>
+        <tr class="sel"><td><b>Sala principal</b></td><td><span class="pill ok">Online</span></td><td>há 40 s</td><td>1.4.2</td><td>Hoje 11:42</td></tr>
+        <tr><td><b>Esplanada</b> <small class="muted">(exemplo)</small></td><td><span class="pill warn">Desactualizado</span></td><td>há 1 min</td><td>1.4.2</td><td>Ontem 11:30</td></tr>
+        <tr><td><b>Balcão</b> <small class="muted">(exemplo)</small></td><td><span class="pill bad">Offline</span></td><td>09:12</td><td>1.4.1</td><td>Ontem 11:30</td></tr>
+      </tbody></table>
+    </section>
+    <aside class="card stack" style="--gap:4px">
+      <div class="between" style="margin-bottom:8px"><h2 class="h3">Sala principal</h2><span class="status ok">Online</span></div>
+      <div class="kv"><span>Bundle</span><b class="mono">a3f9c1</b></div>
+      <div class="kv"><span>Disco livre</span><b>11,2 GB</b></div>
+      <div class="kv"><span>Rede</span><b>Wi-Fi · bom</b></div>
+      <div class="kv"><span>Temperatura</span><b>52 °C</b></div>
+      <div class="kv"><span>Último reinício</span><b>Hoje 07:58</b></div>
+      <div class="kv"><span>A passar</span><b>Comida + Bulgária + Hoje</b></div>
+      <div class="row" style="margin-top:10px"><a class="btn ghost sm" href="#">Ver registos</a><a class="btn danger sm" href="#">Substituir token</a></div>
+    </aside>
+  </div>
+</main></div></body></html>

@@ -73,7 +73,8 @@ class CoreWorkflowTest extends TestCase
  }
  public function test_operator_pages_render(): void {
   $this->actingAs($this->operator());
-  foreach(['/operacao/pratos-de-hoje','/operacao/conteudos','/operacao/fotografias','/operacao/fidelizacao','/operacao/definicoes','/operacao/preview/site','/operacao/preview/tv'] as $url) $this->get($url)->assertOk();
+  foreach(['/operacao/pratos-de-hoje','/operacao/conteudos','/operacao/fotografias','/operacao/fidelizacao','/operacao/preview/site','/operacao/preview/tv'] as $url) $this->get($url)->assertOk();
+  $this->get('/operacao/definicoes')->assertForbidden(); // restaurant facts are admin-only
  }
  public function test_heartbeat_is_csrf_exempt_but_device_auth_remains_required(): void {
   [$screen,$headers]=$this->device();

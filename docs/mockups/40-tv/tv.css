@@ -1,0 +1,72 @@
+/* 40-tv · base comum dos ecrãs de TV e do Raspberry Pi (direcção A «Casa portuguesa»).
+   Copiado de 01-anchors/tv.html, blocos [data-dir="a"], e endurecido para o MASTER_SPEC §8/§39:
+   canvas fixo 1920×1080, zona segura 48px, todo o texto do painel HOJE ≥ 40px.
+   Tudo vem com o prefixo .tv para ganhar a a.css (.dish, .list, .eyebrow) sem !important. */
+
+html,body{width:1920px;height:1080px;overflow:hidden}
+body{background:var(--paper)}
+
+/* Grelhas de zonas: 34/32/34 (normal) e 66/34 (promoção, destaque, cartões) */
+.tv{position:relative;width:1920px;height:1080px;display:grid;grid-template-columns:34fr 32fr 34fr;gap:24px;padding:48px;background:var(--paper);overflow:hidden}
+.tv.split{grid-template-columns:66fr 34fr}
+.tv.full{display:block}
+.tv .zone{position:relative;min-width:0;overflow:hidden;border-radius:var(--r-lg)}
+.tv .zone>.ph{position:absolute;inset:0}
+.tv .zone>.ph::after{left:auto;right:12px}
+
+/* Legenda sobre fotografia (zonas Comida e Bulgária) */
+.tv .cap{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:120px 40px 40px;background:linear-gradient(transparent,color-mix(in srgb,var(--brand-ink) 88%,transparent));color:#fff}
+.tv .eyebrow{font:600 24px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:inherit}
+.tv .cap h2{font:400 60px/1.02 var(--f-display);margin-top:14px}
+.tv .cap p{font:400 26px/1.35 var(--f-body);margin-top:12px;max-width:26ch;opacity:.92}
+.tv .brandmark{position:absolute;left:40px;top:36px;z-index:3;width:120px;filter:brightness(0) invert(1);opacity:.95}
+
+/* ───── Painel HOJE (âncora persistente). Texto ≥ 40px em todas as linhas. ───── */
+.tv .today{background:var(--surface);padding:48px 44px 40px;display:flex;flex-direction:column;gap:18px;box-shadow:0 1px 0 var(--rule),0 30px 60px -40px rgba(60,20,10,.35)}
+.tv .today h1{font:400 104px/1 var(--f-display);color:var(--brand)}
+.tv .today .date{font:400 40px/1.2 var(--f-body);color:var(--ink-2);margin-top:6px}
+.tv .today .list{display:flex;flex-direction:column;gap:16px;border-top:2px solid var(--brand);padding-top:26px}
+.tv .today .list>*+*{border-top:0}
+.tv .today .dish{display:flex;align-items:baseline;gap:16px;padding:0}
+.tv .today .dish .n{font:600 44px/1.1 var(--f-body);color:var(--ink);min-width:0;text-wrap:balance}
+.tv .today .dish::after{content:"";flex:1;min-width:24px;border-bottom:3px dotted var(--rule);transform:translateY(-10px);order:1}
+.tv .today .dish .ico{order:2;font-size:40px;color:var(--warm)}
+.tv .today .soup .n{font-weight:400}
+.tv .today .lbl{display:block;font:600 40px/1.1 var(--f-body);color:var(--warm)}
+.tv .today .soup .lbl{margin-bottom:4px}
+.tv .pricebox{margin-top:auto;display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--rule);padding-top:24px}
+.tv .pricebox .pr{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.tv .pricebox .pr .lbl{color:var(--brand);white-space:nowrap}
+.tv .price{font:600 76px/1 var(--f-body);color:var(--brand);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tv .price small{font-size:.5em;margin-left:4px}
+.tv .incl{font:400 40px/1.2 var(--f-body);color:var(--ink-2)}
+.tv .cta{font:400 40px/1.2 var(--f-body);color:var(--accent);display:flex;align-items:center;gap:18px}
+.tv .cta b{font-weight:600;white-space:nowrap}
+.tv .cta .ico{font-size:56px}
+
+/* Prato esgotado: riscado + selo (MASTER_SPEC §40: marcação com um toque) */
+.tv .today .item{display:flex;flex-direction:column;gap:10px}
+.tv .today .dish.out .n{text-decoration:line-through;text-decoration-thickness:4px;text-decoration-color:var(--brand);color:var(--ink-2);font-weight:400}
+.tv .today .dish.out .ico{opacity:.35}
+.tv .selo{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;font:600 40px/1 var(--f-body);color:var(--danger);border:3px solid currentColor;border-radius:var(--r-pill);padding:8px 24px 10px;transform:rotate(-2deg)}
+
+/* Painel HOJE de fallback: nunca campos vazios (§39) */
+.tv .today .ask{border-top:2px solid var(--brand);padding-top:30px;display:flex;flex-direction:column;gap:22px}
+.tv .today .ask .msg{font:400 68px/1.04 var(--f-display);color:var(--brand);text-wrap:balance}
+.tv .today .ask .sub{font:400 40px/1.2 var(--f-body);color:var(--ink-2)}
+.tv .today .ask .sub b{font-weight:600;color:var(--ink);white-space:nowrap}
+
+/* Cartões de marca e serviço (zona de 66%) */
+.tv .brandzone{background:var(--brand-ink);color:#fff}
+.tv .brandzone::before{content:"";position:absolute;inset:0;background:url(../assets/icon-pattern-white.svg) 0 0/576px auto;opacity:.06;pointer-events:none}
+.tv .cardzone{background:var(--surface);box-shadow:0 1px 0 var(--rule),0 30px 60px -40px rgba(60,20,10,.35)}
+.tv .big{font:400 132px/.98 var(--f-display);text-wrap:balance}
+.tv .mid{font:400 84px/1.02 var(--f-display);text-wrap:balance}
+.tv .body40{font:400 40px/1.3 var(--f-body)}
+.tv .eyebrow.lg{font-size:24px}
+
+/* Anotações de mockup (fora da zona segura, nunca vão para a TV real) */
+.safe{position:absolute;inset:48px;border:2px dashed rgba(0,160,255,.5);pointer-events:none;z-index:50;display:none}
+html.show-safe .safe{display:block}
+.tv-note{position:absolute;left:48px;top:12px;z-index:60;display:flex;gap:8px}
+.tv-note.bottom{top:auto;bottom:12px}

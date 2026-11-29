@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PWA · Encomendas — estado</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>.tl{list-style:none;margin:0;padding:0;display:grid}
+.tl li{position:relative;display:flex;gap:14px;align-items:flex-start;padding:0 0 22px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:10px;top:24px;bottom:2px;width:2px;background:var(--rule)}
+.tl li:last-child::before{display:none}
+.tl li.done::before{background:var(--ok)}
+.tl .dt{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--rule);background:var(--surface)}
+.tl .done .dt{background:var(--ok);border-color:var(--ok)}
+.tl .now .dt{border:6px solid var(--accent)}
+.tl .grow{flex:1}
+.tl small{display:block;font-size:13px;color:var(--ink-2)}
+.tl .t{font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.tl .todo b{color:var(--ink-2);font-weight:400}</style></head>
+<body><div class="app has-tabbar">
+<header class="appbar"><a class="back" href="enc-historico.html" aria-label="Voltar">←</a><h1>Encomenda n.º 0123</h1></header><main>
+  <section class="card brand stack" style="--pad:22px;--gap:8px">
+    <span class="eyebrow" style="color:var(--on-brand-2)">Estado</span>
+    <h2 class="h2">Em preparação</h2>
+    <p>Levante hoje às <b>12:45</b> no balcão. Diga o nome <b>Ana M.</b></p>
+  </section>
+  <section class="card" style="--pad:22px">
+    <ol class="tl"><li class="done"><span class="dt" aria-hidden="true"></span><span class="grow"><b>Recebida</b><small>Enviada ao restaurante</small></span><span class="t">12:03</span></li><li class="done"><span class="dt" aria-hidden="true"></span><span class="grow"><b>Aceite</b></span><span class="t">12:05</span></li><li class="now"><span class="dt" aria-hidden="true"></span><span class="grow"><b>Em preparação</b><small>A cozinha está a preparar</small></span><span class="t">12:20</span></li><li class="todo"><span class="dt" aria-hidden="true"></span><span class="grow"><b>Pronta</b></span><span class="t"><span class="tbd">~12:45</span></span></li><li class="todo"><span class="dt" aria-hidden="true"></span><span class="grow"><b>Levantada</b></span><span class="t"></span></li></ol>
+  </section>
+  <section class="card" style="--pad:8px 20px">
+    <div class="dish"><span class="n">2 × Frango no churrasco</span><span class="p">18,00 €</span></div>
+    <div class="dish"><span class="n">1 × Sopa grande</span><span class="p">4,00 €</span></div>
+    <div class="between" style="padding:12px 0"><b>Total · pagar no balcão <span class="tbd">por confirmar</span></b><b class="num">22,00 €</b></div>
+  </section>
+  <a class="btn ghost block" href="tel:964776766">Ligar 964 776 766</a>
+  <p class="small muted" style="text-align:center">Depois de aceite, para alterar ou cancelar ligue-nos.</p>
+</main>
+<nav class="tabbar" aria-label="Navegação">
+  <a href="hoje.html"><i class="ico" style="--i:url(../assets/rapidos.svg)"></i>Hoje</a>
+  <a href="menu.html"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i>Menu</a>
+  <a href="cartao.html"><i class="ico" style="--i:url(../assets/sobremesas.svg)"></i>Fidelização</a>
+  <a href="mais.html" aria-current="page"><i class="ico" style="--i:url(../assets/cafetaria.svg)"></i>Mais</a>
+</nav>
+</div>
+<span class="tag-ni">Não implementado</span>
+</body></html>

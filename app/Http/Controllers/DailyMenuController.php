@@ -5,31 +5,47 @@ use App\Domain\Publishing\PublishDailyMenu;
 use App\Models\DailyMenu;
 use App\Models\Publication;
 use Illuminate\Http\Request;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class DailyMenuController
 {
-    public function public()
-    {
-        $menu = DailyMenu::whereDate('service_date', today())->first();
-        $snapshot = $menu
-            ? Publication::where('daily_menu_id', $menu->id)->where('status', 'published')->orderByDesc('version')->first()?->payload
-            : null;
+    /** Days ahead that can be prepared and scheduled. */
+    public const PREPARE_DAYS = 14;
 
-        return view('public.today', compact('snapshot'));
+    /** Service date being edited: ?data=YYYY-MM-DD within [today, today+PREPARE_DAYS]. */
+    private function serviceDate(Request $request): Carbon
+    {
+        $raw = $request->input('data');
+        if (!$raw) return today();
+        try { $date = Carbon::createFromFormat('!Y-m-d', (string) $raw, config('app.timezone')); }
+        catch (\Throwable) { $date = null; }
+        if (!$date || $date->lt(today()) || $date->gt(today()->addDays(self::PREPARE_DAYS))) {
+            throw ValidationException::withMessages(['data' => 'Só é possível preparar menus de hoje até '.self::PREPARE_DAYS.' dias à frente.']);
+        }
+        return $date;
+    }
+
+    private function backTo(Carbon $date): RedirectResponse
+    {
+        return redirect()->route('operation.edit', $date->isToday() ? [] : ['data' => $date->toDateString()]);
     }
 
     public function edit(Request $request)
     {
         abort_unless($request->user()->isOperator(), 403);
-        $menu = DailyMenu::with('items')->firstOrNew(['service_date' => today()->toDateString()]);
+        $date = $this->serviceDate($request);
+        $menu = DailyMenu::with('items')->whereDate('service_date', $date)->first() ?? new DailyMenu(['service_date' => $date->toDateString()]);
         $publication = $menu->exists
             ? Publication::with('attempts')->where('daily_menu_id', $menu->id)->orderByDesc('version')->first()
             : null;
 
         $catalogue=\App\Models\MenuItem::visible()->with('category')->orderBy('name')->get();
         $media=\App\Models\MediaAsset::latest()->get();
-        return view('operation.daily-menu', compact('menu', 'publication','catalogue','media'));
+        $upcoming=DailyMenu::whereDate('service_date','>',today())->whereDate('service_date','<=',today()->addDays(self::PREPARE_DAYS))->orderBy('service_date')->get();
+        return view('operation.daily-menu', compact('menu','publication','catalogue','media','date','upcoming'));
     }
 
     public function store(Request $request)
@@ -47,6 +63,10 @@ class DailyMenuController
         ];
         foreach(['soup','dish1','dish2'] as $key){$rules[$key.'_source_id']='nullable|integer|exists:menu_items,id';$rules[$key.'_photo_id']='nullable|integer|exists:media_assets,id';}
         $data=$request->validate($rules);
+        $date=$this->serviceDate($request);
+        if(($data['intent']??'draft')==='publish' && !$date->isToday()) {
+            throw ValidationException::withMessages(['publish'=>'Um dia futuro não pode ser publicado já: guarde e agende a publicação.']);
+        }
         $prepared=[];
         foreach(['soup'=>'sopa','dish1'=>'prato','dish2'=>'prato'] as $key=>$category){
             $source=null;
@@ -61,11 +81,9 @@ class DailyMenuController
             throw \Illuminate\Validation\ValidationException::withMessages(['publish'=>'É necessário pelo menos um prato disponível.']);
         }
 
-        DB::transaction(function () use ($data, $request,$prepared) {
-            $menu = DailyMenu::firstOrCreate(
-                ['service_date' => today()->toDateString()],
-                ['created_by' => $request->user()->id]
-            );
+        DB::transaction(function () use ($data, $request,$prepared,$date) {
+            $menu = DailyMenu::whereDate('service_date',$date)->first()
+                ?? DailyMenu::create(['service_date' => $date->toDateString(), 'created_by' => $request->user()->id]);
             $menu=DailyMenu::whereKey($menu->id)->lockForUpdate()->firstOrFail();
             // A published snapshot stays immutable and live while the operator edits
             // the next draft. `status=draft` refers to the working copy only.
@@ -79,8 +97,8 @@ class DailyMenuController
             if(($data['intent']??'draft')==='publish') app(PublishDailyMenu::class)->execute($menu);
         });
 
-        if(($data['intent']??'draft')==='publish') return redirect()->route('operation.edit')->with('success','Pratos guardados e publicados no site e no conteúdo da TV.');
-        return redirect()->route('operation.edit')->with('success', 'Rascunho guardado. Qualquer agendamento anterior foi cancelado; a versão pública mantém-se ativa.');
+        if(($data['intent']??'draft')==='publish') return $this->backTo($date)->with('success','Pratos guardados e publicados no site e no conteúdo da TV.');
+        return $this->backTo($date)->with('success', 'Rascunho guardado. Qualquer agendamento anterior foi cancelado; a versão pública mantém-se ativa.');
     }
 
     public function publish(Request $request, PublishDailyMenu $publisher)
@@ -93,32 +111,36 @@ class DailyMenuController
             return back()->withErrors(['publish' => $e->getMessage()]);
         }
 
-        return redirect()->route('operation.edit')->with('success', 'Publicado no site e na TV. Redes sociais ficam pendentes até estarem configuradas.');
+        return redirect()->route('operation.edit')->with('success', 'Publicado no site e na TV.');
     }
 
     public function copyYesterday(Request $request)
     {
-        DB::transaction(function () use ($request) {
-            $source=DailyMenu::whereDate('service_date',today()->subDay())->first();
+        $date=$this->serviceDate($request);
+        DB::transaction(function () use ($request,$date) {
+            $source=DailyMenu::whereDate('service_date',$date->copy()->subDay())->first();
             $snapshot=$source ? Publication::where('daily_menu_id',$source->id)->where('status','published')->latest('version')->first()?->payload : null;
-            if(!$snapshot) throw \Illuminate\Validation\ValidationException::withMessages(['copy'=>'Ontem não foi publicado nenhum menu.']);
-            $menu=DailyMenu::firstOrCreate(['service_date'=>today()->toDateString()],['created_by'=>$request->user()->id]);
+            if(!$snapshot) throw \Illuminate\Validation\ValidationException::withMessages(['copy'=>'No dia anterior não foi publicado nenhum menu.']);
+            $menu=DailyMenu::whereDate('service_date',$date)->first() ?? DailyMenu::create(['service_date'=>$date->toDateString(),'created_by'=>$request->user()->id]);
             $menu=DailyMenu::whereKey($menu->id)->lockForUpdate()->firstOrFail();
-            if($menu->items()->exists()) throw \Illuminate\Validation\ValidationException::withMessages(['copy'=>'O rascunho de hoje já contém pratos. A cópia não o substituiu.']);
+            if($menu->items()->exists()) throw \Illuminate\Validation\ValidationException::withMessages(['copy'=>'O rascunho deste dia já contém pratos. A cópia não o substituiu.']);
             $menu->update(['price_cents'=>$snapshot['price_cents']??null,'status'=>'draft','scheduled_at'=>null]);
             foreach($snapshot['items'] as $item) $menu->items()->create(array_replace($item,['available'=>true]));
             app(\App\Domain\Operations\Audit::class)->write('daily-menu.copied-yesterday',$menu,[], $request);
         });
-        return back()->with('success','Menu de ontem copiado para o rascunho. Reveja os pratos antes de publicar.');
+        return back()->with('success','Menu do dia anterior copiado para o rascunho. Reveja os pratos antes de publicar.');
     }
 
     public function schedule(Request $request)
     {
-        $data=$request->validate(['scheduled_at'=>'required|date|after:now|before:tomorrow']);
-        DB::transaction(function () use ($data,$request) {
-            $menu=DailyMenu::whereDate('service_date',today())->lockForUpdate()->firstOrFail();
+        $date=$this->serviceDate($request);
+        $data=$request->validate(['scheduled_at'=>'required|date|after:now']);
+        $at=Carbon::parse($data['scheduled_at'],config('app.timezone'))->setTimezone(config('app.timezone'));
+        if(!$at->isSameDay($date)) throw ValidationException::withMessages(['scheduled_at'=>'A hora tem de ser no próprio dia do menu.']);
+        DB::transaction(function () use ($at,$request,$date) {
+            $menu=DailyMenu::whereDate('service_date',$date)->lockForUpdate()->firstOrFail();
             if(!$menu->items()->where('available',true)->exists()) throw \Illuminate\Validation\ValidationException::withMessages(['scheduled_at'=>'Guarde pelo menos um prato disponível antes de agendar.']);
-            $menu->update(['scheduled_at'=>\Illuminate\Support\Carbon::parse($data['scheduled_at'])->setTimezone(config('app.timezone')),'status'=>'scheduled']);
+            $menu->update(['scheduled_at'=>$at,'status'=>'scheduled']);
             app(\App\Domain\Operations\Audit::class)->write('daily-menu.scheduled',$menu,['scheduled_at'=>$menu->scheduled_at->toIso8601String()],$request);
         });
         return back()->with('success','Publicação agendada. Editar e guardar o rascunho cancela este agendamento.');
@@ -126,8 +148,9 @@ class DailyMenuController
 
     public function cancelSchedule(Request $request)
     {
-        DB::transaction(function() use($request) {
-            $menu=DailyMenu::whereDate('service_date',today())->whereNotNull('scheduled_at')->lockForUpdate()->first();
+        $date=$this->serviceDate($request);
+        DB::transaction(function() use($request,$date) {
+            $menu=DailyMenu::whereDate('service_date',$date)->whereNotNull('scheduled_at')->lockForUpdate()->first();
             if(!$menu) return;
             $menu->update(['scheduled_at'=>null,'status'=>'draft']);
             app(\App\Domain\Operations\Audit::class)->write('daily-menu.schedule-cancelled',$menu,[],$request);

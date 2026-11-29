@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PWA · Encomendas — carrinho</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>.qty{display:inline-flex;align-items:center;border:1px solid var(--rule);border-radius:var(--r-pill);background:var(--surface)}
+.qty button{width:44px;height:44px;border:0;background:transparent;font:600 20px var(--f-body);color:var(--ink);border-radius:50%}
+.qty span{min-width:22px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}</style></head>
+<body><div class="app has-tabbar">
+<header class="appbar"><a class="back" href="enc-lista.html" aria-label="Voltar">←</a><h1>A sua encomenda</h1></header><main>
+  <section class="card" style="--pad:8px 20px">
+    <div class="list">
+      <div class="li"><span class="grow"><b>Frango no churrasco</b><small>9,00 € · acompanhamentos: <span class="tbd">escolha por definir</span></small></span><span class="qty"><button type="button" aria-label="Menos">−</button><span>2</span><button type="button" aria-label="Mais">+</button></span></div>
+      <div class="li"><span class="grow"><b>Sopa grande</b><small>4,00 €</small></span><span class="qty"><button type="button" aria-label="Remover">×</button><span>1</span><button type="button" aria-label="Mais">+</button></span></div>
+    </div>
+  </section>
+  <div class="field"><label for="nt">Nota para a cozinha <span class="muted">(opcional)</span></label><textarea class="textarea" id="nt" placeholder="Ex.: sem picante"></textarea><span class="hint">Alergias: ligue-nos para confirmar.</span></div>
+  <section class="card stack" style="--pad:20px;--gap:10px">
+    <div class="between"><span>Subtotal</span><b class="num">22,00 €</b></div>
+    <div class="between small muted"><span>Pagamento</span><span><span class="tbd">No balcão, ao levantar</span></span></div>
+    <hr class="divider">
+    <div class="between"><b>Total</b><b class="num" style="font-size:20px">22,00 €</b></div>
+  </section>
+  <a class="btn primary block" href="enc-hora.html">Escolher hora de recolha</a>
+</main>
+<nav class="tabbar" aria-label="Navegação">
+  <a href="hoje.html"><i class="ico" style="--i:url(../assets/rapidos.svg)"></i>Hoje</a>
+  <a href="menu.html" aria-current="page"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i>Menu</a>
+  <a href="cartao.html"><i class="ico" style="--i:url(../assets/sobremesas.svg)"></i>Fidelização</a>
+  <a href="mais.html"><i class="ico" style="--i:url(../assets/cafetaria.svg)"></i>Mais</a>
+</nav>
+</div>
+<span class="tag-ni">Não implementado</span>
+</body></html>

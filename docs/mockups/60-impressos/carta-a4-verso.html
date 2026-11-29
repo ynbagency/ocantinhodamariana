@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Impressos · Carta A4 — verso</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<link rel="stylesheet" href="print.css">
+<script src="../shared/frame.js"></script>
+<script src="print.js"></script>
+<style>
+/* Carta geral A4 (210×297 mm), verso. Take Away (ao quilo), Menus Take Away, Cafetaria, Águas e Sumos,
+   Cervejas, Vinhos, Aperitivos e Espirituosas — 1:1 com o CantinhoMenuSeeder. Margem 10 mm (38 px). */
+html,body{width:794px;height:1123px}
+.page{padding:38px 38px 30px;display:flex;flex-direction:column;gap:22px}
+.mast{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.mast .logo{width:84px}
+.tw{background:var(--paper);border-radius:16px;padding:20px 22px 18px;position:relative}
+.tw .top2{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:14px}
+.tw .top2 .disp{font-size:40px;color:var(--brand);display:flex;align-items:center;gap:12px}
+.tw .top2 .disp .ico{font-size:34px;color:var(--warm)}
+.tw .call{display:flex;align-items:center;gap:10px;background:var(--brand);color:var(--on-brand);border-radius:var(--r-pill);padding:10px 18px;font:600 20px/1 var(--f-body);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tw .call small{font:600 10px/1.2 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--on-brand-2)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.menu{font-size:12px}
+.sub{font:600 10px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--warm);margin-bottom:6px;display:block}
+.span2{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-content:start}
+.span2 .sub{grid-column:1/-1}
+.drinks .cat+.cat{margin-top:1.3em}
+.foot{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-top:1px solid var(--rule);padding-top:10px}
+</style></head>
+<body>
+<div class="page">
+  <header class="mast">
+    <span class="eb brand">Take away e bebidas</span>
+    <img class="logo" src="../assets/logo-ink.png" alt="O Cantinho da Mariana">
+  </header>
+
+  <section class="tw" aria-label="Take away">
+    <div class="top2">
+      <h2 class="disp"><i class="ico" style="--i:url(../assets/take_away.svg)"></i>Take Away</h2>
+      <span class="call"><small>Encomendas</small>964 776 766</span>
+    </div>
+    <div class="g3 menu">
+      <div class="span2">
+        <span class="sub">Ao quilo e à unidade</span>
+        <div>
+          <div class="it"><span>Frango churrasco</span><span class="p">14,90 € <small>/kg</small></span></div>
+          <div class="it"><span>Grelhada mista</span><span class="p">16,50 € <small>/kg</small></span></div>
+          <div class="it"><span>Entrecosto</span><span class="p">18,50 € <small>/kg</small></span></div>
+          <div class="it"><span>Secretos de porco preto</span><span class="p">19,50 € <small>/kg</small></span></div>
+          <div class="it"><span>Plumas de porco preto</span><span class="p">19,50 € <small>/kg</small></span></div>
+          <div class="it"><span>Espetadas</span><span class="p">15,50 € <small>/kg</small></span></div>
+          <div class="it"><span>Costeletas de porco</span><span class="p">15,50 € <small>/kg</small></span></div>
+          <div class="it"><span>Febras</span><span class="p">15,50 € <small>/kg</small></span></div>
+          <div class="it"><span>Entremeada</span><span class="p">16,50 € <small>/kg</small></span></div>
+          <div class="it"><span>Salsichas</span><span class="p">15,50 € <small>/kg</small></span></div>
+        </div>
+        <div>
+          <div class="it"><span>Alheira</span><span class="p">15,50 € <small>/kg</small></span></div>
+          <div class="it"><span>Batata frita</span><span class="p">9,50 € <small>/kg</small></span></div>
+          <div class="it"><span>Batatas a murro</span><span class="p">7,00 € <small>/kg</small></span></div>
+          <div class="it"><span>Arroz</span><span class="p">6,50 € <small>/kg</small></span></div>
+          <div class="it"><span>Arroz de feijão</span><span class="p">6,50 € <small>/kg</small></span></div>
+          <div class="it"><span>Feijão preto</span><span class="p">7,00 € <small>/kg</small></span></div>
+          <div class="it"><span>Migas</span><span class="p">7,50 € <small>/kg</small></span></div>
+          <div class="it"><span>Sopa pequena</span><span class="p">2,00 €</span></div>
+          <div class="it"><span>Sopa grande</span><span class="p">4,00 €</span></div>
+        </div>
+      </div>
+      <div class="cat">
+        <span class="sub">Menus Take Away</span>
+        <div class="it"><span>Frango no churrasco</span><span class="p">9,00 €</span></div>
+        <div class="it"><span>Grelhada mista</span><span class="p">11,00 €</span></div>
+        <div class="it"><span>Picanha</span><span class="p">13,00 €</span></div>
+        <div class="it"><span>Secretos de porco</span><span class="p">13,00 €</span></div>
+        <div class="it"><span>Entrecosto</span><span class="p">11,00 €</span></div>
+        <div class="it"><span>Costeleta com ovo</span><span class="p">10,00 €</span></div>
+        <div class="it"><span>Entremeada</span><span class="p">9,00 €</span></div>
+        <div class="it"><span>Alheira com ovo</span><span class="p">9,00 €</span></div>
+        <div class="it"><span>Hambúrguer com ovo</span><span class="p">9,00 €</span></div>
+        <div class="it"><span>Salsichas (2 unid.) com ovo</span><span class="p">9,00 €</span></div>
+        <div class="it"><span>Dourada</span><span class="p">11,00 €</span></div>
+        <div class="it"><span>Robalo</span><span class="p">11,00 €</span></div>
+        <p class="note">Preços exclusivos para take-away. Os menus take-away incluem 3 acompanhamentos à escolha. Não incluem sopa, pão, azeitonas, bebida ou café.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="g3 menu drinks">
+    <div>
+      <section class="cat">
+        <h2><i class="ico" style="--i:url(../assets/cafetaria.svg)"></i>Cafetaria</h2>
+        <div class="it"><span>Café</span><span class="p">0,90 €</span></div>
+        <div class="it"><span>Abatanado</span><span class="p">1,00 €</span></div>
+        <div class="it"><span>Carioca de café</span><span class="p">0,90 €</span></div>
+        <div class="it"><span>Carioca de limão</span><span class="p">0,70 €</span></div>
+        <div class="it"><span>Garoto</span><span class="p">0,95 €</span></div>
+        <div class="it"><span>Meia de leite</span><span class="p">1,50 €</span></div>
+        <div class="it"><span>Galão</span><span class="p">1,50 €</span></div>
+        <div class="it"><span>Chá (variedades disponíveis)</span><span class="p">0,90 €</span></div>
+      </section>
+      <section class="cat">
+        <h2><i class="ico" style="--i:url(../assets/cerveja.svg)"></i>Cervejas</h2>
+        <div class="it"><span>Fino</span><span class="p">1,20 €</span></div>
+        <div class="it"><span>Cerveja mini</span><span class="p">1,30 €</span></div>
+        <div class="it"><span>Cerveja 33 cl</span><span class="p">1,50 €</span></div>
+        <div class="it"><span>Caneca 40 cl</span><span class="p">2,30 €</span></div>
+      </section>
+    </div>
+    <div>
+      <section class="cat">
+        <h2><i class="ico" style="--i:url(../assets/water.svg)"></i>Águas e Sumos</h2>
+        <div class="it"><span>Refrigerante 33 cl</span><span class="p">1,80 €</span></div>
+        <div class="it"><span>Néctar de fruta</span><span class="p">1,70 €</span></div>
+        <div class="it"><span>Água sem gás 33 cl</span><span class="p">0,90 €</span></div>
+        <div class="it"><span>Água sem gás 50 cl</span><span class="p">1,00 €</span></div>
+        <div class="it"><span>Água sem gás 1,5 l</span><span class="p">1,50 €</span></div>
+        <div class="it"><span>Água com gás</span><span class="p">1,40 €</span></div>
+        <div class="it"><span>Água com gás de sabores</span><span class="p">1,50 €</span></div>
+      </section>
+      <section class="cat">
+        <h2><i class="ico" style="--i:url(../assets/vinho.svg)"></i>Vinhos</h2>
+        <div class="it"><span>Vinho branco Vivere 20 cl</span><span class="p">1,50 €</span></div>
+        <div class="it"><span>Vinho branco Vivere 25 cl</span><span class="p">2,00 €</span></div>
+        <div class="it"><span>Vinho branco Vivere 50 cl</span><span class="p">3,00 €</span></div>
+        <div class="it"><span>Vinho branco Vivere 1 l</span><span class="p">5,80 €</span></div>
+        <div class="it"><span>Copo de vinho pequeno</span><span class="p">0,70 €</span></div>
+        <div class="it"><span>Copo de vinho grande</span><span class="p">0,80 €</span></div>
+      </section>
+    </div>
+    <div>
+      <section class="cat">
+        <h2><i class="ico" style="--i:url(../assets/espirituosas.svg)"></i>Aperitivos e Espirituosas</h2>
+        <div class="it"><span>Martini 6 cl</span><span class="p">1,50 €</span></div>
+        <div class="it"><span>Martini com cerveja</span><span class="p">1,90 €</span></div>
+        <div class="it"><span>Moscatel com gasosa</span><span class="p">1,90 €</span></div>
+        <div class="it"><span>Amêndoa amarga</span><span class="p">2,50 €</span></div>
+        <div class="it"><span>Licor Beirão</span><span class="p">2,50 €</span></div>
+        <div class="it"><span>Vinho do Porto (copo pequeno)</span><span class="p">1,70 €</span></div>
+        <div class="it"><span>Favaios 6 cl</span><span class="p">1,50 €</span></div>
+        <div class="it"><span>Whisky novo (dose pequena)</span><span class="p">4,50 €</span></div>
+        <div class="it"><span>Whisky velho (dose pequena)</span><span class="p">5,50 €</span></div>
+        <div class="it"><span>Shot de vodka</span><span class="p">2,00 €</span></div>
+      </section>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <p class="legal"><span class="tbd">[Preços com IVA incluído à taxa em vigor · Alergénios: peça informação ao nosso pessoal — textos legais por aprovar]</span></p>
+    <p class="contact" style="text-align:right;display:block">Todos os dias, das 8h às 22h<br>Av. Visconde de Alverca, n.º 46 · Condeixa-a-Nova</p>
+  </footer>
+  <div class="safe"></div>
+</div>
+<span class="tag-ni">Não implementado</span>
+</body></html>

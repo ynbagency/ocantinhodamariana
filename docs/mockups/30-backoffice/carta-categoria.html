@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carta · Secção — editar</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>
+.ph[data-label=""]::after{display:none}
+.hello{font-size:15px;color:var(--ink-2)}
+.hello b{display:block;font:400 30px/1.05 var(--f-display);color:var(--ink);margin-top:2px}
+.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.pc{--pad:22px;display:flex;flex-direction:column;gap:14px}
+.pc h2.t{font:400 34px/1 var(--f-display)}
+.dl{display:flex;align-items:center;gap:12px;min-height:52px;font-size:16px;border-top:1px solid var(--rule)}
+.dl>span{flex:1;min-width:0}
+.sw{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font:600 13px var(--f-body);border:1px solid var(--rule);border-radius:var(--r-pill);background:transparent;color:var(--ink-2)}
+.sw.out{color:var(--danger);border-color:var(--danger)}
+.chs{--pad:0}
+.ch{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 18px;font-size:15px;border-top:1px solid var(--rule)}
+.ch:first-child{border-top:0}
+.ch .s{margin-left:auto;font:600 13px var(--f-body)}
+.ch .s.ok{color:var(--ok)}.ch .s.bad{color:var(--danger)}.ch .s.warn{color:var(--warn)}.ch .s.mut{color:var(--ink-2)}
+.ch small{display:block;color:var(--ink-2);font-size:13px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.health{--pad:14px;display:flex;gap:12px;align-items:center;font-size:14px}
+.ni-mark{display:inline-block;font:600 10px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;background:#1d1d1d;color:#fff;padding:4px 6px;border-radius:4px;vertical-align:middle;white-space:nowrap}
+.tabbar a .ico{color:inherit}
+.app main{padding-bottom:40px}
+.acts{display:flex;flex-direction:column;gap:10px}
+.acts2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sheet.inline{position:relative;left:auto;right:auto;bottom:auto;box-shadow:0 10px 40px -16px rgba(40,10,10,.35);border-radius:24px}
+.stage{background:color-mix(in srgb,var(--ink) 40%,var(--paper));border-radius:var(--r-lg);padding:28px 12px 12px}
+
+.icons{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.icons label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:72px;border-radius:var(--r-md);border:1px solid var(--rule);background:var(--surface);font:400 11px var(--f-body);color:var(--ink-2);cursor:pointer;text-align:center;padding:4px}
+.icons label .ico{font-size:28px;color:var(--warm)}
+.icons input{position:absolute;opacity:0}
+.icons label:has(input:checked){border:2px solid var(--brand);color:var(--brand);background:var(--tint)}
+.slugrow{display:flex;align-items:center;border:1px solid var(--rule);border-radius:var(--r-md);background:var(--surface);overflow:hidden}
+.slugrow span{padding:0 0 0 14px;color:var(--ink-2);font-size:15px;white-space:nowrap}
+.slugrow .input{border:0;padding-left:2px}
+</style></head>
+<body>
+<div class="app">
+<header class="appbar"><a class="back" href="carta-lista.html" aria-label="Voltar">←</a><h1>Secção</h1></header>
+<main>
+
+<section class="card stack" style="--pad:18px">
+  <div class="field"><label for="nm">Nome</label><input class="input" id="nm" value="Menu Grelhados"></div>
+  <div class="field"><label for="sl">Endereço curto <span class="ni-mark">Não implementado</span></label><div class="slugrow"><span>/menu/</span><input class="input" id="sl" value="grelhados" autocapitalize="off"></div>
+    <span class="hint">Só letras minúsculas, números e hífenes. Mudar este endereço parte ligações antigas.</span></div>
+  <div class="field"><span class="label">Tipo</span><div class="seg" role="radiogroup"><button aria-pressed="true">Pratos</button><button aria-pressed="false">Sopas</button><button aria-pressed="false">Outros</button></div>
+    <span class="hint">Pratos e sopas podem ser escolhidos nos pratos de hoje.</span></div>
+</section>
+<section class="card stack" style="--pad:18px">
+  <span class="label">Ícone <span class="ni-mark">Não implementado</span></span>
+  <div class="icons"><label><i class="ico" style="--i:url(../assets/grelhados.svg)" aria-hidden="true"></i><input type="radio" name="ic" checked>grelhados</label><label><i class="ico" style="--i:url(../assets/rapidos.svg)" aria-hidden="true"></i><input type="radio" name="ic" >rapidos</label><label><i class="ico" style="--i:url(../assets/pastelaria.svg)" aria-hidden="true"></i><input type="radio" name="ic" >pastelaria</label><label><i class="ico" style="--i:url(../assets/sobremesas.svg)" aria-hidden="true"></i><input type="radio" name="ic" >sobremesas</label><label><i class="ico" style="--i:url(../assets/take_away.svg)" aria-hidden="true"></i><input type="radio" name="ic" >take away</label><label><i class="ico" style="--i:url(../assets/cafetaria.svg)" aria-hidden="true"></i><input type="radio" name="ic" >cafetaria</label><label><i class="ico" style="--i:url(../assets/water.svg)" aria-hidden="true"></i><input type="radio" name="ic" >water</label><label><i class="ico" style="--i:url(../assets/juices.svg)" aria-hidden="true"></i><input type="radio" name="ic" >juices</label><label><i class="ico" style="--i:url(../assets/cerveja.svg)" aria-hidden="true"></i><input type="radio" name="ic" >cerveja</label><label><i class="ico" style="--i:url(../assets/vinho.svg)" aria-hidden="true"></i><input type="radio" name="ic" >vinho</label><label><i class="ico" style="--i:url(../assets/espirituosas.svg)" aria-hidden="true"></i><input type="radio" name="ic" >espirituosas</label><label><input type="radio" name="ic"><span style="font:600 20px var(--f-body)">—</span>Sem ícone</label></div>
+</section>
+<section class="card stack" style="--pad:18px">
+  <div class="field"><label for="no">Nota da secção</label><textarea class="textarea" id="no">Os menus incluem: 3 acompanhamentos à escolha, pão, azeitonas, sopa, bebida (água, refrigerante, copo de vinho* ou fino) e café. *O vinho Vivere não está incluído no menu.</textarea></div>
+  <div class="between"><span><b>Secção activa</b><small class="muted" style="display:block;font-size:13px">Aparece na carta pública</small></span><span class="switch on" role="switch" aria-checked="true"></span></div>
+</section>
+<a class="btn brand block" href="carta-lista.html">Guardar secção</a>
+</main>
+
+</div>
+</body></html>

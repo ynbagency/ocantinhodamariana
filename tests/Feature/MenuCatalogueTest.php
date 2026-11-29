@@ -55,7 +55,7 @@ class MenuCatalogueTest extends TestCase {
  public function test_photo_is_in_public_snapshot_and_checksummed_tv_bundle():void {
   Storage::fake('public');Storage::fake('local');
   Storage::disk('public')->put('test.jpg','image-bytes');
-  $media=MediaAsset::create(['disk'=>'public','path'=>'test.jpg','mime_type'=>'image/jpeg','sha256'=>hash('sha256','image-bytes'),'size_bytes'=>11]);
+  $media=MediaAsset::create(['disk'=>'public','path'=>'media/originals/test.jpg','web_path'=>'test.jpg','signage_path'=>'test.jpg','mime_type'=>'image/jpeg','sha256'=>hash('sha256','image-bytes'),'size_bytes'=>11]);
   $item=$this->item(['media_asset_id'=>$media->id]);
   $this->post('/operacao/pratos-de-hoje',['dish1_source_id'=>$item->id,'intent'=>'publish'])->assertSessionHasNoErrors();
   $snapshot=Publication::first()->payload;$this->assertSame($media->id,$snapshot['items'][0]['media_asset_id']);

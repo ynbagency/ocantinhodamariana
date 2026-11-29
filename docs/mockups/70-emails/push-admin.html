@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notificações · Gestor — alertas no ecrã de bloqueio</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<link rel="stylesheet" href="push.css">
+<script src="../shared/frame.js"></script>
+<style>/* Alertas operacionais ao gestor (MASTER_SPEC §9, §16 «expose permanent failures», §52: só mensagens accionáveis). */</style></head>
+<body>
+<div class="lock">
+  <div class="sbar"><span>13:10</span><span class="ind" aria-hidden="true">5G <span class="bat"></span></span></div>
+  <div class="clock"><div class="d">Domingo, 29 de novembro</div><div class="t">13:10</div></div>
+
+  <div class="nstack">
+    <span class="state-label nlabel">Reposto</span>
+    <article class="notif done">
+      <span class="appico"><img src="../assets/logo-white.png" alt=""></span>
+      <div class="nh"><span>Cantinho · Gestão</span><time>agora</time></div>
+      <div class="nt">A televisão da sala voltou a ligar</div>
+      <div class="nb">Já mostra os pratos de hoje.</div>
+    </article>
+
+    <span class="state-label nlabel">Falha nas redes sociais</span>
+    <article class="notif crit">
+      <span class="appico"><img src="../assets/logo-white.png" alt=""></span>
+      <div class="nh"><span>Cantinho · Gestão</span><time>13:04</time></div>
+      <div class="nt">O Instagram não publicou</div>
+      <div class="nb">A televisão e o site estão actualizados. Toque para publicar à mão.</div>
+    </article>
+
+    <span class="state-label nlabel">Ecrã sem ligação</span>
+    <article class="notif crit">
+      <span class="appico"><img src="../assets/logo-white.png" alt=""></span>
+      <div class="nh"><span>Cantinho · Gestão</span><time>12:56</time></div>
+      <div class="nt">A televisão da sala está sem ligação</div>
+      <div class="nb">Sem sinal há <span class="tbd">15 min</span>. Veja se a caixa atrás da televisão está ligada.</div>
+    </article>
+  </div>
+
+  <p class="legend">Só alertas em que o gestor pode fazer alguma coisa. Problemas técnicos sem acção possível vão para o suporte técnico. Ícone e nome da app provisórios.</p>
+  <div class="qa" aria-hidden="true"><span></span><span></span></div>
+  <div class="home" aria-hidden="true"></div>
+</div>
+<span class="tag-ni">Não implementado</span>
+</body></html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ecrãs · Detalhe — offline</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:14px;word-break:break-all}
+.kv{display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center;font-size:15px}
+.kv>span:first-child{color:var(--ink-2)}
+.kv>b{font-weight:600;text-align:right}
+.list.card{padding-block:4px}
+
+.steps{counter-reset:s;display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.steps li{counter-increment:s;display:flex;gap:12px;font-size:16px}
+.steps li::before{content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--tint);color:var(--brand);display:grid;place-items:center;font:600 14px var(--f-body);flex:none}</style></head>
+<body><span class="tag-ni">Não implementado</span>
+<div class="app">
+<header class="appbar"><a class="back" href="#" aria-label="Voltar">‹</a><h1>Balcão</h1><span class="av" aria-label="Operadora AM">AM</span></header>
+<main>
+  <section class="card stack" style="--gap:10px">
+    <span class="status bad">Offline há 2 h 30</span>
+    <p class="muted">Último contacto às 09:12. A TV continua a mostrar o último conteúdo guardado (de ontem) se estiver ligada.</p>
+  </section>
+  <h2 class="sec">O que fazer</h2>
+  <section class="card">
+    <ol class="steps">
+      <li><span>Confirme se a televisão está ligada e na entrada certa.</span></li>
+      <li><span>Desligue o Raspberry Pi da tomada, espere 10 segundos e volte a ligar. Aguarde 2 minutos.</span></li>
+      <li><span>Confirme se a internet do restaurante funciona noutro aparelho.</span></li>
+      <li><span>Se continuar offline, contacte o apoio técnico.</span></li>
+    </ol>
+  </section>
+  <a class="btn brand block" href="#">Verificar agora</a>
+  <a class="btn ghost block" href="#">Ligar ao apoio</a>
+  <details class="card" style="--pad:16px 18px"><summary class="label" style="min-height:44px;display:flex;align-items:center">Detalhe técnico</summary><p class="mono muted">último erro: sync timeout · agente 1.4.2 · conteúdo 2026-11-28 11:30</p></details>
+</main></div></body></html>

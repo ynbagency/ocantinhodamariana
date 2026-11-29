@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PWA · Encomendas — escolher</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--rule);border-radius:var(--r-pill);background:var(--surface)}
+.qty button{width:44px;height:44px;border:0;background:transparent;font:600 20px var(--f-body);color:var(--ink);border-radius:50%}
+.qty span{min-width:22px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-inline:-16px;padding:2px 16px 6px;scrollbar-width:none}
+.chips a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:var(--r-pill);background:var(--surface);box-shadow:0 1px 0 var(--rule);font:600 14px var(--f-body);color:var(--ink);text-decoration:none}
+.chips a .ico{font-size:18px;color:var(--warm)}
+.chips a[aria-current]{background:var(--brand);color:var(--on-brand)}
+.chips a[aria-current] .ico{color:var(--on-brand)}
+.fav{width:44px;height:44px;border:0;background:transparent;font:400 22px var(--f-body);color:var(--ink-2);flex:none;margin-left:-10px}
+.fav.on{color:var(--brand)}
+.oi.out b{color:var(--ink-2);text-decoration:line-through}
+.cartbar{position:fixed;left:12px;right:12px;bottom:76px;max-width:456px;margin-inline:auto;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 8px 0 20px;border-radius:var(--r-pill);background:var(--brand);color:var(--on-brand);text-decoration:none;font-weight:600;box-shadow:0 10px 30px -10px rgba(40,10,10,.45)}
+.cartbar .go{background:var(--surface);color:var(--brand);border-radius:var(--r-pill);min-height:44px;padding:0 16px;display:inline-flex;align-items:center}
+.app:has(.cartbar) main{padding-bottom:96px}</style></head>
+<body><div class="app has-tabbar">
+<header class="appbar"><h1>Encomendar</h1><span class="pill neutral">Fase F</span></header><main>
+  <p class="muted">Para levantar no balcão. Hoje: recolhas entre <span class="tbd">12:00 e 21:30</span>.</p>
+  <nav class="chips" aria-label="Secções">
+    <a href="#" aria-current="true"><i class="ico" style="--i:url(../assets/take_away.svg)"></i>Menus take away</a><a href="#">Ao quilo</a><a href="#"><i class="ico" style="--i:url(../assets/sobremesas.svg)"></i>Sobremesas</a>
+  </nav>
+  <section class="card" style="--pad:8px 20px 12px">
+    <p class="small muted" style="padding-top:10px">Preços exclusivos para take-away. Os menus take-away incluem 3 acompanhamentos à escolha. Não incluem sopa, pão, azeitonas, bebida ou café.</p>
+    <div class="list">
+      <div class="li oi"><button class="fav on" type="button" aria-label="Remover dos favorito" aria-pressed="true">♥</button><span class="grow"><b>Frango no churrasco</b><small>9,00 €</small></span><span class="qty"><button type="button" aria-label="Menos">−</button><span>2</span><button type="button" aria-label="Mais">+</button></span></div>
+      <div class="li oi"><button class="fav" type="button" aria-label="Adicionar aos favorito" aria-pressed="false">♡</button><span class="grow"><b>Grelhada mista</b><small>11,00 €</small></span><button class="btn ghost sm" type="button">Adicionar</button></div>
+      <div class="li oi out"><button class="fav" type="button" aria-label="Adicionar aos favorito" aria-pressed="false">♡</button><span class="grow"><b>Picanha</b><small>13,00 €</small></span><span class="pill bad">Esgotado</span></div>
+      <div class="li oi"><button class="fav" type="button" aria-label="Adicionar aos favorito" aria-pressed="false">♡</button><span class="grow"><b>Secretos de porco</b><small>13,00 €</small></span><button class="btn ghost sm" type="button">Adicionar</button></div>
+      <div class="li oi"><button class="fav on" type="button" aria-label="Remover dos favorito" aria-pressed="true">♥</button><span class="grow"><b>Entrecosto</b><small>11,00 €</small></span><button class="btn ghost sm" type="button">Adicionar</button></div>
+      <div class="li oi"><button class="fav" type="button" aria-label="Adicionar aos favorito" aria-pressed="false">♡</button><span class="grow"><b>Costeleta com ovo</b><small>10,00 €</small></span><button class="btn ghost sm" type="button">Adicionar</button></div>
+      <div class="li oi"><button class="fav" type="button" aria-label="Adicionar aos favorito" aria-pressed="false">♡</button><span class="grow"><b>Dourada</b><small>11,00 €</small></span><button class="btn ghost sm" type="button">Adicionar</button></div>
+      <div class="li oi"><button class="fav" type="button" aria-label="Adicionar aos favorito" aria-pressed="false">♡</button><span class="grow"><b>Robalo</b><small>11,00 €</small></span><button class="btn ghost sm" type="button">Adicionar</button></div>
+    </div>
+  </section>
+  <section class="card" style="--pad:8px 20px 12px">
+    <h2 class="sec" style="padding-top:12px">Ao quilo e avulso</h2>
+    <div class="list">
+      <div class="li oi"><button class="fav" type="button" aria-label="Adicionar aos favorito" aria-pressed="false">♡</button><span class="grow"><b>Sopa grande</b><small>4,00 €</small></span><span class="qty"><button type="button" aria-label="Menos">−</button><span>1</span><button type="button" aria-label="Mais">+</button></span></div>
+      <div class="li oi"><button class="fav" type="button" aria-label="Adicionar aos favorito" aria-pressed="false">♡</button><span class="grow"><b>Batata frita</b><small>9,50 €/kg · quantidade <span class="tbd">mínima por definir</span></small></span><button class="btn ghost sm" type="button">Adicionar</button></div>
+    </div>
+  </section>
+</main>
+<a class="cartbar" href="enc-carrinho.html"><span>3 artigos · 22,00 €</span><span class="go">Ver encomenda</span></a>
+<nav class="tabbar" aria-label="Navegação">
+  <a href="hoje.html"><i class="ico" style="--i:url(../assets/rapidos.svg)"></i>Hoje</a>
+  <a href="menu.html" aria-current="page"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i>Menu</a>
+  <a href="cartao.html"><i class="ico" style="--i:url(../assets/sobremesas.svg)"></i>Fidelização</a>
+  <a href="mais.html"><i class="ico" style="--i:url(../assets/cafetaria.svg)"></i>Mais</a>
+</nav>
+</div>
+<span class="tag-ni">Não implementado</span>
+</body></html>

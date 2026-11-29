@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Promoções · Editar — janelas recorrentes</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>
+.ph[data-label=""]::after{display:none}
+.hello{font-size:15px;color:var(--ink-2)}
+.hello b{display:block;font:400 30px/1.05 var(--f-display);color:var(--ink);margin-top:2px}
+.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.pc{--pad:22px;display:flex;flex-direction:column;gap:14px}
+.pc h2.t{font:400 34px/1 var(--f-display)}
+.dl{display:flex;align-items:center;gap:12px;min-height:52px;font-size:16px;border-top:1px solid var(--rule)}
+.dl>span{flex:1;min-width:0}
+.sw{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font:600 13px var(--f-body);border:1px solid var(--rule);border-radius:var(--r-pill);background:transparent;color:var(--ink-2)}
+.sw.out{color:var(--danger);border-color:var(--danger)}
+.chs{--pad:0}
+.ch{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 18px;font-size:15px;border-top:1px solid var(--rule)}
+.ch:first-child{border-top:0}
+.ch .s{margin-left:auto;font:600 13px var(--f-body)}
+.ch .s.ok{color:var(--ok)}.ch .s.bad{color:var(--danger)}.ch .s.warn{color:var(--warn)}.ch .s.mut{color:var(--ink-2)}
+.ch small{display:block;color:var(--ink-2);font-size:13px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.health{--pad:14px;display:flex;gap:12px;align-items:center;font-size:14px}
+.ni-mark{display:inline-block;font:600 10px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;background:#1d1d1d;color:#fff;padding:4px 6px;border-radius:4px;vertical-align:middle;white-space:nowrap}
+.tabbar a .ico{color:inherit}
+.app main{padding-bottom:40px}
+.acts{display:flex;flex-direction:column;gap:10px}
+.acts2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sheet.inline{position:relative;left:auto;right:auto;bottom:auto;box-shadow:0 10px 40px -16px rgba(40,10,10,.35);border-radius:24px}
+.stage{background:color-mix(in srgb,var(--ink) 40%,var(--paper));border-radius:var(--r-lg);padding:28px 12px 12px}
+
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.days label{display:grid;place-items:center;min-height:48px;border-radius:var(--r-md);border:1px solid var(--rule);background:var(--surface);font:600 13px var(--f-body);cursor:pointer;position:relative}
+.days input{position:absolute;opacity:0}
+.days label:has(input:checked){background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+.win{display:grid;grid-template-columns:1fr auto 1fr auto;gap:8px;align-items:center}
+.win .x{width:44px;height:44px;display:grid;place-items:center;border:0;background:transparent;font-size:20px;color:var(--ink-2)}
+</style></head>
+<body><span class="tag-ni">Não implementado</span>
+<div class="app">
+<header class="appbar"><a class="back" href="promo-lista.html" aria-label="Voltar">←</a><h1>Promoção</h1></header>
+<main>
+
+<section class="card stack" style="--pad:18px">
+  <div class="field"><label for="t">Título</label><input class="input" id="t" value="Take away"></div>
+  <div class="field"><label for="m">Mensagem curta</label><input class="input" id="m" value="Leve para casa. Ligue 964 776 766."><span class="hint">Aparece na TV em letra grande · até 80 caracteres</span></div>
+  <div class="field"><label for="cta">Botão no site</label><input class="input" id="cta" value="Ligar"></div>
+</section>
+<section class="card stack" style="--pad:18px">
+  <span class="label">Quando passa</span>
+  <div class="days" role="group" aria-label="Dias da semana"><label><input type="checkbox" checked>Seg</label><label><input type="checkbox" checked>Ter</label><label><input type="checkbox" checked>Qua</label><label><input type="checkbox" checked>Qui</label><label><input type="checkbox" checked>Sex</label><label><input type="checkbox" >Sáb</label><label><input type="checkbox" >Dom</label></div>
+  <div class="win"><input class="input" type="time" value="12:00" aria-label="Das"><span>às</span><input class="input" type="time" value="15:00" aria-label="Até"><button class="x" type="button" aria-label="Retirar horário">✕</button></div>
+  <div class="win"><input class="input" type="time" value="19:00" aria-label="Das"><span>às</span><input class="input" type="time" value="21:30" aria-label="Até"><button class="x" type="button" aria-label="Retirar horário">✕</button></div>
+  <a class="btn ghost sm" href="#" style="align-self:flex-start">Adicionar horário</a>
+  <div class="grid2"><div class="field"><label for="s">A partir de</label><input class="input" id="s" type="date" value="2026-12-01"></div><div class="field"><label for="f">Até</label><input class="input" id="f" type="date"><span class="hint">Vazio = sem fim</span></div></div>
+  <div class="notice info"><span>Passa de segunda a sexta, das 12:00 às 15:00 e das 19:00 às 21:30.</span></div>
+</section>
+<section class="card stack" style="--pad:18px">
+  <span class="label">Onde aparece</span>
+  <label class="check"><input type="checkbox" checked> Televisão</label>
+  <label class="check"><input type="checkbox" checked> Site</label>
+  <label class="check"><input type="checkbox"> Redes sociais</label>
+  <div class="field"><label for="d">Tempo na TV</label><select class="select" id="d"><option>10 s</option></select></div>
+</section>
+<a class="btn brand block" href="promo-lista.html">Guardar promoção</a>
+</main>
+
+</div>
+</body></html>

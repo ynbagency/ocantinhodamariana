@@ -29,3 +29,7 @@
  .operation-body .form-grid input[type=checkbox]{width:22px;height:22px;align-self:flex-start}
 }
 .catalogue-category{border-top:1px solid var(--line);padding:14px 0}.catalogue-category summary{cursor:pointer;min-height:44px;font-weight:700}.catalogue-photo{width:100%;max-width:360px;border-radius:12px}.allergen-fields{border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}.allergen-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.operation-body .allergen-grid label{flex-direction:row}.operation-body .allergen-grid input{width:22px;height:22px;flex:none;margin:0}.daily-picker{font:inherit;width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:white;margin-bottom:12px}@media(max-width:480px){.allergen-grid{grid-template-columns:1fr}.operation-nav a{font-size:11px}}
+
+.form-grid label.consent{display:flex;flex-direction:row;gap:12px;align-items:flex-start;font-weight:400;line-height:1.45}
+.form-grid label.consent input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px}
+.row-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.inline-form{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.day-picker{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:12px 0}

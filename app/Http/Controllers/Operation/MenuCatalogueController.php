@@ -10,8 +10,10 @@ use Illuminate\Validation\Rule;
 
 class MenuCatalogueController {
  public function index(){return view('operation.catalogue',['categories'=>MenuCategory::orderBy('position')->orderBy('name')->get(),'items'=>MenuItem::with('category','media')->orderBy('name')->paginate(30)]);}
- public function category(Request $r,Audit $audit){$data=$r->validate(['name'=>'required|string|max:80','kind'=>'required|in:soup,dish,other','position'=>'required|integer|min:0|max:9999']);$category=MenuCategory::create($data+['active'=>true]);$audit->write('menu.category.created',$category,[],$r);return back()->with('status','Categoria criada.');}
+ public function category(Request $r,Audit $audit){$data=$r->validate(['name'=>'required|string|max:80','kind'=>'required|in:soup,dish,other','position'=>'required|integer|min:0|max:9999']);$category=MenuCategory::create($data+['active'=>true,'slug'=>$this->uniqueSlug($data['name'])]);$audit->write('menu.category.created',$category,[],$r);return back()->with('status','Categoria criada.');}
  public function updateCategory(Request $r,MenuCategory $category,Audit $audit){$data=$r->validate(['name'=>'required|string|max:80','kind'=>'required|in:soup,dish,other','position'=>'required|integer|min:0|max:9999','active'=>'required|boolean']);$category->update($data);$audit->write('menu.category.updated',$category,[],$r);return back()->with('status','Categoria atualizada.');}
+ // Public tabs/anchors need a slug; categories created here must get one too.
+ private function uniqueSlug(string $name):string{$base=\Illuminate\Support\Str::slug($name)?:'categoria';$slug=$base;$n=2;while(MenuCategory::where('slug',$slug)->exists())$slug=$base.'-'.$n++;return $slug;}
  public function create(){return $this->form(new MenuItem(['active'=>true]));}
  public function edit(MenuItem $item){return $this->form($item);}
  private function form(MenuItem $item){return view('operation.catalogue-item',['item'=>$item,'categories'=>MenuCategory::orderBy('position')->orderBy('name')->get(),'media'=>MediaAsset::latest()->get(),'allergenLabels'=>Allergens::LABELS]);}

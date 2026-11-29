@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pratos de hoje · Agendar — data e hora</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>
+.ph[data-label=""]::after{display:none}
+.hello{font-size:15px;color:var(--ink-2)}
+.hello b{display:block;font:400 30px/1.05 var(--f-display);color:var(--ink);margin-top:2px}
+.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.pc{--pad:22px;display:flex;flex-direction:column;gap:14px}
+.pc h2.t{font:400 34px/1 var(--f-display)}
+.dl{display:flex;align-items:center;gap:12px;min-height:52px;font-size:16px;border-top:1px solid var(--rule)}
+.dl>span{flex:1;min-width:0}
+.sw{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font:600 13px var(--f-body);border:1px solid var(--rule);border-radius:var(--r-pill);background:transparent;color:var(--ink-2)}
+.sw.out{color:var(--danger);border-color:var(--danger)}
+.chs{--pad:0}
+.ch{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 18px;font-size:15px;border-top:1px solid var(--rule)}
+.ch:first-child{border-top:0}
+.ch .s{margin-left:auto;font:600 13px var(--f-body)}
+.ch .s.ok{color:var(--ok)}.ch .s.bad{color:var(--danger)}.ch .s.warn{color:var(--warn)}.ch .s.mut{color:var(--ink-2)}
+.ch small{display:block;color:var(--ink-2);font-size:13px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.health{--pad:14px;display:flex;gap:12px;align-items:center;font-size:14px}
+.ni-mark{display:inline-block;font:600 10px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;background:#1d1d1d;color:#fff;padding:4px 6px;border-radius:4px;vertical-align:middle;white-space:nowrap}
+.tabbar a .ico{color:inherit}
+.app main{padding-bottom:40px}
+.acts{display:flex;flex-direction:column;gap:10px}
+.acts2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sheet.inline{position:relative;left:auto;right:auto;bottom:auto;box-shadow:0 10px 40px -16px rgba(40,10,10,.35);border-radius:24px}
+.stage{background:color-mix(in srgb,var(--ink) 40%,var(--paper));border-radius:var(--r-lg);padding:28px 12px 12px}
+
+.when{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.when a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px;border-radius:var(--r-md);border:1px solid var(--rule);background:var(--surface);text-decoration:none;color:inherit;font:600 15px var(--f-body)}
+.when a small{font:400 12px var(--f-body);color:var(--ink-2)}
+.when a[aria-current]{border:2px solid var(--brand);color:var(--brand)}
+.hours{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.hours a{display:grid;place-items:center;min-height:48px;border-radius:var(--r-pill);border:1px solid var(--rule);background:var(--surface);text-decoration:none;color:inherit;font:600 15px var(--f-body);font-variant-numeric:tabular-nums}
+.hours a[aria-current]{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+</style></head>
+<body>
+<div class="app">
+<header class="appbar"><a class="back" href="pd-editor.html" aria-label="Voltar">←</a><h1>Agendar</h1></header>
+<main>
+
+<section class="card" style="--pad:18px;display:flex;flex-direction:column;gap:14px">
+  <span class="label">Dia</span>
+  <div class="when"><a href="#" aria-current="true">Hoje<small>Dom. 29</small></a><a href="#">Amanhã<small>Seg. 30</small></a><a href="#">Outro dia<small>Escolher</small></a></div>
+  <span class="label">Hora</span>
+  <div class="hours"><a href="#">11:00</a><a href="#" aria-current="true">11:30</a><a href="#">12:00</a><a href="#">Outra</a></div>
+  <div class="field"><label for="dt">Ou escreva a data e a hora</label><input class="input" id="dt" type="datetime-local" value="2026-11-29T11:30"></div>
+</section>
+<div class="notice info"><span>Às <b>11:30</b> os pratos aparecem na TV, no site e nas redes. Até lá, continua o que está publicado agora.</span></div>
+<section class="card" style="--pad:18px"><div class="li"><span class="grow">Sopa de legumes</span></div><div class="li"><span class="grow">Bacalhau à Brás</span></div><div class="li"><span class="grow">Frango assado com batata</span></div><div class="li"><span class="grow muted">Menu do dia</span><b>9,50 €</b></div></section>
+<a class="btn brand block" href="inicio-agendado.html">Agendar para as 11:30</a>
+<a class="btn ghost" href="pd-editor.html">Cancelar</a>
+</main>
+
+</div>
+</body></html>

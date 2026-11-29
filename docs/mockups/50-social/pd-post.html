@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Social · Pratos do dia — post 4:5</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<link rel="stylesheet" href="social.css">
+<script src="../shared/frame.js"></script>
+<script src="guias.js"></script>
+<style>
+/* Template daily-menu-portrait (MASTER_SPEC §44). Canvas 1080×1350 (4:5).
+   Campos da base de dados: data, sopa, pratos, preço e inclusões do menu do dia. Contactos de RestaurantSetting. */
+html,body{width:1080px;height:1350px}
+.hero{position:absolute;left:0;right:0;top:0;height:470px}
+.main{position:relative;margin:318px 56px 0;padding:52px 60px 46px;flex:1;display:flex;flex-direction:column;gap:30px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.head .date{font:400 34px/1.2 var(--f-body);color:var(--ink-2);margin-top:8px}
+.dishes{display:flex;flex-direction:column;gap:26px;border-top:3px solid var(--brand);padding-top:34px}
+.pricebox{margin-top:auto;display:grid;grid-template-columns:auto 1fr;align-items:end;gap:10px 40px;border-top:2px solid var(--rule);padding-top:30px}
+.pricebox .body{padding-bottom:12px}
+.foot{margin-top:26px}
+.safe{left:64px;right:64px;top:0;bottom:0}
+</style></head>
+<body>
+<div class="post">
+  <div class="ph bleed hero" data-label="Fotografia · prato do dia"></div>
+  <section class="slab main" aria-label="Pratos de hoje">
+    <div class="head">
+      <div><h1 class="big brand-c">Hoje</h1><p class="date">Domingo, 29 de novembro</p></div>
+      <img class="logo" src="../assets/logo-ink.png" alt="O Cantinho da Mariana">
+    </div>
+    <div class="dishes">
+      <div class="soup"><span class="lbl">Sopa</span><div class="dl"><span class="n">Sopa de legumes</span></div></div>
+      <div class="dl"><span class="n">Bacalhau à Brás</span><i class="ico" style="--i:url(../assets/rapidos.svg)"></i></div>
+      <div class="dl"><span class="n">Frango assado com batata</span><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></div>
+    </div>
+    <div class="pricebox">
+      <div><span class="lbl">Menu do dia</span><div class="price">9,50<small>€</small></div></div>
+      <p class="body">Inclui sopa, bebida e café</p>
+    </div>
+  </section>
+  <div class="foot">
+    <span class="cta"><i class="ico" style="--i:url(../assets/take_away.svg)"></i>Take away · 964 776 766</span>
+    <span>Todos os dias, das 8h às 22h</span>
+  </div>
+  <div class="safe" title="Recorte 3:4 da grelha do perfil"></div>
+</div>
+<span class="tag-ni">Não implementado</span>
+</body></html>

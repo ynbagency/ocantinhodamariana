@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administração · Computador — auditoria</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:14px;word-break:break-all}
+.kv{display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center;font-size:15px}
+.kv>span:first-child{color:var(--ink-2)}
+.kv>b{font-weight:600;text-align:right}
+.list.card{padding-block:4px}
+.desk main h1{font:400 40px/1 var(--f-display)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.table tr.sel td{background:var(--tint)}
+.toolbar{display:flex;gap:12px;align-items:center}
+.toolbar .input{max-width:420px}
+.filters{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.filters .select{width:auto;min-width:180px}</style></head>
+<body><span class="tag-ni">Não implementado</span>
+<div class="desk">
+<nav class="side" aria-label="Backoffice"><img src="../assets/logo-ink.png" alt="O Cantinho da Mariana">
+<a href="#"><i class="ico" style="--i:url(../assets/cafetaria.svg)"></i>Início</a>
+<a href="#"><i class="ico" style="--i:url(../assets/juices.svg)"></i>Pratos de hoje</a>
+<a href="#"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i>Carta</a>
+<a href="#"><i class="ico" style="--i:url(../assets/rapidos.svg)"></i>Fotografias</a>
+<a href="#"><i class="ico" style="--i:url(../assets/take_away.svg)"></i>Promoções</a>
+<a href="#"><i class="ico" style="--i:url(../assets/sobremesas.svg)"></i>Clientes</a>
+<span class="eyebrow grp">Administração</span>
+<a href="#"><i class="ico" style="--i:url(../assets/icon-pattern.svg)"></i>Publicações</a>
+<a href="#"><i class="ico" style="--i:url(../assets/cafetaria.svg)"></i>Ecrãs</a>
+<a href="#"><i class="ico" style="--i:url(../assets/decoration.svg)"></i>Utilizadores</a>
+<a href="#" aria-current="page"><i class="ico" style="--i:url(../assets/icon-pattern.svg)"></i>Auditoria</a>
+<a href="#"><i class="ico" style="--i:url(../assets/water.svg)"></i>Saúde do sistema</a>
+<a href="#"><i class="ico" style="--i:url(../assets/decoration.svg)"></i>Definições</a>
+</nav>
+<main>
+  <div class="between"><h1>Auditoria</h1><a class="btn ghost" href="#">Exportar CSV</a></div>
+  <div class="filters">
+    <div class="seg" role="group" aria-label="Área"><button aria-pressed="true">Tudo</button><button aria-pressed="false">Fidelização</button><button aria-pressed="false">Publicação</button><button aria-pressed="false">Ecrãs</button><button aria-pressed="false">Administração</button></div>
+    <select class="select" aria-label="Quem"><option>Todas as pessoas</option></select>
+    <select class="select" aria-label="Quando"><option>Últimos 7 dias</option></select>
+  </div>
+  <section class="card" style="--pad:8px 0">
+    <table class="table"><thead><tr><th>Quando</th><th>Quem</th><th>O quê</th><th>Sobre</th><th>Detalhe</th></tr></thead>
+    <tbody>
+      <tr><td>Hoje 12:41</td><td>AM</td><td>Registou +1 visita</td><td>Ana M.</td><td class="muted">—</td></tr>
+      <tr><td>Hoje 11:50</td><td>AM</td><td>Marcou como esgotado</td><td>Bacalhau à Brás</td><td class="muted">—</td></tr>
+      <tr><td>Hoje 11:44</td><td>Sistema</td><td>Instagram não publicou</td><td>Pratos de hoje</td><td class="muted">3 tentativas</td></tr>
+      <tr><td>Hoje 11:42</td><td>AM</td><td>Publicou os pratos de hoje</td><td>TV, Site, Facebook</td><td class="muted">—</td></tr>
+      <tr><td>Hoje 09:05</td><td>Dono</td><td>Alterou dados do restaurante</td><td>Horário</td><td class="muted">antes / depois</td></tr>
+      <tr><td>24 nov. 15:10</td><td>Dono</td><td>Retirou 1 visita</td><td>Ana M.</td><td class="muted">«visita registada em duplicado»</td></tr>
+      <tr><td>24 nov. 10:02</td><td>Apoio técnico</td><td>Registou ecrã</td><td>Balcão</td><td class="muted">—</td></tr>
+      <tr><td>22 nov. 18:20</td><td>Dono</td><td>Desactivou recompensa</td><td>Recompensa de teste</td><td class="muted">—</td></tr>
+    </tbody></table>
+  </section>
+  <p class="small muted">O registo não pode ser editado nem apagado. Mostra-se o nome de quem fez, nunca a palavra-passe ou tokens.</p>
+</main></div></body></html>

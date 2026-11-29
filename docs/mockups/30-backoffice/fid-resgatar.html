@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fidelização · Entregar recompensa — confirmar</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:14px;word-break:break-all}
+.kv{display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center;font-size:15px}
+.kv>span:first-child{color:var(--ink-2)}
+.kv>b{font-weight:600;text-align:right}
+.list.card{padding-block:4px}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.stamps i{aspect-ratio:1;border-radius:50%;border:2px dashed var(--rule);display:grid;place-items:center;font-style:normal;font:600 13px var(--f-body);color:var(--ink-2)}
+.stamps i.on{border:0;background:var(--brand);color:var(--on-brand)}
+.sheet h2{font:400 30px/1.05 var(--f-display)}</style></head>
+<body><div class="app">
+<header class="appbar"><a class="back" href="#" aria-label="Voltar">‹</a><h1>Ana M.</h1><span class="av" aria-label="Operadora AM">AM</span></header>
+<main>
+  <section class="card stack">
+    <span class="eyebrow brand">Visitas</span>
+    <p style="font:400 44px/1 var(--f-display)">10 <span class="muted" style="font-size:26px">de <span class="tbd">10</span></span></p>
+    <div class="stamps" aria-label="10 de 10 visitas"><i class="on">✓</i><i class="on">✓</i><i class="on">✓</i><i class="on">✓</i><i class="on">✓</i><i class="on">✓</i><i class="on">✓</i><i class="on">✓</i><i class="on">✓</i><i class="on">✓</i></div>
+    <span class="pill ok">Recompensa disponível</span>
+  </section>
+</main></div>
+<div class="scrim"></div>
+<section class="sheet stack" role="dialog" aria-labelledby="sh" style="--gap:16px">
+  <h2 id="sh">Entregar <span class="tbd">recompensa</span>?</h2>
+  <div class="list">
+    <div class="kv"><span>Cliente</span><b>Ana M.</b></div>
+    <div class="kv"><span>Desconta</span><b>−<span class="tbd">10</span> visitas</b></div>
+    <div class="kv"><span>Fica com</span><b>0 visitas</b></div>
+  </div>
+  <p class="small muted">Entregue a recompensa ao balcão agora. Fica registado com o seu nome.</p>
+  <button class="btn brand block" type="button">Entregar agora</button>
+  <button class="btn ghost block" type="button">Cancelar</button>
+</section></body></html>

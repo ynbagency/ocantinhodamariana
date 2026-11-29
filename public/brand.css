@@ -2,6 +2,9 @@
    Marca: vermelho dos ícones (#9C3C26). Acento: verde da bandeira búlgara, só para ações e estado.
    Títulos: Lemon Smash (/assets/Fonts — atenção à maiúscula: o servidor distingue). Texto: Mona Sans. */
 @font-face{font-family:"Lemon Smash";src:url("/assets/Fonts/LemonSmash-Regular.otf") format("opentype");font-display:swap}
+/* Mona Sans servida localmente: sem pedidos a terceiros (Google Fonts) antes de consentimento. */
+@font-face{font-family:"Mona Sans";src:url("/assets/Fonts/MonaSans-Regular.ttf") format("truetype");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Mona Sans";src:url("/assets/Fonts/MonaSans-SemiBold.ttf") format("truetype");font-weight:600 800;font-display:swap}
 
 /* ---------- Tokens ---------- */
 :root{
@@ -298,3 +301,6 @@ img[loading="lazy"]{background:linear-gradient(100deg,var(--paper) 40%,#F1EAE4 5
  html{scroll-behavior:auto}
  *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+.site-foot .legal{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);font-size:var(--t-sm);padding-top:var(--s-5);border-top:1px solid rgba(255,255,255,.2)}
+.legal-page{max-width:var(--w-text);margin:0 auto;padding:var(--s-8) var(--gutter)}.legal-page h2{margin-top:var(--s-6);font-size:var(--t-xl)}.legal-page p{margin:var(--s-3) 0 0}.legal-page .pending{background:var(--red-tint);padding:var(--s-3) var(--s-4);border-radius:var(--r-sm)}

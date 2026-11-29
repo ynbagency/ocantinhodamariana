@@ -1,0 +1,28 @@
+/* 70-emails · ecrã de bloqueio de telemóvel (moldura do mockup) com notificações push. */
+html,body{background:#111}
+.lock{position:relative;max-width:430px;min-height:100vh;margin-inline:auto;color:#fff;overflow:hidden;display:flex;flex-direction:column;padding:10px 10px 18px;
+  background:linear-gradient(165deg,var(--brand) 0%,var(--brand-ink) 55%,color-mix(in srgb,var(--brand-ink) 45%,#000) 100%)}
+.lock::before{content:"";position:absolute;inset:0;background:url(../assets/icon-pattern-white.svg) 0 0/340px auto;opacity:.06;pointer-events:none}
+.lock>*{position:relative}
+.sbar{display:flex;justify-content:space-between;align-items:center;font:600 15px/1 var(--f-body);padding:8px 14px 0}
+.sbar .ind{display:flex;gap:6px;align-items:center;font-size:12px}
+.sbar .bat{width:24px;height:12px;border:1.5px solid #fff;border-radius:3px;position:relative}
+.sbar .bat::after{content:"";position:absolute;inset:1.5px 6px 1.5px 1.5px;background:#fff;border-radius:1px}
+.clock{text-align:center;margin:26px 0 22px}
+.clock .d{font:600 17px/1.2 var(--f-body);opacity:.92}
+.clock .t{font:300 84px/1 var(--f-body);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.nstack{display:flex;flex-direction:column;gap:8px}
+.nlabel{align-self:flex-start;margin:6px 0 0 6px;background:color-mix(in srgb,#000 55%,transparent)}
+.notif{display:grid;grid-template-columns:40px minmax(0,1fr);gap:2px 12px;padding:12px 14px;border-radius:22px;background:color-mix(in srgb,#fff 86%,transparent);color:var(--ink);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.notif .appico{grid-row:1/span 3;width:40px;height:40px;border-radius:10px;background:var(--brand);display:grid;place-items:center;overflow:hidden}
+.notif .appico img{width:34px;height:auto}
+.notif .nh{display:flex;justify-content:space-between;gap:8px;font:600 12px/1.3 var(--f-body);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2)}
+.notif .nh time{text-transform:none;letter-spacing:0;font-weight:400}
+.notif .nt{font:600 15px/1.3 var(--f-body)}
+.notif .nb{font:400 15px/1.35 var(--f-body);color:var(--ink)}
+.notif.crit{box-shadow:inset 4px 0 0 var(--danger)}
+.notif.done{opacity:.88}
+.legend{margin-top:auto;padding:18px 8px 6px;font-size:12px;line-height:1.45;color:color-mix(in srgb,#fff 82%,transparent);text-align:center}
+.qa{display:flex;justify-content:space-between;padding:10px 26px 4px}
+.qa span{width:48px;height:48px;border-radius:50%;background:color-mix(in srgb,#000 35%,transparent);display:grid;place-items:center;font-size:20px}
+.home{width:134px;height:5px;border-radius:5px;background:#fff;margin:12px auto 0}

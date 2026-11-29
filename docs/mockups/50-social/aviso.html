@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Social · Horário — aviso de fecho excepcional</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<link rel="stylesheet" href="social.css">
+<script src="../shared/frame.js"></script>
+<script src="guias.js"></script>
+<style>
+/* Template opening-hours (MASTER_SPEC §44), variante «fecho excepcional». Canvas 1080×1350.
+   O horário habitual vem de RestaurantSetting.opening_hours; a excepção (datas, motivo opcional) seria um campo novo.
+   Datas do exemplo estão em .tbd: o produto não tem hoje um modelo de horário excepcional. */
+html,body{width:1080px;height:1350px}
+.wrapc{padding:64px 72px 0;display:flex;flex-direction:column;gap:40px;flex:1}
+.hd{display:flex;justify-content:space-between;align-items:center}
+.notice-big{padding:56px 60px 52px;display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center}
+.cal{width:236px;border-radius:28px;overflow:hidden;box-shadow:0 0 0 3px var(--rule);text-align:center;background:var(--surface)}
+.cal .m{background:var(--brand);color:var(--on-brand);font:600 30px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;padding:20px 0}
+.cal .d{font:400 130px/1 var(--f-display);color:var(--ink);padding:24px 0 10px}
+.cal .w{font:600 26px/1 var(--f-body);color:var(--ink-2);padding-bottom:26px}
+.notice-big .t2{font-size:72px}
+.notice-big .body{margin-top:18px}
+.habit{padding:40px 52px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.habit .h{font:600 44px/1.15 var(--f-body)}
+.habit .ico{font-size:72px;color:var(--warm)}
+.thanks{font:400 34px/1.3 var(--f-body);color:var(--ink-2)}
+.foot{margin-top:auto}
+.safe{left:64px;right:64px;top:0;bottom:0}
+</style></head>
+<body>
+<div class="post">
+  <div class="wrapc">
+    <div class="hd"><img class="logo" src="../assets/logo-ink.png" alt="O Cantinho da Mariana"><span class="eb brand">Aviso</span></div>
+    <h1 class="t1">Fechamos um dia.</h1>
+    <section class="slab notice-big">
+      <div class="cal" aria-label="Data do encerramento"><div class="m"><span class="tbd">dez.</span></div><div class="d"><span class="tbd">8</span></div><div class="w"><span class="tbd">terça-feira</span></div></div>
+      <div>
+        <h2 class="t2">Encerramento excepcional</h2>
+        <p class="body">Reabrimos <span class="tbd">quarta-feira, 9 de dezembro</span>, às 8h.</p>
+      </div>
+    </section>
+    <section class="card flat habit">
+      <div><span class="lbl">Horário habitual</span><div class="h">Todos os dias, das 8h às 22h</div></div>
+      <i class="ico" style="--i:url(../assets/cafetaria.svg)"></i>
+    </section>
+    <p class="thanks">Obrigado pela compreensão.</p>
+  </div>
+  <div class="foot">
+    <span>Av. Visconde de Alverca, n.º 46<br>3150-120 Condeixa-a-Nova</span>
+    <span style="text-align:right">Dúvidas?<br>964 776 766</span>
+  </div>
+  <div class="safe"></div>
+</div>
+<span class="tag-ni">Não implementado</span>
+</body></html>

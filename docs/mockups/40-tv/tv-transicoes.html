@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TV · Movimento — storyboard</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<link rel="stylesheet" href="tv.css">
+<style>
+.board{position:relative;width:1920px;height:1080px;padding:48px 64px;background:var(--paper);display:flex;flex-direction:column;gap:28px}
+.board header{display:flex;align-items:flex-end;justify-content:space-between;gap:40px}
+.board h1{font:400 64px/1 var(--f-display);color:var(--brand)}
+.board header p{font:400 22px/1.4 var(--f-body);color:var(--ink-2);max-width:62ch}
+.frames{display:grid;grid-template-columns:repeat(3,499px);justify-content:space-between;gap:20px 40px}
+.mini .layer>.ph{position:absolute;inset:0}
+figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.mini{position:relative;width:499px;height:281px;overflow:hidden;border-radius:12px;box-shadow:0 1px 0 var(--rule),0 20px 40px -30px rgba(60,20,10,.4)}
+.mini .tv{position:absolute;left:0;top:0;transform:scale(.26);transform-origin:0 0}
+.mini .layer{position:absolute;inset:0}
+.mini .chip{position:absolute;left:var(--cx,90px);top:90px;z-index:20;font:600 64px/1 var(--f-body);background:var(--ink);color:#fff;padding:18px 28px;border-radius:var(--r-pill)}
+figcaption b{font:600 18px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--brand);display:block;margin-bottom:6px}
+figcaption{font:400 18px/1.35 var(--f-body);color:var(--ink-2)}
+.rules{margin-top:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.rules div{background:var(--surface);border-radius:var(--r-md);box-shadow:0 1px 0 var(--rule);padding:16px 18px;font:400 17px/1.35 var(--f-body);color:var(--ink-2)}
+.rules b{display:block;font:600 19px/1.2 var(--f-body);color:var(--ink);margin-bottom:4px}
+.rules .no b{color:var(--danger)}
+</style></head>
+<body>
+<span class="tag-ni">Não implementado</span>
+<div class="board">
+  <header>
+    <h1>Movimento na TV</h1>
+    <p>Storyboard estático. Ritmo calmo, legível do outro lado da sala (§8.3, §39). Miniaturas a 26 % do canvas de 1920×1080.</p>
+  </header>
+  <div class="frames">
+    <figure><div class="mini "><div class="tv">
+      <section class="zone food"><div class="ph" data-label="Slide A"></div><div class="cap"><span class="eyebrow">Na grelha</span><h2>Grelhada mista</h2></div></section>
+      <section class="zone story"><div class="ph" data-label="Bulgária"></div><div class="cap"><span class="eyebrow">Bulgária à mesa</span><h2>Banitsa</h2></div></section>
+      <section class="zone today" aria-label="Pratos de hoje">
+    <header><h1>Hoje</h1><p class="date">Domingo, 29 de novembro</p></header>
+    <div class="list">
+      <div class="soup"><span class="lbl">Sopa</span><div class="dish"><span class="n">Sopa de legumes</span></div></div><div class="dish"><span class="n">Bacalhau à Brás</span><i class="ico" style="--i:url(../assets/rapidos.svg)"></i></div><div class="dish"><span class="n">Frango assado com batata</span><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></div>
+    </div>
+    <div class="pricebox">
+      <div class="pr"><span class="lbl">Menu do dia</span><span class="price">9,50<small> €</small></span></div>
+      <p class="incl">Inclui sopa, bebida e café</p>
+      <p class="cta"><i class="ico" style="--i:url(../assets/take_away.svg)"></i><span>Take away<br><b class="num">964 776 766</b></span></p>
+    </div>
+  </section>
+      
+    </div></div><figcaption><b>1 · 0,0 s</b>Slide A em ecrã. O HOJE está fixo e nunca entra na transição.</figcaption></figure>
+<figure><div class="mini "><div class="tv">
+      <section class="zone food"><div class="layer" style="opacity:.5"><div class="ph" data-label="Slide A"></div><div class="cap"><span class="eyebrow">Na grelha</span><h2>Grelhada mista</h2></div></div><div class="layer" style="opacity:.5"><div class="ph" data-label="Slide B" style="background-color:color-mix(in srgb,var(--accent) 22%,var(--cream))"></div><div class="cap"><span class="eyebrow">Prato de hoje</span><h2>Bacalhau à Brás</h2></div></div></section>
+      <section class="zone story"><div class="ph" data-label="Bulgária"></div><div class="cap"><span class="eyebrow">Bulgária à mesa</span><h2>Banitsa</h2></div></section>
+      <section class="zone today" aria-label="Pratos de hoje">
+    <header><h1>Hoje</h1><p class="date">Domingo, 29 de novembro</p></header>
+    <div class="list">
+      <div class="soup"><span class="lbl">Sopa</span><div class="dish"><span class="n">Sopa de legumes</span></div></div><div class="dish"><span class="n">Bacalhau à Brás</span><i class="ico" style="--i:url(../assets/rapidos.svg)"></i></div><div class="dish"><span class="n">Frango assado com batata</span><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></div>
+    </div>
+    <div class="pricebox">
+      <div class="pr"><span class="lbl">Menu do dia</span><span class="price">9,50<small> €</small></span></div>
+      <p class="incl">Inclui sopa, bebida e café</p>
+      <p class="cta"><i class="ico" style="--i:url(../assets/take_away.svg)"></i><span>Take away<br><b class="num">964 776 766</b></span></p>
+    </div>
+  </section>
+      <span class="chip">50 %</span>
+    </div></div><figcaption><b>2 · 12,0 → 12,7 s</b>Crossfade A → B em 500–800 ms, curva suave. Sem cortinas nem deslizes.</figcaption></figure>
+<figure><div class="mini "><div class="tv">
+      <section class="zone food"><div class="ph" data-label="Slide B" style="background-color:color-mix(in srgb,var(--accent) 22%,var(--cream))"></div><div class="cap"><span class="eyebrow">Prato de hoje</span><h2>Bacalhau à Brás</h2></div></section>
+      <section class="zone story"><div class="ph" data-label="Bulgária"></div><div class="cap"><span class="eyebrow">Bulgária à mesa</span><h2>Banitsa</h2></div></section>
+      <section class="zone today" aria-label="Pratos de hoje">
+    <header><h1>Hoje</h1><p class="date">Domingo, 29 de novembro</p></header>
+    <div class="list">
+      <div class="soup"><span class="lbl">Sopa</span><div class="dish"><span class="n">Sopa de legumes</span></div></div><div class="dish"><span class="n">Bacalhau à Brás</span><i class="ico" style="--i:url(../assets/rapidos.svg)"></i></div><div class="dish"><span class="n">Frango assado com batata</span><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></div>
+    </div>
+    <div class="pricebox">
+      <div class="pr"><span class="lbl">Menu do dia</span><span class="price">9,50<small> €</small></span></div>
+      <p class="incl">Inclui sopa, bebida e café</p>
+      <p class="cta"><i class="ico" style="--i:url(../assets/take_away.svg)"></i><span>Take away<br><b class="num">964 776 766</b></span></p>
+    </div>
+  </section>
+      <span class="chip">1,00×</span>
+    </div></div><figcaption><b>3 · 12,7 s</b>Slide B (fotografia do prato do dia). O Ken Burns começa em 1,00×.</figcaption></figure>
+<figure><div class="mini "><div class="tv">
+      <section class="zone food"><div class="ph" data-label="Slide B" style="transform:scale(1.06) translate(-1.5%,-1%);background-color:color-mix(in srgb,var(--accent) 22%,var(--cream))"></div><div class="cap"><span class="eyebrow">Prato de hoje</span><h2>Bacalhau à Brás</h2></div></section>
+      <section class="zone story"><div class="ph" data-label="Bulgária"></div><div class="cap"><span class="eyebrow">Bulgária à mesa</span><h2>Banitsa</h2></div></section>
+      <section class="zone today" aria-label="Pratos de hoje">
+    <header><h1>Hoje</h1><p class="date">Domingo, 29 de novembro</p></header>
+    <div class="list">
+      <div class="soup"><span class="lbl">Sopa</span><div class="dish"><span class="n">Sopa de legumes</span></div></div><div class="dish"><span class="n">Bacalhau à Brás</span><i class="ico" style="--i:url(../assets/rapidos.svg)"></i></div><div class="dish"><span class="n">Frango assado com batata</span><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></div>
+    </div>
+    <div class="pricebox">
+      <div class="pr"><span class="lbl">Menu do dia</span><span class="price">9,50<small> €</small></span></div>
+      <p class="incl">Inclui sopa, bebida e café</p>
+      <p class="cta"><i class="ico" style="--i:url(../assets/take_away.svg)"></i><span>Take away<br><b class="num">964 776 766</b></span></p>
+    </div>
+  </section>
+      <span class="chip">1,06×</span>
+    </div></div><figcaption><b>4 · 26 s</b>Ken Burns lento: no máximo 6 % em 12–15 s, para o centro de interesse da fotografia.</figcaption></figure>
+<figure><div class="mini "><div class="tv">
+      <section class="zone food"><div class="ph" data-label="Slide A"></div><div class="cap"><span class="eyebrow">Na grelha</span><h2>Grelhada mista</h2></div></section>
+      <section class="zone story"><div class="layer" style="opacity:.5"><div class="ph" data-label="Bulgária"></div><div class="cap"><span class="eyebrow">Bulgária à mesa</span><h2>Banitsa</h2></div></div><div class="layer" style="opacity:.5"><div class="ph" data-label="Bulgária · B"></div><div class="cap"><span class="eyebrow">Bulgária à mesa</span><h2>Sófia</h2></div></div></section>
+      <section class="zone today" aria-label="Pratos de hoje">
+    <header><h1>Hoje</h1><p class="date">Domingo, 29 de novembro</p></header>
+    <div class="list">
+      <div class="soup"><span class="lbl">Sopa</span><div class="dish"><span class="n">Sopa de legumes</span></div></div><div class="dish"><span class="n">Bacalhau à Brás</span><i class="ico" style="--i:url(../assets/rapidos.svg)"></i></div><div class="dish"><span class="n">Frango assado com batata</span><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></div>
+    </div>
+    <div class="pricebox">
+      <div class="pr"><span class="lbl">Menu do dia</span><span class="price">9,50<small> €</small></span></div>
+      <p class="incl">Inclui sopa, bebida e café</p>
+      <p class="cta"><i class="ico" style="--i:url(../assets/take_away.svg)"></i><span>Take away<br><b class="num">964 776 766</b></span></p>
+    </div>
+  </section>
+      <span class="chip" style="--cx:720px">50 %</span>
+    </div></div><figcaption><b>5 · 18,0 s</b>A zona Bulgária troca desfasada 6 s: nunca há duas zonas a mexer ao mesmo tempo.</figcaption></figure>
+<figure><div class="mini "><div class="tv">
+      <section class="zone food"><div class="ph" data-label="Slide A"></div><div class="cap"><span class="eyebrow">Na grelha</span><h2>Grelhada mista</h2></div></section>
+      <section class="zone story"><div class="ph" data-label="Bulgária"></div><div class="cap"><span class="eyebrow">Bulgária à mesa</span><h2>Banitsa</h2></div></section>
+      <section class="zone today" aria-label="Pratos de hoje">
+    <header><h1>Hoje</h1><p class="date">Domingo, 29 de novembro</p></header>
+    <div class="list">
+      <div class="soup"><span class="lbl">Sopa</span><div class="dish"><span class="n">Sopa de legumes</span></div></div><div class="item" style="opacity:.55"><div class="dish out"><span class="n">Bacalhau à Brás</span><i class="ico" style="--i:url(../assets/rapidos.svg)"></i></div><span class="selo">Esgotado</span></div><div class="dish"><span class="n">Frango assado com batata</span><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></div>
+    </div>
+    <div class="pricebox">
+      <div class="pr"><span class="lbl">Menu do dia</span><span class="price">9,50<small> €</small></span></div>
+      <p class="incl">Inclui sopa, bebida e café</p>
+      <p class="cta"><i class="ico" style="--i:url(../assets/take_away.svg)"></i><span>Take away<br><b class="num">964 776 766</b></span></p>
+    </div>
+  </section>
+      <span class="chip" style="--cx:1330px">600 ms</span>
+    </div></div><figcaption><b>6 · ao publicar</b>Prato esgotado ou menu novo: só o conteúdo do HOJE faz crossfade de 600 ms.</figcaption></figure>
+  </div>
+  <div class="rules">
+    <div><b>Crossfade 500–800 ms</b>Única transição entre slides, com curva suave.</div>
+    <div><b>Ken Burns ≤ 6 %</b>Só em fotografias, lento, durante todo o slide.</div>
+    <div><b>Tempos</b>Comida e Bulgária 12–15 s · promoção 10–12 s.</div>
+    <div><b>HOJE estável</b>Só muda o conteúdo, e só ao publicar.</div>
+    <div class="no"><b>Nunca</b>Cortinas, flashes, zooms rápidos, texto a deslizar, som.</div>
+  </div>
+  <div class="safe"></div>
+</div>
+</body></html>

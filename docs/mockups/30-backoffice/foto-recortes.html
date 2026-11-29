@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fotografias · Recortes — TV, publicação e história</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>
+.ph[data-label=""]::after{display:none}
+.hello{font-size:15px;color:var(--ink-2)}
+.hello b{display:block;font:400 30px/1.05 var(--f-display);color:var(--ink);margin-top:2px}
+.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.pc{--pad:22px;display:flex;flex-direction:column;gap:14px}
+.pc h2.t{font:400 34px/1 var(--f-display)}
+.dl{display:flex;align-items:center;gap:12px;min-height:52px;font-size:16px;border-top:1px solid var(--rule)}
+.dl>span{flex:1;min-width:0}
+.sw{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font:600 13px var(--f-body);border:1px solid var(--rule);border-radius:var(--r-pill);background:transparent;color:var(--ink-2)}
+.sw.out{color:var(--danger);border-color:var(--danger)}
+.chs{--pad:0}
+.ch{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 18px;font-size:15px;border-top:1px solid var(--rule)}
+.ch:first-child{border-top:0}
+.ch .s{margin-left:auto;font:600 13px var(--f-body)}
+.ch .s.ok{color:var(--ok)}.ch .s.bad{color:var(--danger)}.ch .s.warn{color:var(--warn)}.ch .s.mut{color:var(--ink-2)}
+.ch small{display:block;color:var(--ink-2);font-size:13px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.health{--pad:14px;display:flex;gap:12px;align-items:center;font-size:14px}
+.ni-mark{display:inline-block;font:600 10px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;background:#1d1d1d;color:#fff;padding:4px 6px;border-radius:4px;vertical-align:middle;white-space:nowrap}
+.tabbar a .ico{color:inherit}
+.app main{padding-bottom:40px}
+.acts{display:flex;flex-direction:column;gap:10px}
+.acts2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sheet.inline{position:relative;left:auto;right:auto;bottom:auto;box-shadow:0 10px 40px -16px rgba(40,10,10,.35);border-radius:24px}
+.stage{background:color-mix(in srgb,var(--ink) 40%,var(--paper));border-radius:var(--r-lg);padding:28px 12px 12px}
+
+.crops{display:flex;flex-direction:column;gap:16px}
+.crop{display:flex;flex-direction:column;gap:8px}
+.crop .fr{position:relative;border-radius:12px;overflow:hidden;margin-inline:auto;width:100%}
+.crop .fr .ph{position:absolute;inset:0;border-radius:0}
+.crop .fr .ph::after{display:none}
+.crop .dot{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.4)}
+.tvf{aspect-ratio:16/9;display:grid;grid-template-columns:34fr 32fr 34fr;box-shadow:0 0 0 5px #1d1d1d}
+.tvf .z{position:relative}
+.tvf .z2{background:var(--brand)}.tvf .z3{background:var(--cream)}
+.tvf .z1{outline:3px solid var(--accent);outline-offset:-3px;z-index:1}
+</style></head>
+<body><span class="tag-ni">Não implementado</span>
+<div class="app">
+<header class="appbar"><a class="back" href="foto-ponto-focal.html" aria-label="Voltar">←</a><h1>Recortes</h1></header>
+<main>
+
+<p class="muted">Assim fica a fotografia «Bacalhau à Brás» em cada sítio. Se algum corte ficar mal, mude o ponto focal.</p>
+<div class="crops">
+  <div class="crop"><span class="label">TV · coluna da esquerda (34%)</span>
+    <div class="fr tvf"><div class="z z1"><span class="ph"></span><span class="dot" style="left:38%;top:58%"></span></div><div class="z z2"></div><div class="z z3"></div></div>
+    <span class="small muted">1920×1080 · a fotografia ocupa a coluna de 653 px</span></div>
+  <div class="grid2" style="--gap:12px;align-items:end">
+    <div class="crop"><span class="label">Publicação 4:5</span><div class="fr" style="aspect-ratio:4/5"><span class="ph"></span><span class="dot" style="left:38%;top:58%"></span></div><span class="small muted">Instagram e Facebook</span></div>
+    <div class="crop"><span class="label">História 9:16</span><div class="fr" style="aspect-ratio:9/16;max-width:120px"><span class="ph"></span><span class="dot" style="left:38%;top:58%"></span></div><span class="small muted">Instagram</span></div>
+  </div>
+</div>
+<div class="notice warn"><span>Na história 9:16 a fotografia é pequena para o ecrã (1080×1350). Pode ficar desfocada.</span></div>
+<a class="btn brand block" href="foto-grelha.html">Está bem assim</a>
+<a class="btn ghost" href="foto-ponto-focal.html">Mudar ponto focal</a>
+</main>
+
+</div>
+</body></html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Impressos · Sinal exterior — conceito</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<link rel="stylesheet" href="print.css">
+<script src="../shared/frame.js"></script>
+<script src="print.js"></script>
+<style>
+/* Prancha de conceito 1280×800 do sinal exterior, proporção 3:1. Não é arte final: medidas, material,
+   iluminação e licenciamento estão por definir. O logótipo é provisório (§17: mestres vectoriais aprovados). */
+html,body{width:1280px;height:800px}
+body{background:var(--paper)}
+.page{background:var(--paper);padding:36px 48px;display:flex;flex-direction:column;gap:24px}
+.hd2{display:flex;justify-content:space-between;align-items:center}
+.hd2 h1{font:400 34px/1 var(--f-display)}
+.facade{position:relative;height:420px;border-radius:20px;overflow:hidden;background:
+ repeating-linear-gradient(0deg,color-mix(in srgb,var(--ink) 5%,transparent) 0 1px,transparent 1px 34px),
+ color-mix(in srgb,var(--cream) 70%,var(--surface));display:grid;place-items:center}
+.facade::after{content:"Fachada (simulação)";position:absolute;left:14px;bottom:12px;font:600 11px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+.sign{width:870px;height:290px;border-radius:14px;background:var(--brand);color:var(--on-brand);display:grid;grid-template-columns:auto 1px 1fr;gap:44px;align-items:center;padding:0 60px;box-shadow:0 24px 40px -24px rgba(40,10,10,.55),0 2px 0 var(--brand-deep)}
+.sign .logo{width:250px}
+.sign .sep{height:150px;background:color-mix(in srgb,var(--on-brand) 40%,transparent)}
+.sign .what{font:400 52px/1.02 var(--f-display)}
+.sign .when{font:600 22px/1.3 var(--f-body);color:var(--on-brand-2);margin-top:16px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 300px;gap:24px;align-items:start}
+.n h3{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--warm);margin-bottom:8px}
+.n p{font:400 14px/1.45 var(--f-body);color:var(--ink-2)}
+.mono{display:grid;gap:8px}
+.mono .s{width:300px;height:100px;border-radius:6px;background:var(--surface);box-shadow:inset 0 0 0 2px var(--ink);display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;padding:0 20px}
+.mono .s img{width:86px;filter:grayscale(1) brightness(0)}
+.mono .s span{font:400 20px/1.05 var(--f-display);color:var(--ink)}
+.mono small{font:600 11px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+</style></head>
+<body>
+<div class="page">
+  <div class="hd2"><h1>Sinal exterior</h1><span class="state-label">Conceito · não é arte final</span></div>
+  <div class="facade">
+    <div class="sign" aria-label="Sinal 3:1">
+      <img class="logo" src="../assets/logo-white.png" alt="O Cantinho da Mariana">
+      <span class="sep"></span>
+      <div><p class="what">Grelhados<br>e take away</p><p class="when">Todos os dias, das 8h às 22h</p></div>
+    </div>
+  </div>
+  <div class="notes">
+    <div class="n"><h3>Proporção e medidas</h3><p>3:1 (ex.: 180×60 cm ou 240×80 cm). Medida final <span class="tbd">por definir</span> após levantamento da fachada.</p></div>
+    <div class="n"><h3>Material e luz</h3><p>Caixa em chapa lacada na cor de marca, com letras recortadas ou retroiluminação <span class="tbd">por decidir</span>. Contraste mínimo 4,5:1 de dia e de noite.</p></div>
+    <div class="n"><h3>Licenciamento</h3><p>Publicidade exterior em Condeixa-a-Nova precisa de licença municipal <span class="tbd">(confirmar requisitos e prazos)</span>. Logótipo só em vector aprovado.</p></div>
+    <div class="mono"><div class="s"><img src="../assets/logo-ink.png" alt=""><span>Grelhados e take away</span></div><small>Versão monocromática (vinil, toldo)</small></div>
+  </div>
+</div>
+<span class="tag-ni">Não implementado</span>
+</body></html>

@@ -20,6 +20,6 @@ class PublishDailyMenuTest extends TestCase
         $publication = app(PublishDailyMenu::class)->execute($menu);
         $this->assertSame('Prato teste', $publication->payload['items'][0]['name']);
         $this->assertDatabaseHas('publication_attempts',['publication_id'=>$publication->id,'channel'=>'website','status'=>'published']);
-        $this->assertDatabaseHas('publication_attempts',['publication_id'=>$publication->id,'channel'=>'facebook','status'=>'pending']);
+        $this->assertDatabaseHas('publication_attempts',['publication_id'=>$publication->id,'channel'=>'facebook','status'=>'not_configured']);
     }
 }

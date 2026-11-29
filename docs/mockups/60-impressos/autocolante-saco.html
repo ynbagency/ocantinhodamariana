@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Impressos · Autocolante do saco Ø 80 mm</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<link rel="stylesheet" href="print.css">
+<script src="../shared/frame.js"></script>
+<script src="print.js"></script>
+<style>
+/* Autocolante redondo Ø 80 mm (302 px) para fechar o saco de take away. Corte circular (linha tracejada);
+   a cor sangra 3 mm para fora do círculo no ficheiro final. Texto circular a ≥ 6 mm do corte. */
+html,body{width:302px;height:302px}
+body{background:var(--surface)}
+.page{background:transparent}
+.disc{position:absolute;inset:0;border-radius:50%;background:var(--brand);overflow:hidden}
+.disc svg{position:absolute;inset:0;width:302px;height:302px}
+.ring text{font:600 13px var(--f-body);letter-spacing:.16em;text-transform:uppercase;fill:var(--on-brand)}
+.ring .dot{fill:var(--on-brand-2)}
+.ring .inner{fill:none;stroke:color-mix(in srgb,var(--on-brand) 35%,transparent);stroke-width:1.5}
+.center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px}
+.center .logo{width:112px}
+.center .ph-n{font:600 17px/1 var(--f-body);color:var(--on-brand);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.cut{position:absolute;inset:0;border-radius:50%;border:1px dashed var(--ink-2);pointer-events:none}
+.safe{inset:23px;border-radius:50%}
+</style></head>
+<body>
+<div class="page">
+  <div class="disc">
+    <svg class="ring" viewBox="0 0 302 302" aria-hidden="true">
+      <defs><path id="arcTop" d="M 47 151 A 104 104 0 0 1 255 151"/><path id="arcBot" d="M 37 151 A 114 114 0 0 0 265 151"/></defs>
+      <circle class="inner" cx="151" cy="151" r="86"/>
+      <text><textPath href="#arcTop" startOffset="50%" text-anchor="middle">O Cantinho da Mariana</textPath></text>
+      <text><textPath href="#arcBot" startOffset="50%" text-anchor="middle">Take away · Condeixa-a-Nova</textPath></text>
+      <circle class="dot" cx="29" cy="151" r="3"/><circle class="dot" cx="273" cy="151" r="3"/>
+    </svg>
+    <div class="center">
+      <img class="logo" src="../assets/logo-white.png" alt="">
+      <span class="ph-n">964 776 766</span>
+    </div>
+  </div>
+  <div class="cut" title="Linha de corte Ø 80 mm"></div>
+  <div class="safe"></div>
+</div>
+<span class="tag-ni">Não implementado</span>
+</body></html>

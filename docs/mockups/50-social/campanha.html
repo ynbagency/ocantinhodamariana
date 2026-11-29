@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Social · Campanha sazonal — Natal</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<link rel="stylesheet" href="social.css">
+<script src="../shared/frame.js"></script>
+<script src="guias.js"></script>
+<style>
+/* Template «Seasonal campaign» (MASTER_SPEC §19). Canvas 1080×1350. Exemplo: Natal.
+   Fundo --brand para distinguir a campanha das peças do dia a dia. Datas, horário especial e oferta: .tbd.
+   Sem clichés de Natal genéricos (§17): a época entra pela palavra e pela fotografia, não por ícones de stock. */
+html,body{width:1080px;height:1350px}
+body,.post{background:var(--brand);color:var(--on-brand)}
+.wrapc{padding:64px 72px 0;display:flex;flex-direction:column;flex:1}
+.hd{display:flex;justify-content:space-between;align-items:center}
+.wrapc .t1{margin-top:44px;font-size:120px}
+.photo{height:400px;margin-top:44px}
+.offer{margin-top:-64px;margin-inline:40px;position:relative;padding:40px 48px;color:var(--ink);display:flex;flex-direction:column;gap:6px}
+.offer .r{display:flex;align-items:baseline;gap:24px;padding:14px 0;font:400 34px/1.25 var(--f-body)}
+.offer .r+.r{border-top:2px solid var(--rule)}
+.offer .r b{font:600 22px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--warm);width:210px;flex:none}
+.foot{margin-top:auto}
+.safe{left:64px;right:64px;top:0;bottom:0}
+</style></head>
+<body>
+<div class="post">
+  <div class="wrapc">
+    <div class="hd"><img class="logo" src="../assets/logo-white.png" alt="O Cantinho da Mariana"><span class="eb light">Natal <span class="tbd">2026</span></span></div>
+    <h1 class="t1">Natal com sabor de casa.</h1>
+    <div class="ph photo" data-label="Fotografia · mesa de Natal (por produzir)"></div>
+    <section class="slab offer" aria-label="Encomendas de Natal">
+      <span class="lbl">Encomendas de Natal</span>
+      <div class="r"><b>Datas</b><span><span class="tbd">de 20 a 24 de dezembro</span></span></div>
+      <div class="r"><b>Horário</b><span><span class="tbd">[horário especial por definir]</span></span></div>
+      <div class="r"><b>Encomendas</b><span class="num" style="font-weight:600;color:var(--brand)">964 776 766</span></div>
+    </section>
+  </div>
+  <div class="foot on-brand">
+    <span>Av. Visconde de Alverca, n.º 46 · Condeixa-a-Nova</span>
+  </div>
+  <div class="safe"></div>
+</div>
+<span class="tag-ni">Não implementado</span>
+</body></html>

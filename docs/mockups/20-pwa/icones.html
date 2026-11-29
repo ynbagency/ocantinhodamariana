@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PWA · Ícones da aplicação</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.mono{position:relative;overflow:hidden;aspect-ratio:1}
+.mono img{position:absolute;width:300%;max-width:none;height:auto;left:-100%;top:0}
+.appicon{display:grid;place-items:center;background:var(--brand);border-radius:22%}
+.appicon .mono{width:52%}
+.appicon img{filter:brightness(0) invert(1)}
+.board{max-width:480px;margin-inline:auto;padding:20px 16px 40px;display:flex;flex-direction:column;gap:18px}
+.mask{position:relative;width:220px;aspect-ratio:1;margin-inline:auto}
+.mask .safe{position:absolute;inset:10%;border-radius:50%;border:2px dashed color-mix(in srgb,#fff 75%,transparent)}
+.home{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 14px;padding:18px;border-radius:var(--r-md);background:color-mix(in srgb,var(--ink) 80%,var(--brand))}
+.home .o{aspect-ratio:1;border-radius:22%;background:color-mix(in srgb,#fff 22%,transparent)}
+.home .mine{display:flex;flex-direction:column;align-items:center;gap:6px}
+.home .mine small{color:#fff;font:400 11px var(--f-body);white-space:nowrap}
+.home .appicon{border-radius:22%}
+.now{flex:none;width:72px;aspect-ratio:1;border-radius:22%;background:var(--cream);display:grid;place-items:center;padding:12px;box-shadow:0 1px 0 var(--rule)}</style></head>
+<body>
+<main class="board">
+  <header class="stack" style="--gap:6px"><span class="eyebrow brand">Prancha · ícones</span><h1 class="h2">Ícone da aplicação</h1>
+  <p class="muted small">Conceito sobre o logótipo <b>provisório</b>: só o monograma, sobre fundo brand. O nome completo fica ilegível a 48 px.</p></header>
+
+  <section class="card stack" style="--pad:20px">
+    <div class="between"><h2 class="sec">512 × 512 · any</h2><span class="pill neutral">icon-512.png</span></div>
+    <div class="appicon big" style="width:200px;margin-inline:auto;aspect-ratio:1;border-radius:0"><div class="mono"><img src="../assets/logo-white.png" alt="Monograma"></div></div>
+    <p class="small muted">Fundo a toda a área; o sistema arredonda os cantos.</p>
+  </section>
+
+  <div class="grid2">
+    <section class="card stack" style="--pad:16px;--gap:10px">
+      <h2 class="sec">192 × 192</h2>
+      <div class="appicon" style="width:96px;aspect-ratio:1;border-radius:0;margin-inline:auto"><div class="mono"><img src="../assets/logo-white.png" alt=""></div></div>
+    </section>
+    <section class="card stack" style="--pad:16px;--gap:10px">
+      <h2 class="sec">Apple 180</h2>
+      <div class="appicon" style="width:90px;aspect-ratio:1;border-radius:22%;margin-inline:auto"><div class="mono"><img src="../assets/logo-white.png" alt=""></div></div>
+    </section>
+  </div>
+
+  <section class="card stack" style="--pad:20px">
+    <div class="between"><h2 class="sec">512 · maskable</h2><span class="pill neutral">icon-maskable-512.png</span></div>
+    <div class="mask"><div class="appicon" style="position:absolute;inset:0;border-radius:0"><div class="mono" style="width:40%"><img src="../assets/logo-white.png" alt=""></div></div><span class="safe" aria-hidden="true"></span></div>
+    <p class="small muted">O círculo tracejado é a zona segura (80 %). O monograma fica dentro dela em qualquer recorte: círculo, gota ou quadrado.</p>
+    <div class="row" style="justify-content:center;--gap:16px">
+      <div class="appicon" style="width:64px;aspect-ratio:1;border-radius:50%"><div class="mono" style="width:44%"><img src="../assets/logo-white.png" alt=""></div></div>
+      <div class="appicon" style="width:64px;aspect-ratio:1;border-radius:50% 50% 50% 12%"><div class="mono" style="width:44%"><img src="../assets/logo-white.png" alt=""></div></div>
+      <div class="appicon" style="width:64px;aspect-ratio:1;border-radius:18%"><div class="mono" style="width:44%"><img src="../assets/logo-white.png" alt=""></div></div>
+    </div>
+  </section>
+
+  <section class="card stack" style="--pad:20px">
+    <h2 class="sec">No ecrã principal</h2>
+    <div class="home">
+      <span class="o"></span><span class="o"></span><span class="o"></span><span class="o"></span>
+      <span class="o"></span><span class="mine"><span class="appicon" style="width:100%;aspect-ratio:1"><span class="mono"><img src="../assets/logo-white.png" alt=""></span></span><small>O Cantinho</small></span><span class="o"></span><span class="o"></span>
+    </div>
+    <p class="small muted">Nome curto do manifesto: «O Cantinho».</p>
+  </section>
+
+  <section class="card stack" style="--pad:20px">
+    <h2 class="sec">Hoje (para comparar)</h2>
+    <div class="row" style="--gap:16px;flex-wrap:nowrap">
+      <div class="now"><img src="../assets/logo-ink.png" alt="Ícone actual"></div>
+      <p class="small">Ícone actual: logótipo completo sobre creme. A 48 px, «O Cantinho da Mariana» deixa de se ler e o monograma fica pequeno.</p>
+    </div>
+    <p class="notice warn small">Ícones finais dependem do logótipo definitivo. Cores de fundo e de tema no manifesto: <span class="tbd">confirmar com a paleta aprovada</span>.</p>
+  </section>
+</main>
+</body></html>

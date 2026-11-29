@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Impressos · Horário da porta (vinil A4)</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<link rel="stylesheet" href="print.css">
+<script src="../shared/frame.js"></script>
+<script src="print.js"></script>
+<style>
+/* Vinil de recorte para a porta de vidro, área A4 (210×297 mm), UMA cor (branco), aplicado por fora.
+   O fundo escuro só simula o vidro; não se imprime. Sem degradês nem leaders pontilhados (o vinil de recorte não os faz).
+   Tamanho mínimo de traço ≈ 1 mm: nada abaixo de 14 px de corpo. Altura de leitura ~1,5 m do chão. */
+html,body{width:794px;height:1123px}
+body{background:color-mix(in srgb,var(--ink) 86%,var(--accent))}
+.page{background:transparent;color:#fff;padding:70px 64px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:0}
+.glass{position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.07) 0 22%,transparent 22% 40%,rgba(255,255,255,.04) 40% 46%,transparent 46%);pointer-events:none}
+.logo{width:250px;filter:brightness(0) invert(1)}
+.rule{width:120px;border-top:3px solid #fff;margin:44px 0}
+.eb2{font:600 22px/1 var(--f-body);letter-spacing:.3em;text-transform:uppercase}
+.days{font:400 76px/1 var(--f-display);margin-top:26px}
+.hours{font:600 150px/1 var(--f-body);font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin-top:22px;white-space:nowrap}
+.hours span{font-weight:300;padding:0 .12em}
+.tw{display:flex;align-items:center;gap:18px;font:600 44px/1 var(--f-body);font-variant-numeric:tabular-nums}
+.tw .ico{font-size:58px}
+.sm{font:400 20px/1.5 var(--f-body);margin-top:14px;opacity:.95}
+.bottom{margin-top:auto;font:400 18px/1.5 var(--f-body)}
+.note-print{position:absolute;left:12px;bottom:10px;font:600 10px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+</style></head>
+<body>
+<div class="page">
+  <div class="glass" aria-hidden="true"></div>
+  <img class="logo" src="../assets/logo-white.png" alt="O Cantinho da Mariana">
+  <div class="rule"></div>
+  <span class="eb2">Horário</span>
+  <p class="days">Todos os dias</p>
+  <p class="hours">8h<span>–</span>22h</p>
+  <div class="rule"></div>
+  <p class="tw"><i class="ico" style="--i:url(../assets/take_away.svg)"></i>964 776 766</p>
+  <p class="sm">Take away · encomendas por telefone</p>
+  <p class="bottom">Av. Visconde de Alverca, n.º 46 · 3150-120 Condeixa-a-Nova<br><span class="tbd" style="color:#fff">[Pagamentos aceites · Livro de Reclamações — por confirmar]</span></p>
+  <span class="note-print">Fundo = vidro (não imprime) · vinil branco de recorte</span>
+</div>
+<span class="tag-ni">Não implementado</span>
+</body></html>

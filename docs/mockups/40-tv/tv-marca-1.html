@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TV · Marca 1 — grelha e carta</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<link rel="stylesheet" href="tv.css">
+<style>
+.carta{position:absolute;z-index:2;top:40px;right:40px;bottom:40px;width:600px;background:var(--surface);border-radius:var(--r-lg);padding:44px 44px 40px;display:flex;flex-direction:column;gap:18px;box-shadow:0 30px 60px -30px rgba(40,10,10,.5)}
+.carta .eyebrow{color:var(--brand)}
+.carta .mid{color:var(--brand)}
+.carta .rows{margin-top:8px;border-top:2px solid var(--brand);padding-top:8px}
+.carta .dish{padding:16px 0}
+.carta .dish .n{font:600 34px/1.15 var(--f-body)}
+.carta .dish .p{font-size:34px;color:var(--ink)}
+.carta .dish::after{border-bottom-width:3px;transform:translateY(-8px)}
+.carta .note{margin-top:auto;font:400 26px/1.35 var(--f-body);color:var(--ink-2)}
+.carta .ico{font-size:64px;color:var(--warm)}
+.m1 .brandmark{left:48px;top:44px;width:150px}
+</style></head>
+<body>
+<span class="tag-ni">Não implementado</span>
+<div class="tv split">
+  <section class="zone m1">
+    <div class="ph" data-label="Fotografia · grelha a carvão"></div>
+    <img class="brandmark" src="../assets/logo-white.png" alt="">
+    <div class="carta">
+      <i class="ico" style="--i:url(../assets/grelhados.svg)"></i>
+      <span class="eyebrow lg">Na grelha, todos os dias</span>
+      <h2 class="mid">Menu Grelhados</h2>
+      <div class="rows list">
+        <div class="dish"><span class="n">Frango churrasco</span><span class="p">10,50&nbsp;€</span></div><div class="dish"><span class="n">Grelhada mista</span><span class="p">12,50&nbsp;€</span></div><div class="dish"><span class="n">Secretos de porco</span><span class="p">13,50&nbsp;€</span></div><div class="dish"><span class="n">Picanha</span><span class="p">14,50&nbsp;€</span></div>
+      </div>
+      <p class="note">Incluem 3 acompanhamentos à escolha, pão, azeitonas, sopa, bebida e café.</p>
+    </div>
+  </section>
+  <section class="zone today" aria-label="Pratos de hoje">
+    <header><h1>Hoje</h1><p class="date">Domingo, 29 de novembro</p></header>
+    <div class="ask">
+      <p class="msg">Pergunte-nos pelos pratos de hoje</p>
+      <p class="sub">Grelhados desde <b>10,50 €</b></p>
+      <p class="sub">Todos os dias, das 8h às 22h</p>
+    </div>
+    <div class="pricebox">
+      <p class="cta"><i class="ico" style="--i:url(../assets/take_away.svg)"></i><span>Take away<br><b class="num">964 776 766</b></span></p>
+    </div>
+  </section>
+  <div class="tv-note"><span class="state-label">Slide de marca 1/3 · fallback</span></div>
+  <div class="safe"></div>
+</div>
+</body></html>

@@ -18,7 +18,7 @@ class EvaluateScreenHealth implements ShouldQueue
                 ? $screen->last_seen_at->diffInSeconds(now())
                 : PHP_INT_MAX;
 
-            if ($age > 600) {
+            if ($age > Screen::OFFLINE_AFTER_SECONDS) {
                 $raise->execute(
                     'screen_offline',
                     'critical',

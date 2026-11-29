@@ -22,10 +22,9 @@ Every user-facing string in Portuguese MUST use correct diacritical marks.
 ### Step 1: Identify Files to Audit
 
 Scan these file types for Portuguese text:
-- `modules/[Module]/Resources/views/**/*.blade.php` - UI labels, button text
-- `modules/[Module]/Http/Requests/*.php` - Validation messages
-- `modules/[Module]/Database/Seeders/*.php` - Display names, descriptions
-- `modules/[Module]/Http/Controllers/*.php` - Flash messages
+- `resources/views/**/*.blade.php` - UI labels, button text
+- `app/Http/Controllers/**/*.php` - Validation and flash messages
+- `database/seeders/*.php` - Carta names and descriptions
 - `resources/views/**/*.blade.php` - Global views
 - `resources/lang/pt/*.php` - Language files
 

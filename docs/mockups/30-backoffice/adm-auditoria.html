@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administração · Auditoria — registo</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:14px;word-break:break-all}
+.kv{display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center;font-size:15px}
+.kv>span:first-child{color:var(--ink-2)}
+.kv>b{font-weight:600;text-align:right}
+.list.card{padding-block:4px}
+
+.ev{display:flex;gap:12px;padding:12px 0}
+.ev .t{font:600 13px var(--f-body);color:var(--ink-2);min-width:44px;padding-top:2px}
+.ev .grow{flex:1;min-width:0}
+.ev small{display:block;color:var(--ink-2);font-size:13px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chips .pill{min-height:40px;padding:0 14px;white-space:nowrap}</style></head>
+<body><span class="tag-ni">Não implementado</span>
+<div class="app">
+<header class="appbar"><a class="back" href="#" aria-label="Voltar">‹</a><h1>Auditoria</h1><span class="av" aria-label="Operadora AM">AM</span></header>
+<main>
+  <div class="chips" role="group" aria-label="Filtrar"><span class="pill">Tudo</span><span class="pill neutral">Fidelização</span><span class="pill neutral">Publicação</span><span class="pill neutral">Ecrãs</span><span class="pill neutral">Administração</span></div>
+  <div class="grid2"><select class="select" aria-label="Quem"><option>Todas as pessoas</option></select><select class="select" aria-label="Quando"><option>Últimos 7 dias</option></select></div>
+  <h2 class="sec">Hoje</h2>
+  <section class="card list" style="--pad:0 18px">
+    <div class="ev"><span class="t">12:41</span><span class="grow"><b>AM</b> registou +1 visita<small>Cliente Ana M.</small></span></div>
+    <div class="ev"><span class="t">11:50</span><span class="grow"><b>AM</b> marcou Bacalhau à Brás como esgotado</span></div>
+    <div class="ev"><span class="t">11:44</span><span class="grow"><b>Sistema</b>: Instagram não publicou<small>Pratos de hoje · 3 tentativas</small></span></div>
+    <div class="ev"><span class="t">11:42</span><span class="grow"><b>AM</b> publicou os pratos de hoje<small>TV, Site, Facebook</small></span></div>
+    <div class="ev"><span class="t">09:05</span><span class="grow"><b>Dono</b> alterou o horário<small>Dados do restaurante</small></span></div>
+  </section>
+  <h2 class="sec">24 de novembro</h2>
+  <section class="card list" style="--pad:0 18px">
+    <div class="ev"><span class="t">15:10</span><span class="grow"><b>Dono</b> retirou 1 visita<small>Ana M. · «visita registada em duplicado»</small></span></div>
+    <div class="ev"><span class="t">10:02</span><span class="grow"><b>Apoio técnico</b> registou o ecrã «Balcão»</span></div>
+  </section>
+  <p class="small muted">O registo não pode ser editado nem apagado.</p>
+</main></div></body></html>

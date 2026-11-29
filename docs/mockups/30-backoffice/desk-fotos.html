@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Backoffice computador · Fotografias</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>
+.ph[data-label=""]::after{display:none}
+.hello{font-size:15px;color:var(--ink-2)}
+.hello b{display:block;font:400 30px/1.05 var(--f-display);color:var(--ink);margin-top:2px}
+.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.pc{--pad:22px;display:flex;flex-direction:column;gap:14px}
+.pc h2.t{font:400 34px/1 var(--f-display)}
+.dl{display:flex;align-items:center;gap:12px;min-height:52px;font-size:16px;border-top:1px solid var(--rule)}
+.dl>span{flex:1;min-width:0}
+.sw{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font:600 13px var(--f-body);border:1px solid var(--rule);border-radius:var(--r-pill);background:transparent;color:var(--ink-2)}
+.sw.out{color:var(--danger);border-color:var(--danger)}
+.chs{--pad:0}
+.ch{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 18px;font-size:15px;border-top:1px solid var(--rule)}
+.ch:first-child{border-top:0}
+.ch .s{margin-left:auto;font:600 13px var(--f-body)}
+.ch .s.ok{color:var(--ok)}.ch .s.bad{color:var(--danger)}.ch .s.warn{color:var(--warn)}.ch .s.mut{color:var(--ink-2)}
+.ch small{display:block;color:var(--ink-2);font-size:13px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.health{--pad:14px;display:flex;gap:12px;align-items:center;font-size:14px}
+.ni-mark{display:inline-block;font:600 10px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;background:#1d1d1d;color:#fff;padding:4px 6px;border-radius:4px;vertical-align:middle;white-space:nowrap}
+.tabbar a .ico{color:inherit}
+.app main{padding-bottom:40px}
+.acts{display:flex;flex-direction:column;gap:10px}
+.acts2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sheet.inline{position:relative;left:auto;right:auto;bottom:auto;box-shadow:0 10px 40px -16px rgba(40,10,10,.35);border-radius:24px}
+.stage{background:color-mix(in srgb,var(--ink) 40%,var(--paper));border-radius:var(--r-lg);padding:28px 12px 12px}
+
+.desk main{max-width:1032px}
+.dhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.dhead h1{font:400 40px/1 var(--f-display)}
+.side .sp{flex:1}
+.side .me{display:flex;align-items:center;gap:10px;padding:8px 12px;font:600 14px var(--f-body)}
+
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pc2{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit}
+.pc2 .ph{aspect-ratio:1;border-radius:var(--r-md)}
+.pc2 b{font-size:14px;line-height:1.2}
+.pc2 small{font-size:12px;color:var(--ink-2)}
+.segs .seg{display:flex}.segs .seg button{flex:1}
+</style></head>
+<body><span class="tag-ni">Não implementado</span>
+<div class="desk"><nav class="side" aria-label="Operação"><img src="../assets/logo-ink.png" alt="O Cantinho da Mariana"><a href="desk-inicio.html"><i class="ico" style="--i:url(../assets/cafetaria.svg)" aria-hidden="true"></i>Início</a><a href="pd-editor.html"><i class="ico" style="--i:url(../assets/juices.svg)" aria-hidden="true"></i>Pratos de hoje</a><a href="desk-carta.html"><i class="ico" style="--i:url(../assets/grelhados.svg)" aria-hidden="true"></i>Carta</a><a href="desk-fotos.html" aria-current="page"><i class="ico" style="--i:url(../assets/rapidos.svg)" aria-hidden="true"></i>Fotografias</a><a href="promo-lista.html"><i class="ico" style="--i:url(../assets/take_away.svg)" aria-hidden="true"></i>Promoções</a><a href="cont-lista.html"><i class="ico" style="--i:url(../assets/pastelaria.svg)" aria-hidden="true"></i>Conteúdos</a><a href="desk-fidelizacao.html"><i class="ico" style="--i:url(../assets/sobremesas.svg)" aria-hidden="true"></i>Clientes</a><span class="sp"></span><a href="#">Ver TV e site</a><div class="me"><span class="av">AM</span>Ana M.</div><a href="entrar.html">Sair</a></nav>
+<main>
+<div class="dhead"><div><span class="eyebrow">24 fotografias</span><h1>Fotografias</h1></div><div class="row"><div class="seg"><button aria-pressed="true">Todas</button><button aria-pressed="false">Em uso</button><button aria-pressed="false">Sem uso</button></div><a class="btn brand" href="foto-upload.html">Adicionar fotografias</a></div></div>
+<div style="display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start">
+  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px"><a class="pc2" href="#" style="outline:3px solid var(--brand);outline-offset:3px;border-radius:12px"><span class="ph" data-label="Fotografia · Bacalhau à Brás"></span><b>Bacalhau à Brás</b><span class="pill ok" style="align-self:flex-start">Em uso · 2</span></a><a class="pc2" href="#"><span class="ph" data-label="Fotografia · Frango assado"></span><b>Frango assado</b><span class="pill ok" style="align-self:flex-start">Em uso · 1</span></a><a class="pc2" href="#"><span class="ph" data-label="Fotografia · Sopa de legumes"></span><b>Sopa de legumes</b><span class="pill ok" style="align-self:flex-start">Em uso · 1</span></a><a class="pc2" href="#"><span class="ph" data-label="Fotografia · Banitsa"></span><b>Banitsa</b><span class="pill ok" style="align-self:flex-start">Em uso · 1</span></a><a class="pc2" href="#"><span class="ph" data-label="Fotografia · Sala"></span><b>Sala</b><span class="pill neutral" style="align-self:flex-start">Sem uso</span></a><a class="pc2" href="#"><span class="ph" data-label="Fotografia · Grelhador"></span><b>Grelhador</b><span class="pill neutral" style="align-self:flex-start">Sem uso</span></a><a class="pc2" href="#"><span class="ph" data-label="Fotografia · Mesa da esplanada"></span><b>Mesa da esplanada</b><span class="pill neutral" style="align-self:flex-start">Sem uso</span></a><a class="pc2" href="#"><span class="ph" data-label="Fotografia · Natas do céu"></span><b>Natas do céu</b><span class="pill neutral" style="align-self:flex-start">Sem uso</span></a></div>
+  <aside class="card stack" style="--pad:18px;--gap:12px">
+    <span class="ph" data-label="Fotografia · Bacalhau à Brás" style="aspect-ratio:4/3;border-radius:var(--r-md)"></span>
+    <b>Bacalhau à Brás</b><span class="small muted">4032×3024 · 3,8 MB</span>
+    <a class="btn ghost sm" href="foto-ponto-focal.html">Ponto focal</a>
+    <a class="btn ghost sm" href="foto-recortes.html">Ver recortes</a>
+    <span class="label">Em uso em</span>
+    <div class="list"><div class="li"><span class="grow small">Pratos de hoje</span></div><div class="li"><span class="grow small">Conteúdo da TV · Comida</span></div></div>
+    <button class="btn danger sm" disabled>Apagar · está em uso</button>
+  </aside>
+</div>
+</main></div>
+</body></html>

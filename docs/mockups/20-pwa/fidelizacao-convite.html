@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PWA · Fidelização — aderir</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>.lcard{position:relative;padding:22px;display:flex;flex-direction:column;gap:16px;overflow:hidden;background:var(--brand);color:var(--on-brand);border-radius:var(--r-lg)}
+.lcard .top2{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.lcard .nm{font:600 18px/1.2 var(--f-body)}
+.lcard .id{font:400 13px var(--f-body);opacity:.85}
+.lcard img{height:40px;filter:brightness(0) invert(1)}
+.qrwrap{align-self:center;background:#fff;padding:14px;display:grid;gap:8px;justify-items:center;border-radius:var(--r-md)}
+canvas.qr{width:188px;height:188px;image-rendering:pixelated}
+.qrwrap small{font:600 12px var(--f-body);color:var(--ink-2);display:flex;align-items:center;gap:6px}
+.qrwrap small::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.explain{font-size:14px;text-align:center}
+.panel{background:var(--surface);border-radius:var(--r-lg);padding:20px;display:grid;gap:16px;box-shadow:0 1px 0 var(--rule)}
+.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.prog{display:flex;justify-content:space-between;align-items:baseline}
+.prog b{font:600 28px var(--f-body);font-variant-numeric:tabular-nums}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.st{aspect-ratio:1;display:grid;place-items:center;border-radius:50%;border:2px dashed var(--rule);color:var(--rule)}
+.st .ico{font-size:26px}
+.st.on{border:0;background:var(--tint);color:var(--brand)}
+.how{margin:0;padding-left:22px;display:grid;gap:10px;font-size:15px}</style></head>
+<body><div class="app has-tabbar">
+<header class="appbar"><h1>Fidelização</h1></header><main>
+  <section class="lcard">
+    <span class="eyebrow" style="color:var(--on-brand-2)">Cartão Cantinho</span>
+    <h2 class="h2">Cada visita conta.</h2>
+    <p>Mostre o cartão ao balcão e, ao fim de <span class="tbd">10 visitas</span>, recebe <span class="tbd">recompensa por definir</span>.</p>
+    <div class="stamps" aria-hidden="true" style="--rule:color-mix(in srgb,#fff 45%,transparent)"><span class="st"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st"><i class="ico" style="--i:url(../assets/sobremesas.svg)"></i></span></div>
+  </section>
+  <section class="panel">
+    <h2 class="sec">Como funciona</h2>
+    <ol class="how">
+      <li><b>Crie a conta</b> com o seu nome e email. Não precisa de palavra-passe.</li>
+      <li><b>Mostre o código</b> do cartão ao balcão quando pagar.</li>
+      <li><b>Receba a recompensa</b> quando completar o cartão.</li>
+    </ol>
+    <a class="link small" href="#">Regras do programa <span class="tbd">texto por aprovar</span></a>
+  </section>
+  <a class="btn primary block" href="registo.html">Aderir ao cartão</a>
+  <a class="btn ghost block" href="entrar.html">Já tenho conta · Entrar</a>
+  <p class="small muted" style="text-align:center">Para ver o menu e os pratos de hoje não precisa de conta.</p>
+</main>
+<nav class="tabbar" aria-label="Navegação">
+  <a href="hoje.html"><i class="ico" style="--i:url(../assets/rapidos.svg)"></i>Hoje</a>
+  <a href="menu.html"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i>Menu</a>
+  <a href="cartao.html" aria-current="page"><i class="ico" style="--i:url(../assets/sobremesas.svg)"></i>Fidelização</a>
+  <a href="mais.html"><i class="ico" style="--i:url(../assets/cafetaria.svg)"></i>Mais</a>
+</nav>
+</div>
+<span class="tag-ni">Não implementado</span>
+</body></html>

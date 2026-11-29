@@ -37,3 +37,7 @@ Thumbs.db
 *.zip
 __pycache__/
 *.py[cod]
+
+# Source documents kept outside the repository (see docs/AUDIT_2026-11-29.md)
+/Cmatos.pdf
+/public/assets/*.pdf

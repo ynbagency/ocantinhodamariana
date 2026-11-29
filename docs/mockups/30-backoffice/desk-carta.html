@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Backoffice computador · Carta — tabela de pratos</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>
+.ph[data-label=""]::after{display:none}
+.hello{font-size:15px;color:var(--ink-2)}
+.hello b{display:block;font:400 30px/1.05 var(--f-display);color:var(--ink);margin-top:2px}
+.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.pc{--pad:22px;display:flex;flex-direction:column;gap:14px}
+.pc h2.t{font:400 34px/1 var(--f-display)}
+.dl{display:flex;align-items:center;gap:12px;min-height:52px;font-size:16px;border-top:1px solid var(--rule)}
+.dl>span{flex:1;min-width:0}
+.sw{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font:600 13px var(--f-body);border:1px solid var(--rule);border-radius:var(--r-pill);background:transparent;color:var(--ink-2)}
+.sw.out{color:var(--danger);border-color:var(--danger)}
+.chs{--pad:0}
+.ch{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 18px;font-size:15px;border-top:1px solid var(--rule)}
+.ch:first-child{border-top:0}
+.ch .s{margin-left:auto;font:600 13px var(--f-body)}
+.ch .s.ok{color:var(--ok)}.ch .s.bad{color:var(--danger)}.ch .s.warn{color:var(--warn)}.ch .s.mut{color:var(--ink-2)}
+.ch small{display:block;color:var(--ink-2);font-size:13px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.health{--pad:14px;display:flex;gap:12px;align-items:center;font-size:14px}
+.ni-mark{display:inline-block;font:600 10px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;background:#1d1d1d;color:#fff;padding:4px 6px;border-radius:4px;vertical-align:middle;white-space:nowrap}
+.tabbar a .ico{color:inherit}
+.app main{padding-bottom:40px}
+.acts{display:flex;flex-direction:column;gap:10px}
+.acts2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sheet.inline{position:relative;left:auto;right:auto;bottom:auto;box-shadow:0 10px 40px -16px rgba(40,10,10,.35);border-radius:24px}
+.stage{background:color-mix(in srgb,var(--ink) 40%,var(--paper));border-radius:var(--r-lg);padding:28px 12px 12px}
+
+.desk main{max-width:1032px}
+.dhead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.dhead h1{font:400 40px/1 var(--f-display)}
+.side .sp{flex:1}
+.side .me{display:flex;align-items:center;gap:10px;padding:8px 12px;font:600 14px var(--f-body)}
+</style></head>
+<body><span class="tag-ni">Não implementado</span>
+<div class="desk"><nav class="side" aria-label="Operação"><img src="../assets/logo-ink.png" alt="O Cantinho da Mariana"><a href="desk-inicio.html"><i class="ico" style="--i:url(../assets/cafetaria.svg)" aria-hidden="true"></i>Início</a><a href="pd-editor.html"><i class="ico" style="--i:url(../assets/juices.svg)" aria-hidden="true"></i>Pratos de hoje</a><a href="desk-carta.html" aria-current="page"><i class="ico" style="--i:url(../assets/grelhados.svg)" aria-hidden="true"></i>Carta</a><a href="desk-fotos.html"><i class="ico" style="--i:url(../assets/rapidos.svg)" aria-hidden="true"></i>Fotografias</a><a href="promo-lista.html"><i class="ico" style="--i:url(../assets/take_away.svg)" aria-hidden="true"></i>Promoções</a><a href="cont-lista.html"><i class="ico" style="--i:url(../assets/pastelaria.svg)" aria-hidden="true"></i>Conteúdos</a><a href="desk-fidelizacao.html"><i class="ico" style="--i:url(../assets/sobremesas.svg)" aria-hidden="true"></i>Clientes</a><span class="sp"></span><a href="#">Ver TV e site</a><div class="me"><span class="av">AM</span>Ana M.</div><a href="entrar.html">Sair</a></nav>
+<main>
+<div class="dhead"><div><span class="eyebrow">Carta · 14 secções · 106 artigos</span><h1>Menu Grelhados</h1></div><div class="row"><input class="input" type="search" placeholder="Procurar prato" style="width:260px"><a class="btn brand" href="carta-prato.html">Adicionar prato</a></div></div>
+<div style="display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;align-items:start">
+  <section class="card list" style="--pad:6px 16px"><a class="li" href="#" style="text-decoration:none;color:var(--brand);font-weight:600"><span class="grow">Menu Grelhados</span><small>12</small></a><a class="li" href="#" style="text-decoration:none;color:inherit;font-weight:400"><span class="grow">Menus Rápidos</span><small>3</small></a><a class="li" href="#" style="text-decoration:none;color:inherit;font-weight:400"><span class="grow">Baguetes</span><small>3</small></a><a class="li" href="#" style="text-decoration:none;color:inherit;font-weight:400"><span class="grow">Sandes e Tostas</span><small>7</small></a><a class="li" href="#" style="text-decoration:none;color:inherit;font-weight:400"><span class="grow">Croissants</span><small>5</small></a><a class="li" href="#" style="text-decoration:none;color:inherit;font-weight:400"><span class="grow">Pastelaria</span><small>6</small></a><a class="li" href="#" style="text-decoration:none;color:inherit;font-weight:400"><span class="grow">Sobremesas</span><small>4</small></a><a class="li" href="#" style="text-decoration:none;color:inherit;font-weight:400"><span class="grow">Take Away</span><small>19</small></a><a class="li" href="#" style="text-decoration:none;color:inherit;font-weight:400"><span class="grow">Menus Take Away</span><small>12</small></a><a class="li" href="#" style="text-decoration:none;color:inherit;font-weight:400"><span class="grow">Cafetaria</span><small>8</small></a><a class="li" href="#" style="text-decoration:none;color:inherit;font-weight:400"><span class="grow">Águas e Sumos</span><small>7</small></a><a class="li" href="#" style="text-decoration:none;color:inherit;font-weight:400"><span class="grow">Cervejas</span><small>4</small></a><a class="li" href="#" style="text-decoration:none;color:inherit;font-weight:400"><span class="grow">Vinhos</span><small>6</small></a><a class="li" href="#" style="text-decoration:none;color:inherit;font-weight:400"><span class="grow">Aperitivos e Espirituosas</span><small>10</small></a></section>
+  <section class="card" style="--pad:6px 8px">
+    <div class="between" style="padding:10px 14px"><p class="small muted">Os menus incluem: 3 acompanhamentos à escolha, pão, azeitonas, sopa, bebida e café.</p><a class="btn ghost sm" href="carta-categoria.html">Editar secção</a></div>
+    <div class="scroll-x"><table class="table"><thead><tr><th>Prato</th><th class="num">Preço</th><th>Alergénios</th><th>Fotografia</th><th>Estado</th><th></th></tr></thead><tbody><tr><td><b>Frango churrasco</b></td><td class="num">10,50 €</td><td><span class="pill neutral">Por confirmar</span></td><td class="muted small">Sem fotografia</td><td><span class="pill ok">Disponível</span></td><td class="num"><a class="btn ghost sm" href="carta-prato.html">Editar</a></td></tr><tr><td><b>Grelhada mista</b></td><td class="num">12,50 €</td><td><span class="pill neutral">Por confirmar</span></td><td class="muted small">Sem fotografia</td><td><span class="pill ok">Disponível</span></td><td class="num"><a class="btn ghost sm" href="carta-prato.html">Editar</a></td></tr><tr><td><b>Picanha</b></td><td class="num">14,50 €</td><td><span class="pill neutral">Por confirmar</span></td><td class="muted small">Sem fotografia</td><td><span class="pill ok">Disponível</span></td><td class="num"><a class="btn ghost sm" href="carta-prato.html">Editar</a></td></tr><tr><td><b>Secretos de porco</b></td><td class="num">13,50 €</td><td><span class="pill neutral">Por confirmar</span></td><td class="muted small">Sem fotografia</td><td><span class="pill ok">Disponível</span></td><td class="num"><a class="btn ghost sm" href="carta-prato.html">Editar</a></td></tr><tr><td><b>Entrecosto</b></td><td class="num">12,50 €</td><td><span class="pill neutral">Por confirmar</span></td><td class="muted small">Sem fotografia</td><td><span class="pill ok">Disponível</span></td><td class="num"><a class="btn ghost sm" href="carta-prato.html">Editar</a></td></tr><tr><td><b>Costeleta com ovo</b></td><td class="num">11,50 €</td><td><span class="pill neutral">Por confirmar</span></td><td class="muted small">Sem fotografia</td><td><span class="pill ok">Disponível</span></td><td class="num"><a class="btn ghost sm" href="carta-prato.html">Editar</a></td></tr><tr><td><b>Entremeada</b></td><td class="num">10,50 €</td><td><span class="pill neutral">Por confirmar</span></td><td class="muted small">Sem fotografia</td><td><span class="pill ok">Disponível</span></td><td class="num"><a class="btn ghost sm" href="carta-prato.html">Editar</a></td></tr><tr><td><b>Alheira com ovo</b></td><td class="num">10,50 €</td><td><span class="pill neutral">Por confirmar</span></td><td class="muted small">Sem fotografia</td><td><span class="pill ok">Disponível</span></td><td class="num"><a class="btn ghost sm" href="carta-prato.html">Editar</a></td></tr><tr><td><b>Hambúrguer com ovo</b></td><td class="num">10,50 €</td><td><span class="pill neutral">Por confirmar</span></td><td class="muted small">Sem fotografia</td><td><span class="pill ok">Disponível</span></td><td class="num"><a class="btn ghost sm" href="carta-prato.html">Editar</a></td></tr><tr><td><b>Salsichas (2 unid.) com ovo</b></td><td class="num">10,50 €</td><td><span class="pill neutral">Por confirmar</span></td><td class="muted small">Sem fotografia</td><td><span class="pill ok">Disponível</span></td><td class="num"><a class="btn ghost sm" href="carta-prato.html">Editar</a></td></tr><tr><td><b>Dourada</b></td><td class="num">12,50 €</td><td><span class="pill neutral">Por confirmar</span></td><td class="muted small">Sem fotografia</td><td><span class="pill ok">Disponível</span></td><td class="num"><a class="btn ghost sm" href="carta-prato.html">Editar</a></td></tr><tr><td><b>Robalo</b></td><td class="num">12,50 €</td><td><span class="pill neutral">Por confirmar</span></td><td class="muted small">Sem fotografia</td><td><span class="pill ok">Disponível</span></td><td class="num"><a class="btn ghost sm" href="carta-prato.html">Editar</a></td></tr></tbody></table></div>
+  </section>
+</div>
+</main></div>
+</body></html>

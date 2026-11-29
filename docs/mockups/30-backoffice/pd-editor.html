@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pratos de hoje · Editor — rascunho com preço inválido</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>
+.ph[data-label=""]::after{display:none}
+.hello{font-size:15px;color:var(--ink-2)}
+.hello b{display:block;font:400 30px/1.05 var(--f-display);color:var(--ink);margin-top:2px}
+.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.pc{--pad:22px;display:flex;flex-direction:column;gap:14px}
+.pc h2.t{font:400 34px/1 var(--f-display)}
+.dl{display:flex;align-items:center;gap:12px;min-height:52px;font-size:16px;border-top:1px solid var(--rule)}
+.dl>span{flex:1;min-width:0}
+.sw{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font:600 13px var(--f-body);border:1px solid var(--rule);border-radius:var(--r-pill);background:transparent;color:var(--ink-2)}
+.sw.out{color:var(--danger);border-color:var(--danger)}
+.chs{--pad:0}
+.ch{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 18px;font-size:15px;border-top:1px solid var(--rule)}
+.ch:first-child{border-top:0}
+.ch .s{margin-left:auto;font:600 13px var(--f-body)}
+.ch .s.ok{color:var(--ok)}.ch .s.bad{color:var(--danger)}.ch .s.warn{color:var(--warn)}.ch .s.mut{color:var(--ink-2)}
+.ch small{display:block;color:var(--ink-2);font-size:13px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.health{--pad:14px;display:flex;gap:12px;align-items:center;font-size:14px}
+.ni-mark{display:inline-block;font:600 10px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;background:#1d1d1d;color:#fff;padding:4px 6px;border-radius:4px;vertical-align:middle;white-space:nowrap}
+.tabbar a .ico{color:inherit}
+.app main{padding-bottom:40px}
+.acts{display:flex;flex-direction:column;gap:10px}
+.acts2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sheet.inline{position:relative;left:auto;right:auto;bottom:auto;box-shadow:0 10px 40px -16px rgba(40,10,10,.35);border-radius:24px}
+.stage{background:color-mix(in srgb,var(--ink) 40%,var(--paper));border-radius:var(--r-lg);padding:28px 12px 12px}
+
+.slot{display:flex;flex-direction:column;gap:10px;padding:16px 0;border-top:1px solid var(--rule)}
+.slot:first-of-type{border-top:0;padding-top:0}
+.slot .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.slot .thumb{width:56px;height:56px;border-radius:var(--r-md);flex:none}
+.slot .pick{display:flex;gap:10px;align-items:center}
+.sug{border:1px solid var(--rule);border-radius:var(--r-md);background:var(--surface);overflow:hidden}
+.sug a{display:flex;justify-content:space-between;gap:10px;min-height:44px;align-items:center;padding:0 14px;text-decoration:none;color:inherit;font-size:15px;border-top:1px solid var(--rule)}
+.sug a:first-child{border-top:0}
+.sug small{color:var(--ink-2)}
+.price{display:flex;align-items:center;gap:8px}
+.price .input{max-width:140px;font-variant-numeric:tabular-nums}
+.addph{width:56px;height:56px;border-radius:var(--r-md);border:2px dashed var(--rule);display:grid;place-items:center;color:var(--ink-2);font:600 22px var(--f-body);flex:none;text-decoration:none}
+</style></head>
+<body>
+<div class="app has-tabbar">
+<header class="appbar"><a class="back" href="inicio-publicado.html" aria-label="Voltar">←</a><h1>Pratos de hoje</h1></header>
+<main>
+
+<div class="between"><p class="hello">Domingo, 29 de novembro</p><span class="pill neutral">Rascunho</span></div>
+<section class="card">
+<div class="slot">
+  <div class="top"><label class="label" for="s-sopa">Sopa</label></div>
+  <div class="pick"><span class="ph thumb" data-label="" aria-label="Fotografia · Sopa de legumes"></span><input class="input" id="s-sopa" value="Sopa de legumes" placeholder="Escolher da carta ou escrever" autocomplete="off"></div>
+  
+</div>
+<div class="slot">
+  <div class="top"><label class="label" for="s-prato1">Prato 1</label></div>
+  <div class="pick"><span class="ph thumb" data-label="" aria-label="Fotografia · Bacalhau à Brás"></span><input class="input" id="s-prato1" value="Bacalhau à Brás" placeholder="Escolher da carta ou escrever" autocomplete="off"></div>
+  
+</div>
+<div class="slot">
+  <div class="top"><label class="label" for="s-prato2">Prato 2</label></div>
+  <div class="pick"><a class="addph" href="foto-grelha.html" aria-label="Escolher fotografia">+</a><input class="input" id="s-prato2" value="Fra" placeholder="Escolher da carta ou escrever" autocomplete="off"></div>
+  <div class="sug" role="listbox" aria-label="Da carta"><a href="#">Frango churrasco<small>Menu Grelhados</small></a><a href="#">Frango no churrasco<small>Menus Take Away</small></a><a href="#">Escrever «Fra…» como prato ocasional<small>Só hoje</small></a></div>
+</div>
+<div class="slot field"><label class="label" for="pr">Preço do menu do dia</label>
+  <div class="price"><input class="input invalid" id="pr" inputmode="decimal" value="9,5O" aria-invalid="true" aria-describedby="pr-e"><span>€</span></div>
+  <span class="err" id="pr-e">Escreva o preço só com números, por exemplo 9,50.</span></div>
+<div class="slot field"><label class="label" for="nt">Nota</label><input class="input" id="nt" value="Inclui sopa, bebida e café"></div>
+</section>
+<div class="acts">
+  <a class="btn brand block disabled" href="pd-preview.html" aria-disabled="true">Pré-visualizar</a>
+  <p class="small muted" style="text-align:center">Corrija o preço para continuar.</p>
+  <div class="acts2"><a class="btn ghost" href="#">Guardar rascunho</a><a class="btn ghost" href="pd-agendar.html">Agendar</a></div>
+</div>
+</main>
+<nav class="tabbar" aria-label="Operação"><a href="inicio-publicado.html"><i class="ico" style="--i:url(../assets/cafetaria.svg)" aria-hidden="true"></i>Início</a><a href="pd-editor.html" aria-current="page"><i class="ico" style="--i:url(../assets/juices.svg)" aria-hidden="true"></i>Hoje</a><a href="carta-lista.html"><i class="ico" style="--i:url(../assets/grelhados.svg)" aria-hidden="true"></i>Carta</a><a href="foto-grelha.html"><i class="ico" style="--i:url(../assets/rapidos.svg)" aria-hidden="true"></i>Fotografias</a></nav>
+</div>
+</body></html>

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Impressos · Rodapé do talão térmico 80 mm</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<link rel="stylesheet" href="print.css">
+<script src="../shared/frame.js"></script>
+<script src="print.js"></script>
+<style>
+/* Rodapé de talão em papel térmico de 80 mm (área útil ≈ 72 mm). SÓ PRETO, 1 bit: sem cinzentos nem tramas.
+   Texto na fonte interna da impressora (simulada em monoespaçada, ~42 colunas); o logótipo vai como imagem raster 1 bit.
+   Quem imprime o talão é o software de faturação certificado, não esta plataforma: este é o conteúdo a configurar lá. */
+html,body{width:302px;height:640px}
+body{background:#fff}
+.page{background:#fff;color:#000;padding:0 16px;font:400 11px/1.45 ui-monospace,"Cascadia Mono",Consolas,"Courier New",monospace}
+.cut{border-top:1px dashed #000;margin:10px 0}
+.above{font-size:11px;margin-top:10px}
+.above .r{display:flex;justify-content:space-between}
+.above b{font-weight:700}
+.c{text-align:center}
+.logo{width:120px;margin:14px auto 8px;filter:grayscale(1) brightness(0)}
+.big{font-weight:700;font-size:13px;letter-spacing:.04em}
+.qrline{display:flex;gap:12px;align-items:center;margin:8px 0}
+.qrline .qr{width:84px;height:84px;flex:none}
+.inv{background:#000;color:#fff;font-weight:700;padding:2px 0;text-align:center;letter-spacing:.1em}
+.tbd{background:none;border-bottom:1px dashed #000}
+.end{margin-top:12px;text-align:center}
+</style></head>
+<body>
+<div class="page">
+  <div class="above" aria-label="Fim do corpo do talão (gerado pelo software de faturação)">
+    <div class="r"><span>Menu do dia</span><span>9,50</span></div>
+    <div class="r"><span>Mousse de chocolate</span><span>2,50</span></div>
+    <div class="cut"></div>
+    <div class="r"><b>TOTAL EUR</b><b>12,00</b></div>
+    <div class="c" style="margin-top:4px">— fim do corpo; começa o rodapé —</div>
+  </div>
+  <div class="cut"></div>
+  <img class="logo" src="../assets/logo-ink.png" alt="O Cantinho da Mariana">
+  <p class="c big">OBRIGADO PELA VISITA!</p>
+  <p class="c">Av. Visconde de Alverca, n.º 46<br>3150-120 Condeixa-a-Nova<br>Todos os dias, das 8h às 22h</p>
+  <div class="cut"></div>
+  <p class="inv">TAKE AWAY 964 776 766</p>
+  <div class="qrline">
+    <canvas class="qr" width="25" height="25" data-seed="97531" aria-label="Código QR para aderir ao Cartão Cantinho"></canvas>
+    <p>CARTÃO CANTINHO<br>Junte visitas e ganhe <span class="tbd">[recompensa]</span>.<br>Aponte a câmara para aderir.<br><span class="tbd">[endereço]</span>/cartao</p>
+  </div>
+  <div class="cut"></div>
+  <p class="c">NIF <span class="tbd">[por definir]</span><br>Livro de Reclamações disponível <span class="tbd">[texto legal]</span></p>
+  <p class="end">Comida boa. Conversas melhores.</p>
+  <div class="cut" style="margin-top:14px"></div>
+  <p class="c">(corte do papel)</p>
+</div>
+<span class="tag-ni">Não implementado</span>
+</body></html>

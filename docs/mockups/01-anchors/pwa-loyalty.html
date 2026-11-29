@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PWA · Cartão de fidelização</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<script src="../shared/frame.js"></script>
+<style>
+/* PWA 390px, nav inferior Hoje/Menu/Fidelização/Mais (MASTER_SPEC §42–43). QR rotativo, nunca estático. */
+body{min-height:100vh}
+.app{max-width:480px;margin-inline:auto;min-height:100vh;display:flex;flex-direction:column;padding-bottom:84px}
+.topb{display:flex;align-items:center;justify-content:space-between;padding:16px}
+.topb h1{font-size:22px}
+main{padding:0 16px 24px;display:flex;flex-direction:column;gap:18px}
+.lcard{position:relative;padding:22px;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+.lcard .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.lcard .nm{font:600 18px/1.2 var(--f-body)}
+.lcard .id{font:400 13px var(--f-body);opacity:.8}
+.lcard img{height:40px}
+.qrwrap{align-self:center;background:#fff;padding:14px;display:grid;gap:8px;justify-items:center}
+canvas{width:188px;height:188px;image-rendering:pixelated}
+.qrwrap small{font:600 12px var(--f-body);color:#4F4540;display:flex;align-items:center;gap:6px}
+.qrwrap small::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.explain{font-size:14px;text-align:center}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.st{aspect-ratio:1;display:grid;place-items:center;font-size:22px}
+.st .ico{font-size:26px}
+.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.prog{display:flex;justify-content:space-between;align-items:baseline}
+.prog b{font:600 28px var(--f-body);font-variant-numeric:tabular-nums}
+.hist .h{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--rule);font-size:15px}
+.hist .h span:last-child{color:var(--ink-2);font-variant-numeric:tabular-nums}
+.tabbar{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+.tabbar a{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:64px;justify-content:center;font:600 11px var(--f-body);text-decoration:none;color:var(--ink-2)}
+.tabbar .ico{font-size:24px}
+.tabbar a[aria-current]{color:var(--brand)}
+
+/* ───── A · Casa ───── */
+[data-dir="a"] body{background:var(--paper)}
+[data-dir="a"] .topb h1{font:400 30px var(--f-display)}
+[data-dir="a"] .lcard{background:var(--brand);color:var(--on-brand);border-radius:var(--r-lg)}
+[data-dir="a"] .lcard img{filter:brightness(0) invert(1)}
+[data-dir="a"] .qrwrap{border-radius:var(--r-md)}
+[data-dir="a"] .panel{background:var(--surface);border-radius:var(--r-lg);padding:20px;display:grid;gap:16px;box-shadow:0 1px 0 var(--rule)}
+[data-dir="a"] .st{border-radius:50%;border:2px dashed var(--rule);color:var(--rule)}
+[data-dir="a"] .st.on{border:0;background:var(--tint);color:var(--brand)}
+[data-dir="a"] .tabbar{background:var(--surface);border-top:1px solid var(--rule)}
+
+/* ───── B · Contemporânea ───── */
+[data-dir="b"] body{background:var(--surface)}
+[data-dir="b"] .topb h1{font:600 28px var(--f-body);letter-spacing:-.03em}
+[data-dir="b"] .lcard{background:var(--ink);color:#fff}
+[data-dir="b"] .lcard::after{content:"";position:absolute;right:0;top:0;width:12px;height:100%;background:var(--brand)}
+[data-dir="b"] .lcard img{filter:brightness(0) invert(1)}
+[data-dir="b"] .panel{border:2px solid var(--ink);padding:18px;display:grid;gap:16px}
+[data-dir="b"] .st{background:var(--paper);color:transparent}
+[data-dir="b"] .st.on{background:var(--brand);color:var(--on-brand)}
+[data-dir="b"] .prog b{font-size:40px;letter-spacing:-.03em}
+[data-dir="b"] .tabbar{background:var(--ink)}
+[data-dir="b"] .tabbar a{color:#b9b0ab}
+[data-dir="b"] .tabbar a[aria-current]{color:#fff;box-shadow:inset 0 3px 0 var(--brand)}
+
+/* ───── C · Raízes ───── */
+[data-dir="c"] body{background:var(--paper)}
+[data-dir="c"] .topb h1{font:400 44px/1 var(--f-script);color:var(--brand)}
+[data-dir="c"] .lcard{background:var(--brand-ink);color:var(--on-brand);border-radius:180px 180px var(--r-lg) var(--r-lg);padding-top:44px;text-align:center}
+[data-dir="c"] .lcard::before{content:"";position:absolute;inset:0;background:url(../assets/icon-pattern-white.svg) 0 0/320px auto;opacity:.08}
+[data-dir="c"] .lcard>*{position:relative}
+[data-dir="c"] .lcard .row{flex-direction:column;align-items:center}
+[data-dir="c"] .lcard img{filter:brightness(0) invert(1);order:-1}
+[data-dir="c"] .qrwrap{border-radius:var(--r-md)}
+[data-dir="c"] .panel{background:var(--surface);border:1px solid var(--rule);border-radius:var(--r-md);padding:20px;display:grid;gap:16px}
+[data-dir="c"] .st{transform:rotate(45deg) scale(.78);border:2px solid var(--rule)}
+[data-dir="c"] .st .ico{transform:rotate(-45deg)}
+[data-dir="c"] .st.on{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-dir="c"] .st:not(.on) .ico{visibility:hidden}
+[data-dir="c"] .tabbar{background:var(--surface);border-top:1px solid var(--rule)}
+[data-dir="c"] .tabbar a[aria-current]{color:var(--accent)}
+</style></head>
+<body><div class="app">
+<header class="topb"><h1>Cartão Cantinho</h1></header>
+<main>
+  <section class="lcard" aria-label="O seu cartão">
+    <div class="row">
+      <div><div class="nm">Ana M.</div><div class="id">Membro desde novembro 2026</div></div>
+      <img src="../assets/logo-white.png" alt="">
+    </div>
+    <div class="qrwrap"><canvas id="qr" width="29" height="29" aria-label="Código do cartão"></canvas><small>Renova-se em 24 s</small></div>
+    <p class="explain">Mostre este código ao balcão para marcar a visita.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="sel">
+    <div class="prog"><h2 id="sel" class="sec">Visitas</h2><b>6 / 10</b></div>
+    <div class="stamps" aria-hidden="true">
+      <span class="st on"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st on"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st on"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st on"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st on"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span>
+      <span class="st on"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st"><i class="ico" style="--i:url(../assets/sobremesas.svg)"></i></span>
+    </div>
+    <p style="font-size:15px">Faltam 4 visitas para <span class="tbd">[recompensa por definir]</span>.</p>
+  </section>
+
+  <section class="panel hist" aria-labelledby="hi">
+    <h2 id="hi" class="sec">Histórico</h2>
+    <div>
+      <div class="h"><span>Visita marcada</span><span>27 nov · 13:10</span></div>
+      <div class="h"><span>Visita marcada</span><span>20 nov · 12:55</span></div>
+      <div class="h"><span>Visita marcada</span><span>14 nov · 20:02</span></div>
+    </div>
+  </section>
+</main>
+<nav class="tabbar" aria-label="Navegação">
+  <a href="#"><i class="ico" style="--i:url(../assets/rapidos.svg)"></i>Hoje</a>
+  <a href="#"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i>Menu</a>
+  <a href="#" aria-current="page"><i class="ico" style="--i:url(../assets/sobremesas.svg)"></i>Fidelização</a>
+  <a href="#"><i class="ico" style="--i:url(../assets/cafetaria.svg)"></i>Mais</a>
+</nav>
+</div>
+<span class="tag-ni">Não implementado</span>
+<script>
+// QR ilustrativo (não codifica nada): padrões de posição + módulos pseudo-aleatórios.
+(function(){var c=document.getElementById('qr').getContext('2d'),n=29,s=7;c.fillStyle='#fff';c.fillRect(0,0,n,n);c.fillStyle='#111';
+var x=1234567;function r(){x=(x*1103515245+12345)&0x7fffffff;return x/0x7fffffff}
+for(var i=0;i<n;i++)for(var j=0;j<n;j++)if(r()>.52)c.fillRect(i,j,1,1);
+function f(a,b){c.fillStyle='#fff';c.fillRect(a-1,b-1,9,9);c.fillStyle='#111';c.fillRect(a,b,7,7);c.fillStyle='#fff';c.fillRect(a+1,b+1,5,5);c.fillStyle='#111';c.fillRect(a+2,b+2,3,3)}
+f(0,0);f(n-7,0);f(0,n-7)})();
+</script>
+</body></html>

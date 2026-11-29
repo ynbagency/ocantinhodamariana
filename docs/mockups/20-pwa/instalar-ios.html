@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PWA · Instalar — iPhone</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>.ios.sheet{bottom:56px;border-radius:24px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.steps li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.steps .n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--brand);font:600 14px var(--f-body)}
+.key{display:inline-grid;place-items:center;vertical-align:middle;width:30px;height:30px;border-radius:8px;background:var(--paper);color:var(--accent)}
+.safari{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin-inline:auto;height:52px;display:grid;grid-template-columns:repeat(4,1fr);place-items:center;background:color-mix(in srgb,var(--surface) 94%,var(--ink));border-top:1px solid var(--rule);z-index:25;font:600 20px var(--f-body);color:var(--ink-2)}
+.safari .hl{color:var(--accent);outline:3px solid color-mix(in srgb,var(--accent) 35%,transparent);border-radius:10px;padding:4px}
+.arrow{position:fixed;bottom:50px;left:50%;transform:translateX(16%);z-index:26;font:600 22px var(--f-body);color:#fff}</style></head>
+<body><div class="app has-tabbar">
+<header class="appbar"><img src="../assets/logo-ink.png" alt="O Cantinho da Mariana"><span style="flex:1"></span><a class="btn ghost sm" href="entrar.html">Entrar</a></header><main>
+  <div><p class="muted small">Domingo, 29 de novembro</p><h2 class="h2">Hoje no Cantinho</h2></div>
+  <section class="card stack" style="--pad:20px;--gap:12px" aria-labelledby="pd">
+    <div class="between"><span id="pd" class="eyebrow brand">Pratos de hoje</span><span class="status ok">Publicado às 11:42</span></div>
+    <div class="ph" data-label="Fotografia · Prato do dia" style="height:150px;border-radius:var(--r-md)"></div>
+    <div class="list">
+      <div class="li"><span class="grow">Sopa de legumes</span></div>
+      <div class="li"><span class="grow">Bacalhau à Brás</span><span class="pill bad">Esgotado</span></div>
+      <div class="li"><span class="grow">Frango assado com batata</span></div>
+    </div>
+    <div class="dish"><span class="n">Menu do dia<span class="d">Inclui sopa, bebida e café</span></span><span class="p">9,50 €</span></div>
+    <a class="btn primary block" href="tel:964776766">Ligar para encomendar</a>
+  </section>
+  <section class="card" style="--pad:18px"><div class="between"><span><b>Aberto agora</b><br><span class="muted small">Todos os dias, das 8h às 22h</span></span><a class="btn ghost sm" href="mais.html">Como chegar</a></div></section>
+</main>
+<div class="scrim"></div>
+<section class="sheet stack ios" role="dialog" aria-labelledby="ti" style="--gap:14px">
+  <div class="between"><h2 id="ti" class="h3">Adicionar ao ecrã principal</h2><button class="btn sm" type="button" aria-label="Fechar">✕</button></div>
+  <p class="muted small">No iPhone, a instalação faz-se no Safari, em três passos.</p>
+  <ol class="steps">
+    <li><span class="n">1</span><span>Toque em <b>Partilhar</b> <span class="key"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg></span> na barra do Safari.</span></li>
+    <li><span class="n">2</span><span>Desça e escolha <b>Adicionar ao ecrã principal</b> <span class="key"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span>.</span></li>
+    <li><span class="n">3</span><span>Toque em <b>Adicionar</b>, no canto superior direito.</span></li>
+  </ol>
+  <p class="notice info small">Se não vê o botão Partilhar, toque primeiro em ⋯ na barra do Safari.</p>
+  <button class="btn ghost block" type="button">Percebi</button>
+</section>
+<div class="safari" aria-hidden="true"><span>‹</span><span>›</span><span class="hl"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg></span><span>⋯</span></div>
+<div class="arrow" aria-hidden="true">↓</div>
+<nav class="tabbar" aria-label="Navegação">
+  <a href="hoje.html" aria-current="page"><i class="ico" style="--i:url(../assets/rapidos.svg)"></i>Hoje</a>
+  <a href="menu.html"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i>Menu</a>
+  <a href="cartao.html"><i class="ico" style="--i:url(../assets/sobremesas.svg)"></i>Fidelização</a>
+  <a href="mais.html"><i class="ico" style="--i:url(../assets/cafetaria.svg)"></i>Mais</a>
+</nav>
+</div>
+<span class="tag-ni">Não implementado</span>
+</body></html>

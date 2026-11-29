@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fidelização · Procurar cliente — vazio</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:14px;word-break:break-all}
+.kv{display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center;font-size:15px}
+.kv>span:first-child{color:var(--ink-2)}
+.kv>b{font-weight:600;text-align:right}
+.list.card{padding-block:4px}
+
+.search{position:relative}
+.search .input{padding-left:44px;min-height:52px;font-size:17px}
+.search::before{content:"⌕";position:absolute;left:16px;top:50%;transform:translateY(-52%);font-size:22px;color:var(--ink-2)}
+.skrow{display:flex;gap:12px;align-items:center;padding:12px 0}
+.skrow .a{width:36px;height:36px;border-radius:50%}
+.skrow .l{height:12px;flex:1}</style></head>
+<body><span class="tag-ni">Não implementado</span>
+<div class="app">
+<header class="appbar"><a class="back" href="#" aria-label="Voltar">‹</a><h1>Clientes</h1><span class="av" aria-label="Operadora AM">AM</span></header>
+<main>
+  <a class="btn brand block" href="#"><i class="ico" style="--i:url(../assets/sobremesas.svg)"></i>Ler QR do cliente</a>
+  <div class="search" role="search"><input class="input" type="search" value="Rosa F." aria-label="Procurar por nome, telefone ou e-mail"></div>
+  <section class="card empty">
+    <i class="ico" style="--i:url(../assets/sobremesas.svg)"></i>
+    <h2>Não encontrámos ninguém</h2>
+    <p>Confirme o nome com o cliente ou procure pelo telemóvel.</p>
+    <a class="btn primary" href="#">Criar cliente «Rosa F.»</a>
+  </section>
+  <span class="state-label">A procurar</span>
+  <section class="card" style="--pad:6px 18px" aria-busy="true">
+    <div class="skrow"><span class="skel a"></span><span class="skel l"></span></div>
+    <div class="skrow"><span class="skel a"></span><span class="skel l"></span></div>
+  </section>
+</main></div></body></html>

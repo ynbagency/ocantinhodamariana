@@ -1,0 +1,299 @@
+[
+ {
+  "file": "fid-procurar.html",
+  "title": "Procurar cliente",
+  "group": "Fidelização",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Pesquisa por nome/telefone/e-mail com contacto mascarado. Hoje só existe lista paginada (30) sem pesquisa."
+ },
+ {
+  "file": "fid-procurar-vazio.html",
+  "title": "Procurar — sem resultados",
+  "group": "Fidelização",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Estado vazio da pesquisa e estado de carregamento (esqueleto); atalho para criar cliente com o texto procurado."
+ },
+ {
+  "file": "fid-cliente.html",
+  "title": "Ficha do cliente",
+  "group": "Fidelização",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Ficha: progresso 6/10 em carimbos, histórico do ledger (ganho/resgate/ajuste com autor), acção primária +1 visita. Hoje as acções estão na lista; não há ficha nem histórico visível."
+ },
+ {
+  "file": "fid-criar.html",
+  "title": "Criar cliente",
+  "group": "Fidelização",
+  "w": 390,
+  "h": 844,
+  "implemented": true,
+  "notes": "Formulário existente (nome, telefone ou e-mail, consentimento obrigatório). Valida o erro de duplicado."
+ },
+ {
+  "file": "fid-ler-qr.html",
+  "title": "Ler QR do cliente",
+  "group": "Fidelização",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Câmara com moldura para o QR rotativo da app do cliente (§14, §43). Alternativa manual por pesquisa."
+ },
+ {
+  "file": "fid-visita-ok.html",
+  "title": "+1 visita registada",
+  "group": "Fidelização",
+  "w": 390,
+  "h": 844,
+  "implemented": true,
+  "notes": "Confirmação grande após +1 visita (a acção existe; hoje é só um aviso «Visita registada.»). Anular gera uma reversão no ledger."
+ },
+ {
+  "file": "fid-qr-expirado.html",
+  "title": "QR expirado",
+  "group": "Fidelização",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Erro legível quando o QR rotativo já expirou ou foi reutilizado; inclui variante «já tem visita hoje» (limite diário)."
+ },
+ {
+  "file": "fid-resgatar.html",
+  "title": "Entregar recompensa",
+  "group": "Fidelização",
+  "w": 390,
+  "h": 844,
+  "implemented": true,
+  "notes": "Confirmação do resgate (existe: desconta o custo e marca como entregue). Folha inferior com saldo antes/depois."
+ },
+ {
+  "file": "fid-ajuste.html",
+  "title": "Ajuste manual",
+  "group": "Fidelização",
+  "w": 390,
+  "h": 844,
+  "implemented": true,
+  "notes": "Correcção do saldo (só Admin hoje): ±1–50, motivo obrigatório, não pode deixar saldo negativo, fica na auditoria."
+ },
+ {
+  "file": "fid-recompensas.html",
+  "title": "Recompensas",
+  "group": "Fidelização",
+  "w": 390,
+  "h": 844,
+  "implemented": true,
+  "notes": "Lista e criação de recompensas (existe, só Admin cria/activa). Recompensa e custo por aprovar."
+ },
+ {
+  "file": "fid-regras.html",
+  "title": "Regras do programa",
+  "group": "Fidelização",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Configuração das regras (visitas por recompensa, limite diário, validade, rotação do QR). Hoje não existe; não há limite diário no código."
+ },
+ {
+  "file": "soc-estado.html",
+  "title": "Publicações por canal",
+  "group": "Social",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Lista de publicações com estado por canal (TV, Site, Instagram, Facebook). Hoje o painel mostra só a última publicação."
+ },
+ {
+  "file": "soc-detalhe-falha.html",
+  "title": "Falha numa rede",
+  "group": "Social",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Erro legível, Tentar novamente (idempotente §44) e fallback manual: copiar texto, descarregar imagem (§16). Hoje não há rota de repetição nem fallback."
+ },
+ {
+  "file": "soc-ligacoes.html",
+  "title": "Contas ligadas",
+  "group": "Social",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Ligação Instagram/Facebook com validade do token (técnico, Admin). Contas reais por validar na integração (§16)."
+ },
+ {
+  "file": "ecr-lista.html",
+  "title": "Ecrãs — saúde",
+  "group": "Ecrãs",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Lista técnica (Suporte/Admin): online, offline, conteúdo desactualizado, último heartbeat. Hoje o painel só mostra Online/Aviso/Offline."
+ },
+ {
+  "file": "ecr-detalhe.html",
+  "title": "Ecrã — detalhe",
+  "group": "Ecrãs",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Heartbeat, versões agente/bundle, disco, rede, temperatura, último restart, playlist. O heartbeat actual só envia versões, sync e erro."
+ },
+ {
+  "file": "ecr-registar.html",
+  "title": "Registar ecrã",
+  "group": "Ecrãs",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Formulário nome/local e token mostrado UMA vez com copiar e aviso. Hoje só por consola (cantinho:create-screen)."
+ },
+ {
+  "file": "ecr-offline.html",
+  "title": "Ecrã offline",
+  "group": "Ecrãs",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Detalhe em estado offline com passos de recuperação em linguagem simples e o que a TV mostra entretanto (cache local §9)."
+ },
+ {
+  "file": "adm-definicoes.html",
+  "title": "Dados do restaurante",
+  "group": "Administração",
+  "w": 390,
+  "h": 844,
+  "implemented": true,
+  "notes": "Factos canónicos (existe, só Admin): nome, telefone, morada, horário, dados legais por confirmar."
+ },
+ {
+  "file": "adm-utilizadores.html",
+  "title": "Utilizadores",
+  "group": "Administração",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Lista de utilizadores com papel (Admin/Gestor/Operador/Suporte), convite pendente e desactivado. Hoje só existem operator/admin, criados por consola."
+ },
+ {
+  "file": "adm-convidar.html",
+  "title": "Convidar utilizador",
+  "group": "Administração",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Convite por e-mail com escolha de papel explicada; o convite expira. Hoje não há convites nem e-mail transaccional."
+ },
+ {
+  "file": "adm-papeis.html",
+  "title": "Papéis e permissões",
+  "group": "Administração",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Matriz de permissões por papel (§20). Gestor e Suporte não existem no código; ? = por decidir."
+ },
+ {
+  "file": "adm-auditoria.html",
+  "title": "Auditoria",
+  "group": "Administração",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Registo legível de quem/o quê/quando com filtros. A tabela de auditoria é escrita hoje, mas não há ecrã para a consultar."
+ },
+ {
+  "file": "adm-saude.html",
+  "title": "Saúde do sistema",
+  "group": "Administração",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Readiness legível: fila, cron, armazenamento, backups, e-mail, social (✓/⚠/✕). Hoje só existe como comando cantinho:readiness; e-mail e backups não são verificados."
+ },
+ {
+  "file": "adm-nav-papeis.html",
+  "title": "Menu por papel",
+  "group": "Administração",
+  "w": 1280,
+  "h": 1000,
+  "implemented": false,
+  "notes": "Prancha: menu de Operador vs Gestor vs Admin a 360 px. O Operador não vê nada técnico (§7, §20). Suporte descrito em nota. Hoje há só operator/admin."
+ },
+ {
+  "file": "enc-fila.html",
+  "title": "Fila de encomendas",
+  "group": "Encomendas (Fase F)",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Alerta inequívoco de nova encomenda (banner forte + som/vibração), fila por estado. §15."
+ },
+ {
+  "file": "enc-nova.html",
+  "title": "Nova encomenda",
+  "group": "Encomendas (Fase F)",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Aceitar/rejeitar com contagem decrescente do timeout (valor por aprovar)."
+ },
+ {
+  "file": "enc-rejeitar.html",
+  "title": "Rejeitar encomenda",
+  "group": "Encomendas (Fase F)",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Motivo obrigatório (enviado ao cliente); atalho para marcar esgotado."
+ },
+ {
+  "file": "enc-preparar.html",
+  "title": "Preparar encomenda",
+  "group": "Encomendas (Fase F)",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Avanço de estados Aceite → Em preparação → Pronta → Levantada; uma acção grande por etapa."
+ },
+ {
+  "file": "enc-janelas.html",
+  "title": "Janelas e capacidade",
+  "group": "Encomendas (Fase F)",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Janelas de serviço, capacidade por slot e esgotados (pré-requisitos §15). Todos os valores por aprovar."
+ },
+ {
+  "file": "desk-fidelizacao.html",
+  "title": "Clientes (computador)",
+  "group": "Desktop",
+  "w": 1280,
+  "h": 800,
+  "implemented": false,
+  "notes": "Lista pesquisável de clientes com ficha ao lado (visitas, histórico, acções). Hoje a vista é só mobile/lista."
+ },
+ {
+  "file": "desk-ecras.html",
+  "title": "Ecrãs (computador)",
+  "group": "Desktop",
+  "w": 1280,
+  "h": 800,
+  "implemented": false,
+  "notes": "Tabela técnica de ecrãs (estado, heartbeat, versões, sincronização) com detalhe lateral."
+ },
+ {
+  "file": "desk-auditoria.html",
+  "title": "Auditoria (computador)",
+  "group": "Desktop",
+  "w": 1280,
+  "h": 800,
+  "implemented": false,
+  "notes": "Tabela de auditoria com filtros (área, pessoa, período) e exportação. Só leitura."
+ }
+]

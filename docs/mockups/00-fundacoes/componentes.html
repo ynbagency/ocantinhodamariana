@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fundações · Componentes</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>
+main{padding-block:40px 64px;display:flex;flex-direction:column;gap:36px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.spec-name{font:600 12px/1 ui-monospace,Consolas,monospace;color:var(--ink-2)}
+.qr{background:#fff;padding:10px;border-radius:var(--r-md);align-self:flex-start}
+.qr canvas{width:120px;height:120px;image-rendering:pixelated;display:block}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.st{aspect-ratio:1;border-radius:50%;border:2px dashed var(--rule);display:grid;place-items:center;color:var(--rule)}
+.st.on{border:0;background:var(--tint);color:var(--brand)}
+.st .ico{font-size:22px}
+</style></head>
+<body>
+<header class="top"><div class="wrap"><img class="logo" src="../assets/logo-ink.png" alt="O Cantinho da Mariana"><span class="eyebrow">Fundações</span></div></header>
+<main class="wrap">
+  <div class="stack"><p class="eyebrow brand">Direcção A · MASTER_SPEC §38.3</p><h1 class="h1">Componentes</h1>
+  <p class="lead">Estes componentes servem o site, a PWA e o backoffice. Estão em <code>shared/a.css</code> e são a base da implementação em Blade.</p></div>
+
+  <section class="stack"><h2 class="h2">Acções</h2><div class="card stack">
+    <div class="row"><button class="btn primary">Ver pratos de hoje</button><button class="btn brand">Publicar</button><button class="btn ghost">Cancelar</button><button class="btn danger">Apagar</button><button class="btn primary" disabled>A publicar…</button></div>
+    <div class="row"><button class="btn sm brand">Tentar novamente</button><button class="btn sm ghost">Anular</button><span class="spec-name">.btn · .primary .brand .ghost .danger .sm .block · altura ≥ 44 px</span></div>
+  </div></section>
+
+  <section class="cgrid">
+    <div class="card stack"><span class="spec-name">BrandMark</span><img src="../assets/logo-ink.png" alt="" style="height:56px;align-self:flex-start"><p class="small muted">Logótipo provisório, porque o vectorial final está por aprovar. Usa-se branco sobre fundos escuros.</p></div>
+
+    <div class="card stack"><span class="spec-name">DailyMenuCard</span><h3 class="h3" style="color:var(--brand)">Hoje na Mariana</h3><p class="small muted">Domingo, 29 de novembro</p>
+      <div><div class="dish"><span class="n">Sopa de legumes</span></div><div class="dish"><span class="n">Bacalhau à Brás</span></div><div class="dish out"><span class="n">Frango assado com batata</span><span class="p"><span class="pill">Esgotado</span></span></div></div>
+      <div class="between"><span class="eyebrow">Menu do dia</span><b style="font-size:28px;color:var(--brand)">9,50 €</b></div></div>
+
+    <div class="card stack"><span class="spec-name">DishCard</span><div class="ph" data-label="Fotografia · picanha" style="aspect-ratio:4/3;border-radius:var(--r-md)"></div><div class="dish"><span class="n">Picanha<span class="d">3 acompanhamentos, sopa, bebida e café</span></span><span class="p">14,50 €</span></div></div>
+
+    <div class="card stack"><span class="spec-name">PublishStatus · ChannelStatus</span><span class="status ok">Publicado às 11:42</span>
+      <div class="list"><div class="li"><span class="grow">Televisão</span><span class="pill ok">✓ 11:42</span></div><div class="li"><span class="grow">Site</span><span class="pill ok">✓ 11:42</span></div><div class="li"><span class="grow">Instagram<small>Não publicou</small></span><button class="btn sm danger">Tentar novamente</button></div><div class="li"><span class="grow">Facebook</span><span class="pill warn">A publicar…</span></div></div></div>
+
+    <div class="card stack"><span class="spec-name">ScreenHealth</span>
+      <div class="list"><div class="li"><span class="dot" style="color:var(--ok)"></span><span class="grow">Sala · TV 55"<small>Contacto há 40 s · conteúdo de hoje</small></span></div><div class="li"><span class="dot" style="color:var(--warn)"></span><span class="grow">Balcão<small>Conteúdo de ontem</small></span><span class="pill warn">Desactualizado</span></div><div class="li"><span class="dot" style="color:var(--danger)"></span><span class="grow">Esplanada<small>Sem contacto há 22 min</small></span><span class="pill bad">Offline</span></div></div></div>
+
+    <div class="card brand stack"><span class="spec-name" style="color:var(--on-brand-2)">LoyaltyCard · QRCard</span><div class="between"><div><b>Ana M.</b><div class="small muted">Membro desde novembro 2026</div></div></div><div class="qr"><canvas id="qr" width="29" height="29"></canvas></div><p class="small">Renova-se em 24 s. O código nunca é estático.</p></div>
+
+    <div class="card stack"><span class="spec-name">RewardProgress</span><div class="between"><span class="eyebrow">Visitas</span><b style="font-size:26px">6 / 10</b></div>
+      <div class="stamps"><span class="st on"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st on"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st on"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st on"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st on"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st on"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></span><span class="st"><i class="ico" style="--i:url(../assets/sobremesas.svg)"></i></span></div>
+      <p class="small">Faltam 4 visitas para <span class="tbd">[recompensa por definir]</span>.</p></div>
+
+    <div class="card stack"><span class="spec-name">PhoneCTA · OpenStatus</span><span class="status open">Aberto agora · fecha às 22h</span><a class="btn primary block" href="#"><i class="ico" style="--i:url(../assets/take_away.svg)"></i>Ligar 964 776 766</a><p class="small muted">Em telemóvel abre a chamada. Em computador mostra o número para copiar.</p></div>
+
+    <div class="card stack"><span class="spec-name">Formulário</span>
+      <div class="field"><label for="f1">Nome do prato</label><input class="input" id="f1" value="Bacalhau à Brás"></div>
+      <div class="field"><label for="f2">Preço</label><input class="input invalid" id="f2" value="9.5"><span class="err">Escreva o preço com vírgula, por exemplo 9,50.</span></div>
+      <label class="check"><input type="checkbox">Quero receber novidades por email</label>
+      <div class="between"><span>Disponível</span><span class="switch on" role="switch" aria-checked="true"></span></div>
+      <div class="seg" role="group"><button aria-pressed="true">TV</button><button aria-pressed="false">Site</button><button aria-pressed="false">Social</button></div></div>
+
+    <div class="card stack"><span class="spec-name">Notice</span><div class="notice">Pratos de hoje publicados em todos os canais.</div><div class="notice warn">A televisão do balcão mostra o conteúdo de ontem.</div><div class="notice bad">O Instagram recusou a publicação. Pode tentar novamente ou publicar à mão.</div><div class="notice info">A publicação está agendada para as 11:30.</div></div>
+
+    <div class="card"><span class="spec-name">EmptyState</span><div class="empty"><i class="ico" style="--i:url(../assets/rapidos.svg)"></i><h2>Ainda não há pratos de hoje</h2><p>Publique os pratos de hoje para aparecerem na televisão e no site.</p><button class="btn brand">Publicar pratos de hoje</button></div></div>
+
+    <div class="card stack"><span class="spec-name">Carregamento · esqueleto</span><div class="skel" style="height:28px;width:60%"></div><div class="skel" style="height:18px"></div><div class="skel" style="height:18px;width:80%"></div><div class="skel" style="height:48px;border-radius:999px"></div></div>
+
+    <div class="card"><span class="spec-name">OfflineState</span><div class="empty"><i class="ico" style="--i:url(../assets/cafetaria.svg)"></i><h2>Está sem ligação</h2><p>Mostramos a última informação guardada, das 11:42. Volte a tentar quando tiver rede.</p><button class="btn ghost">Tentar novamente</button></div></div>
+
+    <div class="card"><span class="spec-name">ErrorState</span><div class="empty"><i class="ico" style="--i:url(../assets/sobremesas.svg)"></i><h2>Algo correu mal</h2><p>Não perdemos nada do que escreveu. Tente de novo dentro de momentos.</p><button class="btn brand">Tentar novamente</button></div></div>
+  </section>
+</main>
+<script>
+(function(){var c=document.getElementById('qr').getContext('2d'),n=29;c.fillStyle='#fff';c.fillRect(0,0,n,n);c.fillStyle='#111';var x=1234567;function r(){x=(x*1103515245+12345)&0x7fffffff;return x/0x7fffffff}
+for(var i=0;i<n;i++)for(var j=0;j<n;j++)if(r()>.52)c.fillRect(i,j,1,1);
+function f(a,b){c.fillStyle='#fff';c.fillRect(a-1,b-1,9,9);c.fillStyle='#111';c.fillRect(a,b,7,7);c.fillStyle='#fff';c.fillRect(a+1,b+1,5,5);c.fillStyle='#111';c.fillRect(a+2,b+2,3,3)}f(0,0);f(n-7,0);f(0,n-7)})();
+</script>
+</body></html>

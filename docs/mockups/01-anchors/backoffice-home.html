@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Backoffice · Início</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<script src="../shared/frame.js"></script>
+<style>
+/* Mobile-first, 390px. Alvos ≥ 44px. MASTER_SPEC §7 e §40. */
+body{min-height:100vh}
+.app{max-width:480px;margin-inline:auto;min-height:100vh;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px}
+.bar img{height:34px}
+.bar .who{font:600 13px var(--f-body);display:flex;align-items:center;gap:8px}
+.bar .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:600 14px var(--f-body)}
+main{padding:8px 16px 32px;display:flex;flex-direction:column;gap:18px;flex:1}
+.hello{font-size:15px}
+.hello b{display:block}
+.primary-card{display:flex;flex-direction:column;gap:14px;padding:22px}
+.primary-card .k{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase}
+.primary-card h1{line-height:1}
+.status{display:flex;align-items:center;gap:8px;font:600 14px var(--f-body)}
+.status::before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor}
+.dlist{display:flex;flex-direction:column}
+.dl{display:flex;align-items:center;gap:12px;min-height:52px;font-size:16px}
+.dl span{flex:1}
+.sw{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;font:600 13px var(--f-body);border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.sw.out{color:var(--danger)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;font:600 17px var(--f-body);border:0;cursor:pointer;width:100%}
+.channels{display:grid;gap:0}
+.ch{display:flex;align-items:center;gap:12px;min-height:48px;font-size:15px}
+.ch .s{margin-left:auto;font:600 13px var(--f-body)}
+.ok{color:var(--ok)}.bad{color:var(--danger)}
+.retry{font:600 14px var(--f-body);color:var(--danger);background:transparent;border:1px solid var(--danger);min-height:40px;padding:0 12px;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:92px;padding:14px;font:600 15px/1.2 var(--f-body);text-decoration:none;color:inherit}
+.tile .ico{font-size:26px}
+.tile small{font:400 12px var(--f-body);color:var(--ink-2)}
+.health{display:flex;gap:12px;align-items:center;font-size:14px;padding:14px}
+.health .dot{width:10px;height:10px;border-radius:50%;background:var(--ok);flex:none}
+h2.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+
+/* ───── A · Casa ───── */
+[data-dir="a"] body{background:var(--paper)}
+[data-dir="a"] .bar .av{background:var(--tint);color:var(--brand)}
+[data-dir="a"] .hello b{font:400 30px/1.05 var(--f-display);margin-top:2px}
+[data-dir="a"] .card{background:var(--surface);border-radius:var(--r-lg);box-shadow:0 1px 0 var(--rule)}
+[data-dir="a"] .primary-card .k{color:var(--brand)}
+[data-dir="a"] .primary-card h1{font:400 36px var(--f-display)}
+[data-dir="a"] .status{color:var(--ok)}
+[data-dir="a"] .dl{border-top:1px solid var(--rule)}
+[data-dir="a"] .sw{border-radius:var(--r-pill);color:var(--ink-2);border-color:var(--rule)}
+[data-dir="a"] .sw.out{color:var(--danger);border-color:var(--danger)}
+[data-dir="a"] .btn{border-radius:var(--r-pill);background:var(--brand);color:var(--on-brand)}
+[data-dir="a"] .channels .ch{border-top:1px solid var(--rule);padding-inline:18px}
+[data-dir="a"] .channels .ch:first-child{border-top:0}
+[data-dir="a"] .retry{border-radius:var(--r-pill)}
+[data-dir="a"] .tile{background:var(--surface);border-radius:var(--r-md);box-shadow:0 1px 0 var(--rule)}
+[data-dir="a"] .tile .ico{color:var(--warm)}
+
+/* ───── B · Contemporânea ───── */
+[data-dir="b"] body{background:var(--surface)}
+[data-dir="b"] .bar{background:var(--ink);color:#fff}
+[data-dir="b"] .bar img{filter:brightness(0) invert(1)}
+[data-dir="b"] .bar .av{background:#fff;color:var(--ink);border-radius:0}
+[data-dir="b"] main{padding-top:20px}
+[data-dir="b"] .hello b{font:600 28px/1.05 var(--f-body);letter-spacing:-.02em}
+[data-dir="b"] .primary-card{background:var(--brand);color:var(--on-brand)}
+[data-dir="b"] .primary-card .k{color:var(--on-brand-2)}
+[data-dir="b"] .primary-card h1{font:600 40px var(--f-body);letter-spacing:-.03em;text-transform:uppercase}
+[data-dir="b"] .status{color:#fff}
+[data-dir="b"] .dl{border-top:1px solid color-mix(in srgb,var(--on-brand) 30%,transparent)}
+[data-dir="b"] .sw.out{color:#fff;background:var(--danger);border-color:var(--danger)}
+[data-dir="b"] .btn{background:var(--on-brand);color:var(--brand);text-transform:uppercase;letter-spacing:.06em}
+[data-dir="b"] .card{border:2px solid var(--ink)}
+[data-dir="b"] .channels .ch{border-top:1px solid var(--rule);padding-inline:16px}
+[data-dir="b"] .channels .ch:first-child{border-top:0}
+[data-dir="b"] .channels .ch.fail{background:color-mix(in srgb,var(--danger) 8%,transparent)}
+[data-dir="b"] .grid{gap:0;border:2px solid var(--ink)}
+[data-dir="b"] .tile{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+[data-dir="b"] .tile:nth-child(2n){border-right:0}
+[data-dir="b"] .tile .ico{color:var(--brand)}
+
+/* ───── C · Raízes ───── */
+[data-dir="c"] body{background:var(--paper)}
+[data-dir="c"] .head{background:var(--brand-ink);color:var(--on-brand);position:relative;overflow:hidden;padding-bottom:64px}
+[data-dir="c"] .head::before{content:"";position:absolute;inset:0;background:url(../assets/icon-pattern-white.svg) 0 0/360px auto;opacity:.08}
+[data-dir="c"] .bar,[data-dir="c"] .head .hello{position:relative}
+[data-dir="c"] .bar img{filter:brightness(0) invert(1)}
+[data-dir="c"] .bar .av{background:var(--warm);color:#fff}
+[data-dir="c"] .head .hello{padding:4px 16px 0;color:var(--on-brand-2)}
+[data-dir="c"] .hello b{font:400 46px/1 var(--f-script);color:var(--on-brand)}
+[data-dir="c"] main{margin-top:-56px;position:relative}
+[data-dir="c"] .card{background:var(--surface);border-radius:var(--r-md);border:1px solid var(--rule)}
+[data-dir="c"] .primary-card{border-radius:160px 160px var(--r-md) var(--r-md);padding-top:40px;text-align:center;align-items:center}
+[data-dir="c"] .primary-card .k{color:var(--accent)}
+[data-dir="c"] .primary-card h1{font:400 36px var(--f-display);color:var(--brand)}
+[data-dir="c"] .status{color:var(--ok)}
+[data-dir="c"] .dlist{align-self:stretch;text-align:left}
+[data-dir="c"] .dl{border-top:1px solid var(--rule)}
+[data-dir="c"] .sw{border-radius:var(--r-pill);color:var(--ink-2);border-color:var(--rule)}
+[data-dir="c"] .sw.out{color:var(--danger);border-color:var(--danger)}
+[data-dir="c"] .btn{border-radius:var(--r-pill);background:var(--accent);color:#fff}
+[data-dir="c"] .channels .ch{border-top:1px solid var(--rule);padding-inline:18px}
+[data-dir="c"] .channels .ch:first-child{border-top:0}
+[data-dir="c"] .retry{border-radius:var(--r-pill)}
+[data-dir="c"] .tile{background:var(--surface);border-radius:var(--r-md);border:1px solid var(--rule)}
+[data-dir="c"] .tile .ico{color:var(--brand)}
+</style></head>
+<body><div class="app">
+<div class="head">
+  <div class="bar"><img src="../assets/logo-ink.png" alt="O Cantinho da Mariana"><span class="who"><span class="av">AM</span></span></div>
+  <p class="hello" data-c-only hidden>Domingo, 29 de novembro<b>Bom dia</b></p>
+</div>
+<main>
+  <p class="hello" data-not-c>Domingo, 29 de novembro<b>Bom dia</b></p>
+
+  <section class="card primary-card" aria-labelledby="pd">
+    <span class="k">Pratos de hoje</span>
+    <h1 id="pd">Publicado às 11:42</h1>
+    <span class="status">Na televisão e no site</span>
+    <div class="dlist">
+      <div class="dl"><span>Sopa de legumes</span><button class="sw" type="button">Disponível</button></div>
+      <div class="dl"><span>Bacalhau à Brás</span><button class="sw out" type="button">Esgotado</button></div>
+      <div class="dl"><span>Frango assado com batata</span><button class="sw" type="button">Disponível</button></div>
+    </div>
+    <button class="btn" type="button">Editar pratos de hoje</button>
+  </section>
+
+  <h2 class="sec">Onde foi publicado</h2>
+  <section class="card channels">
+    <div class="ch"><span>Televisão</span><span class="s ok">✓ 11:42</span></div>
+    <div class="ch"><span>Site</span><span class="s ok">✓ 11:42</span></div>
+    <div class="ch fail"><span>Instagram <small style="display:block;color:var(--ink-2)">Não publicou</small></span><button class="retry s" type="button">Tentar novamente</button></div>
+    <div class="ch"><span>Facebook</span><span class="s ok">✓ 11:43</span></div>
+  </section>
+
+  <h2 class="sec">Mais</h2>
+  <nav class="grid" aria-label="Secções">
+    <a class="tile" href="#"><i class="ico" style="--i:url(../assets/rapidos.svg)"></i>Fotografias<small>24 fotografias</small></a>
+    <a class="tile" href="#"><i class="ico" style="--i:url(../assets/take_away.svg)"></i>Promoções<small>1 activa</small></a>
+    <a class="tile" href="#"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i>Carta<small>14 secções</small></a>
+    <a class="tile" href="#"><i class="ico" style="--i:url(../assets/pastelaria.svg)"></i>Bulgária<small>Conteúdos</small></a>
+    <a class="tile" href="#"><i class="ico" style="--i:url(../assets/sobremesas.svg)"></i>Clientes<small>Fidelização</small></a>
+    <a class="tile" href="#"><i class="ico" style="--i:url(../assets/cafetaria.svg)"></i>Ver TV e site<small>Pré-visualizar</small></a>
+  </nav>
+
+  <div class="card health"><span class="dot"></span><span>Televisão ligada · conteúdo actualizado há 2 min</span></div>
+</main>
+</div>
+<script>
+var c=document.documentElement.dataset.dir==='c';
+document.querySelector('[data-c-only]').hidden=!c;
+document.querySelector('[data-not-c]').hidden=c;
+</script>
+</body></html>

@@ -28,7 +28,7 @@ class SignageController
         foreach($publication->payload['items']??[] as $item){
             if(!($item['available']??true)||empty($item['media_asset_id'])) continue;
             $asset=MediaAsset::find($item['media_asset_id']); if(!$asset)continue;
-            $dailyPhotos[]=['type'=>'food','eyebrow'=>'PRATOS DE HOJE','title'=>$item['name'],'body'=>$item['description']??'','duration'=>12,'media'=>['id'=>$asset->id,'local_path'=>'media/'.$asset->id.'.'.strtolower(pathinfo($asset->preferredPath('signage'),PATHINFO_EXTENSION)),'focal_x'=>$item['photo']['focal_x']??.5,'focal_y'=>$item['photo']['focal_y']??.5]];
+            $dailyPhotos[]=['type'=>'food','eyebrow'=>'PRATOS DE HOJE','title'=>$item['name'],'body'=>$item['description']??'','duration'=>12,'media'=>['id'=>$asset->id,'local_path'=>'media/'.$asset->id.'.'.(strtolower(pathinfo((string)$asset->preferredPath('signage'),PATHINFO_EXTENSION)) ?: 'jpg'),'focal_x'=>$item['photo']['focal_x']??.5,'focal_y'=>$item['photo']['focal_y']??.5]];
         }
         $editorial=array_merge($dailyPhotos,$editorial);
         $assets=[];
@@ -37,7 +37,7 @@ class SignageController
             $asset=MediaAsset::find($slide['media']['id']);
             if(!$asset) { $slide['media']=null; continue; }
             $path=$asset->preferredPath('signage');
-            if(!Storage::disk($asset->disk)->exists($path)) { $slide['media']=null; continue; }
+            if(!$path || !Storage::disk($asset->disk)->exists($path)) { $slide['media']=null; continue; }
             $assets[$slide['media']['local_path']]=$this->snapshotAsset(
                 $slide['media']['local_path'], Storage::disk($asset->disk)->get($path)
             );
@@ -61,6 +61,7 @@ class SignageController
         $disk=Storage::disk('local');
         $stored='signage/blobs/'.$digest;
         if(!$disk->exists($stored)) $disk->put($stored,$bytes);
+        else @touch($disk->path($stored)); // still in use: keeps it out of cantinho:prune-signage-blobs
         return ['path'=>$path,'url'=>route('signage.bundle',['digest'=>$digest,'filename'=>basename($path)],false),'sha256'=>$digest];
     }
 
@@ -77,7 +78,11 @@ class SignageController
 
     public function release(Request $request, Publication $publication): Response
     {
-        abort_unless($publication->status==='published',404);
+        // Only the release currently on air; historical snapshots are not a device concern.
+        $current=Publication::where('status','published')
+            ->whereHas('dailyMenu',fn($q)=>$q->whereDate('service_date',today()))
+            ->latest('version')->first();
+        abort_unless($current && $current->is($publication),404);
         return response($this->renderReleaseHtml($publication->payload,app(BuildEditorialPlaylist::class)->build()),200,[
             'Content-Type'=>'text/html; charset=utf-8','Cache-Control'=>'private, no-store'
         ]);
@@ -87,7 +92,7 @@ class SignageController
     {
         abort_unless(in_array($variant,['signage','web','thumb'],true),404);
         $path=$asset->preferredPath($variant);
-        abort_unless(Storage::disk($asset->disk)->exists($path),404);
+        abort_unless($path && Storage::disk($asset->disk)->exists($path),404);
         $bytes=Storage::disk($asset->disk)->get($path);
         $mime=match(strtolower(pathinfo($path,PATHINFO_EXTENSION))){
             'png'=>'image/png','webp'=>'image/webp',default=>'image/jpeg'
@@ -100,12 +105,15 @@ class SignageController
         $screen=$request->attributes->get('screen'); abort_unless($screen->device_id===$deviceId,403);
         $data=$request->validate([
             'player_version'=>'nullable|string|max:80','content_version'=>'nullable|string|max:160',
-            'last_sync'=>'nullable|integer','last_error'=>'nullable|string|max:1000'
+            'last_sync'=>'nullable|integer','last_error'=>'nullable|string|max:1000',
+            'pinned_version'=>'nullable|string|max:160',
         ]);
         $screen->update([
             'player_version'=>$data['player_version']??null,'content_version'=>$data['content_version']??null,
             'last_seen_at'=>now(),'last_sync_at'=>isset($data['last_sync'])?now()->setTimestamp($data['last_sync']):null,
-            'last_error'=>$data['last_error']??null
+            'last_error'=>$data['last_error']??null,
+            // A support rollback pins the player; surfaced so a stale TV is explained.
+            'meta'=>array_merge($screen->meta??[],['pinned_version'=>$data['pinned_version']??null]),
         ]);
         return response()->json(['ok'=>true,'server_time'=>now()->toIso8601String()]);
     }

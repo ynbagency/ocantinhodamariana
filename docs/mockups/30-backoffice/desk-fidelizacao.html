@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fidelização · Computador — clientes</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:14px;word-break:break-all}
+.kv{display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center;font-size:15px}
+.kv>span:first-child{color:var(--ink-2)}
+.kv>b{font-weight:600;text-align:right}
+.list.card{padding-block:4px}
+.desk main h1{font:400 40px/1 var(--f-display)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.table tr.sel td{background:var(--tint)}
+.toolbar{display:flex;gap:12px;align-items:center}
+.toolbar .input{max-width:420px}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.stamps i{aspect-ratio:1;border-radius:50%;border:2px dashed var(--rule);display:grid;place-items:center;font-style:normal;font:600 13px var(--f-body);color:var(--ink-2)}
+.stamps i.on{border:0;background:var(--brand);color:var(--on-brand)}
+.tx{display:flex;justify-content:space-between;gap:12px;padding:10px 0;font-size:14px}
+.tx small{display:block;color:var(--ink-2)}</style></head>
+<body><span class="tag-ni">Não implementado</span>
+<div class="desk">
+<nav class="side" aria-label="Backoffice"><img src="../assets/logo-ink.png" alt="O Cantinho da Mariana">
+<a href="#"><i class="ico" style="--i:url(../assets/cafetaria.svg)"></i>Início</a>
+<a href="#"><i class="ico" style="--i:url(../assets/juices.svg)"></i>Pratos de hoje</a>
+<a href="#"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i>Carta</a>
+<a href="#"><i class="ico" style="--i:url(../assets/rapidos.svg)"></i>Fotografias</a>
+<a href="#"><i class="ico" style="--i:url(../assets/take_away.svg)"></i>Promoções</a>
+<a href="#" aria-current="page"><i class="ico" style="--i:url(../assets/sobremesas.svg)"></i>Clientes</a>
+<span class="eyebrow grp">Administração</span>
+<a href="#"><i class="ico" style="--i:url(../assets/icon-pattern.svg)"></i>Publicações</a>
+<a href="#"><i class="ico" style="--i:url(../assets/cafetaria.svg)"></i>Ecrãs</a>
+<a href="#"><i class="ico" style="--i:url(../assets/decoration.svg)"></i>Utilizadores</a>
+<a href="#"><i class="ico" style="--i:url(../assets/icon-pattern.svg)"></i>Auditoria</a>
+<a href="#"><i class="ico" style="--i:url(../assets/water.svg)"></i>Saúde do sistema</a>
+<a href="#"><i class="ico" style="--i:url(../assets/decoration.svg)"></i>Definições</a>
+</nav>
+<main>
+  <div class="between"><h1>Clientes</h1><a class="btn brand" href="#">Criar cliente</a></div>
+  <div class="toolbar"><input class="input" type="search" value="Ana" aria-label="Procurar por nome, telefone ou e-mail"><span class="small muted">3 de 128 clientes</span></div>
+  <div class="cols">
+    <section class="card" style="--pad:8px 0">
+      <table class="table"><thead><tr><th>Cliente</th><th>Contacto</th><th class="num">Visitas</th><th>Última visita</th><th></th></tr></thead>
+      <tbody>
+        <tr class="sel"><td><b>Ana M.</b></td><td>9•• ••• 214</td><td class="num">6/<span class="tbd">10</span></td><td>Hoje 12:41</td><td><a class="link" href="#">Abrir</a></td></tr>
+        <tr><td><b>Ana R.</b></td><td>an•••@•••.pt</td><td class="num">2/<span class="tbd">10</span></td><td>26 nov.</td><td><a class="link" href="#">Abrir</a></td></tr>
+        <tr><td><b>Ana S.</b></td><td>9•• ••• 087</td><td class="num"><span class="pill ok">Recompensa</span></td><td>15 nov.</td><td><a class="link" href="#">Abrir</a></td></tr>
+      </tbody></table>
+    </section>
+    <aside class="card stack" style="--gap:14px">
+      <div class="between"><h2 class="h3">Ana M.</h2><span class="pill neutral">desde 2 nov.</span></div>
+      <p style="font:400 40px/1 var(--f-display)">6 <span class="muted" style="font-size:22px">de <span class="tbd">10</span></span></p>
+      <div class="stamps" aria-label="6 de 10 visitas"><i class="on">✓</i><i class="on">✓</i><i class="on">✓</i><i class="on">✓</i><i class="on">✓</i><i class="on">✓</i><i>7</i><i>8</i><i>9</i><i>10</i></div>
+      <a class="btn brand block" href="#">+ 1 visita</a>
+      <div class="grid2" style="--gap:8px"><a class="btn ghost sm disabled" href="#">Entregar</a><a class="btn ghost sm" href="#">Ajuste manual</a></div>
+      <h3 class="sec">Histórico</h3>
+      <div class="list">
+        <div class="tx"><span>Visita<small>Hoje 12:41 · AM</small></span><b style="color:var(--ok)">+1</b></div>
+        <div class="tx"><span>Visita<small>27 nov. · AM</small></span><b style="color:var(--ok)">+1</b></div>
+        <div class="tx"><span>Ajuste<small>24 nov. · Dono · duplicado</small></span><b style="color:var(--danger)">−1</b></div>
+      </div>
+    </aside>
+  </div>
+</main></div></body></html>

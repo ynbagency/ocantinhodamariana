@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pratos de hoje · Pré-visualizar — TV, site e redes</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>
+.ph[data-label=""]::after{display:none}
+.hello{font-size:15px;color:var(--ink-2)}
+.hello b{display:block;font:400 30px/1.05 var(--f-display);color:var(--ink);margin-top:2px}
+.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.pc{--pad:22px;display:flex;flex-direction:column;gap:14px}
+.pc h2.t{font:400 34px/1 var(--f-display)}
+.dl{display:flex;align-items:center;gap:12px;min-height:52px;font-size:16px;border-top:1px solid var(--rule)}
+.dl>span{flex:1;min-width:0}
+.sw{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font:600 13px var(--f-body);border:1px solid var(--rule);border-radius:var(--r-pill);background:transparent;color:var(--ink-2)}
+.sw.out{color:var(--danger);border-color:var(--danger)}
+.chs{--pad:0}
+.ch{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 18px;font-size:15px;border-top:1px solid var(--rule)}
+.ch:first-child{border-top:0}
+.ch .s{margin-left:auto;font:600 13px var(--f-body)}
+.ch .s.ok{color:var(--ok)}.ch .s.bad{color:var(--danger)}.ch .s.warn{color:var(--warn)}.ch .s.mut{color:var(--ink-2)}
+.ch small{display:block;color:var(--ink-2);font-size:13px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.health{--pad:14px;display:flex;gap:12px;align-items:center;font-size:14px}
+.ni-mark{display:inline-block;font:600 10px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;background:#1d1d1d;color:#fff;padding:4px 6px;border-radius:4px;vertical-align:middle;white-space:nowrap}
+.tabbar a .ico{color:inherit}
+.app main{padding-bottom:40px}
+.acts{display:flex;flex-direction:column;gap:10px}
+.acts2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sheet.inline{position:relative;left:auto;right:auto;bottom:auto;box-shadow:0 10px 40px -16px rgba(40,10,10,.35);border-radius:24px}
+.stage{background:color-mix(in srgb,var(--ink) 40%,var(--paper));border-radius:var(--r-lg);padding:28px 12px 12px}
+
+.tv{aspect-ratio:16/9;border-radius:10px;overflow:hidden;display:grid;grid-template-columns:34fr 32fr 34fr;background:var(--brand-ink);box-shadow:0 0 0 6px #1d1d1d}
+.tv>div{min-width:0}
+.tv .z1{position:relative}
+.tv .z1 .ph{position:absolute;inset:0;border-radius:0}
+.tv .z1 .ph::after{display:none}
+.tv .z2{background:var(--brand);color:var(--on-brand);padding:8% 7%;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+.tv .z2 b{font:400 15px/1 var(--f-display)}
+.tv .z2 small{font-size:7px;color:var(--on-brand-2)}
+.tv .z3{background:var(--cream);color:var(--ink);padding:7% 7%;display:flex;flex-direction:column;gap:3px}
+.tv .z3 .k{font:600 7px/1 var(--f-body);letter-spacing:.14em;color:var(--brand)}
+.tv .z3 span{font:600 8.5px/1.2 var(--f-body);border-bottom:1px solid var(--rule);padding:3px 0}
+.tv .z3 .pp{margin-top:auto;font:600 12px var(--f-body);color:var(--accent)}
+.site{border-radius:14px;overflow:hidden;border:1px solid var(--rule);background:var(--surface)}
+.site .bar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--rule)}
+.site .bar img{height:18px}
+.site .in{padding:14px;display:flex;flex-direction:column;gap:2px}
+.site .dish{padding:6px 0}.site .dish .n{font-size:14px}
+.soc{aspect-ratio:4/5;border-radius:12px;overflow:hidden;position:relative;background:var(--brand);color:var(--on-brand);max-width:240px;margin-inline:auto;width:100%}
+.soc .ph{position:absolute;inset:0 0 45% 0;border-radius:0}
+.soc .tx{position:absolute;left:0;right:0;bottom:0;height:45%;padding:12px 14px;display:flex;flex-direction:column;gap:3px;font-size:11px}
+.soc .tx b{font:400 18px/1 var(--f-display)}
+.seg{display:flex}.seg button{flex:1}
+</style></head>
+<body>
+<div class="app">
+<header class="appbar"><a class="back" href="pd-editor.html" aria-label="Voltar">←</a><h1>Pré-visualizar</h1></header>
+<main>
+
+<div class="seg" role="tablist" aria-label="Canal"><button aria-pressed="true" role="tab">TV</button><button aria-pressed="false" role="tab">Site</button><button aria-pressed="false" role="tab">Social <span class="ni-mark">Novo</span></button></div>
+<span class="state-label">Separador TV (activo)</span>
+<div class="tv" aria-label="Pré-visualização da TV">
+  <div class="z1"><div class="ph" data-label=""></div></div>
+  <div class="z2"><small>BULGÁRIA</small><b>Banitsa</b><small class="tbd" style="color:inherit">Texto por aprovar</small></div>
+  <div class="z3"><span class="k">HOJE</span><span>Sopa de legumes</span><span>Bacalhau à Brás</span><span>Frango assado com batata</span><span class="pp">9,50 €</span></div>
+</div>
+<p class="small muted">A TV mostra esta versão até ao fim do dia. O texto do painel HOJE aparece a 40 px ou mais no ecrã real.</p>
+<span class="state-label">Separador Site</span>
+<div class="site"><div class="bar"><img src="../assets/logo-ink.png" alt=""></div><div class="in"><span class="eyebrow brand">Pratos de hoje</span>
+<div class="dish"><span class="n">Sopa de legumes</span><span class="p"></span></div><div class="dish"><span class="n">Bacalhau à Brás</span><span class="p"></span></div><div class="dish"><span class="n">Frango assado com batata</span><span class="p"></span></div>
+<p class="small muted">Menu do dia 9,50 € · Inclui sopa, bebida e café</p></div></div>
+<span class="state-label">Separador Social · recorte 4:5</span>
+<div class="soc"><div class="ph" data-label="Fotografia · Bacalhau à Brás"></div><div class="tx"><span style="letter-spacing:.12em;font-weight:600;font-size:9px">PRATOS DE HOJE</span><b>Bacalhau à Brás</b><span>Sopa de legumes · Frango assado com batata</span><span style="margin-top:auto;font-weight:600">9,50 € · 964 776 766</span></div></div>
+<div class="acts">
+  <a class="btn brand block" href="pd-confirmar.html">Publicar agora</a>
+  <a class="btn ghost" href="pd-editor.html">Voltar a editar</a>
+</div>
+</main>
+
+</div>
+</body></html>

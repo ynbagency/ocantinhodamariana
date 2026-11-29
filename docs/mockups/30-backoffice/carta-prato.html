@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carta · Prato — editar</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>
+.ph[data-label=""]::after{display:none}
+.hello{font-size:15px;color:var(--ink-2)}
+.hello b{display:block;font:400 30px/1.05 var(--f-display);color:var(--ink);margin-top:2px}
+.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.pc{--pad:22px;display:flex;flex-direction:column;gap:14px}
+.pc h2.t{font:400 34px/1 var(--f-display)}
+.dl{display:flex;align-items:center;gap:12px;min-height:52px;font-size:16px;border-top:1px solid var(--rule)}
+.dl>span{flex:1;min-width:0}
+.sw{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font:600 13px var(--f-body);border:1px solid var(--rule);border-radius:var(--r-pill);background:transparent;color:var(--ink-2)}
+.sw.out{color:var(--danger);border-color:var(--danger)}
+.chs{--pad:0}
+.ch{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 18px;font-size:15px;border-top:1px solid var(--rule)}
+.ch:first-child{border-top:0}
+.ch .s{margin-left:auto;font:600 13px var(--f-body)}
+.ch .s.ok{color:var(--ok)}.ch .s.bad{color:var(--danger)}.ch .s.warn{color:var(--warn)}.ch .s.mut{color:var(--ink-2)}
+.ch small{display:block;color:var(--ink-2);font-size:13px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.health{--pad:14px;display:flex;gap:12px;align-items:center;font-size:14px}
+.ni-mark{display:inline-block;font:600 10px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;background:#1d1d1d;color:#fff;padding:4px 6px;border-radius:4px;vertical-align:middle;white-space:nowrap}
+.tabbar a .ico{color:inherit}
+.app main{padding-bottom:40px}
+.acts{display:flex;flex-direction:column;gap:10px}
+.acts2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sheet.inline{position:relative;left:auto;right:auto;bottom:auto;box-shadow:0 10px 40px -16px rgba(40,10,10,.35);border-radius:24px}
+.stage{background:color-mix(in srgb,var(--ink) 40%,var(--paper));border-radius:var(--r-lg);padding:28px 12px 12px}
+
+.alg{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.alg .check{font-size:14px;align-items:center}
+.photo{display:flex;gap:12px;align-items:center}
+.photo .ph{width:88px;height:88px;border-radius:var(--r-md);flex:none}
+</style></head>
+<body>
+<div class="app">
+<header class="appbar"><a class="back" href="carta-lista.html" aria-label="Voltar">←</a><h1>Picanha</h1></header>
+<main>
+
+<section class="card stack" style="--pad:18px">
+  <div class="field"><label for="ct">Secção</label><select class="select" id="ct"><option>Menu Grelhados</option></select></div>
+  <div class="field"><label for="nm">Nome do prato</label><input class="input" id="nm" value="Picanha"></div>
+  <div class="field"><label for="pr">Preço</label><div class="row" style="--gap:8px;flex-wrap:nowrap"><input class="input" id="pr" inputmode="decimal" value="14,50" style="max-width:140px"><span>€</span></div></div>
+  <div class="field"><label for="ds">Descrição</label><textarea class="textarea" id="ds" placeholder="Uma frase curta sobre o prato"></textarea><span class="hint">Opcional · até 1000 caracteres</span></div>
+</section>
+<section class="card stack" style="--pad:18px">
+  <span class="label">Fotografia</span>
+  <div class="photo"><span class="ph" data-label=""></span><div class="stack" style="--gap:8px"><a class="btn ghost sm" href="foto-grelha.html">Escolher fotografia</a><span class="small muted">Sem fotografia</span></div></div>
+</section>
+<fieldset class="card stack" style="--pad:18px;border:0;margin:0">
+  <legend class="label" style="padding:0;float:left;width:100%;margin-bottom:6px">Alergénios</legend>
+  <p class="small muted">Assinale apenas informação confirmada. Sem selecção, a informação fica por confirmar.</p>
+  <div class="alg"><label class="check"><input type="checkbox">Cereais com glúten</label><label class="check"><input type="checkbox">Crustáceos</label><label class="check"><input type="checkbox">Ovos</label><label class="check"><input type="checkbox">Peixe</label><label class="check"><input type="checkbox">Amendoins</label><label class="check"><input type="checkbox">Soja</label><label class="check"><input type="checkbox">Leite</label><label class="check"><input type="checkbox">Frutos de casca rija</label><label class="check"><input type="checkbox">Aipo</label><label class="check"><input type="checkbox">Mostarda</label><label class="check"><input type="checkbox">Sésamo</label><label class="check"><input type="checkbox">Sulfitos</label><label class="check"><input type="checkbox">Tremoço</label><label class="check"><input type="checkbox">Moluscos</label></div>
+</fieldset>
+<section class="card" style="--pad:18px"><div class="between"><span><b>Disponível na carta</b><small class="muted" style="display:block;font-size:13px">Desligado, o prato fica oculto mas não é apagado</small></span><span class="switch on" role="switch" aria-checked="true"></span></div></section>
+<a class="btn brand block" href="carta-lista.html">Guardar prato</a>
+<a class="btn danger" href="carta-prato-apagar.html">Apagar prato</a>
+</main>
+
+</div>
+</body></html>

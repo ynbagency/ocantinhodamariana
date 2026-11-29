@@ -1,0 +1,218 @@
+[
+ {
+  "file": "home.html",
+  "title": "Home",
+  "group": "Home",
+  "w": 390,
+  "h": 844,
+  "implemented": true,
+  "notes": "Home final em direcção A (âncora 01-anchors/site-home adaptada). Hierarquia §41: marca + foto, Ver pratos de hoje, Ligar, hoje, carta, take away, história, Bulgária (bloco marcado Não implementado), morada/horário, fidelização. Rodapé com privacidade, termos, cookies e Livro de Reclamações. Verificar também a 1280."
+ },
+ {
+  "file": "hoje-publicado.html",
+  "title": "Hoje · publicado",
+  "group": "Hoje",
+  "w": 390,
+  "h": 844,
+  "implemented": true,
+  "notes": "Rota /hoje (hoje mostra a home). Pratos do dia com leader, Menu do dia 9,50 € e acção Ligar para encomendar. Cada prato liga ao detalhe (prato.html, sem rota)."
+ },
+ {
+  "file": "hoje-sem-menu.html",
+  "title": "Hoje · sem pratos",
+  "group": "Hoje",
+  "w": 390,
+  "h": 844,
+  "implemented": true,
+  "notes": "Fallback §8/§39: «Pergunte-nos pelos pratos de hoje» + Ligar. Implementado na home como texto simples; este cartão é o desenho alvo."
+ },
+ {
+  "file": "hoje-esgotado.html",
+  "title": "Hoje · prato esgotado",
+  "group": "Hoje",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Prato esgotado riscado com pílula «Esgotado». Hoje o site esconde os pratos indisponíveis (filtra available=false) em vez de os riscar: decidir."
+ },
+ {
+  "file": "hoje-agendado.html",
+  "title": "Hoje · agendado 11:30",
+  "group": "Hoje",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Publicação agendada para as 11:30: o site diz a hora em vez de mostrar o fallback genérico. Hoje o site só conhece publicações já publicadas e mostra o fallback."
+ },
+ {
+  "file": "menu.html",
+  "title": "Menu · carta completa",
+  "group": "Menu",
+  "w": 390,
+  "h": 844,
+  "implemented": true,
+  "notes": "Carta completa do CantinhoMenuSeeder (12 secções; Take Away e Menus Take Away vão para takeaway.html, como na rota /menu). Separadores com ícone fixos sob o cabeçalho, pesquisa, leaders pontilhados, notas «inclui» e nota de alergénios da carta impressa. Baguetes, Sandes e Tostas e Croissants não têm ícone (círculo tracejado). Hoje /menu usa índice de texto sem ícones."
+ },
+ {
+  "file": "menu-pesquisa-vazia.html",
+  "title": "Menu · pesquisa vazia",
+  "group": "Menu",
+  "w": 390,
+  "h": 844,
+  "implemented": true,
+  "notes": "Pesquisa sem resultados com .empty, «Limpar pesquisa» e Ligar. Implementado como linha de texto «Nada encontrado para …» (site.js); falta a acção de contacto."
+ },
+ {
+  "file": "menu-alergenios.html",
+  "title": "Menu · alergénios",
+  "group": "Menu",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Legenda dos 14 alergénios UE (rótulos de App\\Domain\\Restaurant\\Allergens). Quais pratos os contêm é .tbd: o seeder grava allergens=[] em todos os artigos. Sem página própria hoje (só a nota no fim da carta)."
+ },
+ {
+  "file": "categoria.html",
+  "title": "Categoria · Grelhados",
+  "group": "Menu",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Página de uma categoria (Grelhados, 12 pratos do seeder) com fotografia placeholder e nota «inclui». Sem rota: hoje as categorias são âncoras em /menu (/menu#grelhados)."
+ },
+ {
+  "file": "prato.html",
+  "title": "Prato · detalhe",
+  "group": "Hoje",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Detalhe de um prato do dia (Bacalhau à Brás, exemplo) com fotografia placeholder, preço do menu do dia, alergénios .tbd e Ligar. Sem rota de detalhe; o mesmo molde serve para um prato da carta (sem a linha «Prato do dia»)."
+ },
+ {
+  "file": "o-cantinho.html",
+  "title": "O Cantinho",
+  "group": "Páginas",
+  "w": 390,
+  "h": 844,
+  "implemented": true,
+  "notes": "Rota /o-cantinho existe (lista conteúdos editoriais bulgaria/mariana). História, sala e equipa como placeholders .tbd. «16 lugares sentados» aparece hoje em /contactos mas não está na lista de factos aprovados: confirmar."
+ },
+ {
+  "file": "bulgaria.html",
+  "title": "Bulgária à Mesa",
+  "group": "Páginas",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Conteúdo editorial (§6 Story/BulgariaContent: categoria, fonte/direitos). Banitsa como destaque; todos os textos .tbd. Sem rota /bulgaria nem item na navegação actual."
+ },
+ {
+  "file": "takeaway.html",
+  "title": "Takeaway",
+  "group": "Páginas",
+  "w": 390,
+  "h": 844,
+  "implemented": true,
+  "notes": "Rota /takeaway. Como encomendar por telefone em 3 passos (tempos e pagamento .tbd), Take Away ao quilo (19) e Menus Take Away (12) do seeder com nota, horário. A página real tem ainda a calculadora +/− de pedido estimado e «Disponível hoje»: não desenhados aqui."
+ },
+ {
+  "file": "contactos-aberto.html",
+  "title": "Contactos · aberto",
+  "group": "Contactos",
+  "w": 390,
+  "h": 844,
+  "implemented": true,
+  "notes": "Rota /contactos existe (morada, Ligar, mapa, horário). O indicador «Aberto agora / fecha às 22h» só existe na home: marcado inline como Não implementado. Mapa placeholder; direcções e e-mail .tbd."
+ },
+ {
+  "file": "contactos-fechado.html",
+  "title": "Contactos · fechado",
+  "group": "Contactos",
+  "w": 390,
+  "h": 844,
+  "implemented": true,
+  "notes": "Mesmo ecrã às 22:40 de domingo: «Fechado agora · abre amanhã às 8h» + aviso. O telefone continua visível. Estado aberto/fechado não implementado em /contactos."
+ },
+ {
+  "file": "fidelizacao.html",
+  "title": "Fidelização · Cartão Cantinho",
+  "group": "Páginas",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Landing do Cartão Cantinho: 3 passos (instalar PWA, QR rotativo ao balcão §14/§43, recompensa), dados e CTA Instalar a app. A rota /fidelizacao existe mas mostra só «em preparação». Recompensa, n.º de visitas e período do QR .tbd."
+ },
+ {
+  "file": "privacidade.html",
+  "title": "Política de privacidade",
+  "group": "Legal",
+  "w": 390,
+  "h": 844,
+  "implemented": true,
+  "notes": "Rota /privacidade existe com texto provisório. Estrutura com índice; todos os textos legais .tbd. Responsável, NIF e e-mail por confirmar (o aviso amarelo já existe na página real)."
+ },
+ {
+  "file": "termos.html",
+  "title": "Termos e condições",
+  "group": "Legal",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Termos e condições: estrutura com índice e textos .tbd. Sem rota. Inclui a entidade RAL (obrigatória a informar ao consumidor), por confirmar."
+ },
+ {
+  "file": "cookies.html",
+  "title": "Cookies · aviso",
+  "group": "Legal",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Aviso de cookies sobre a home, com Recusar e Aceitar com o mesmo peso. Só necessário se houver ferramentas de análise: hoje o site não usa cookies não essenciais. Sem implementação."
+ },
+ {
+  "file": "livro-reclamacoes.html",
+  "title": "Livro de Reclamações",
+  "group": "Legal",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Secção com ligação ao site oficial livroreclamacoes.pt e livro em papel ao balcão; mostra a ligação no rodapé. A ligação no rodapé já existe na página real; a página própria não. Sem logótipo oficial (sem imagens externas). Adesão ao livro na Internet .tbd."
+ },
+ {
+  "file": "404.html",
+  "title": "Página não encontrada",
+  "group": "Estados",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "404 com cabeçalho e rodapé do site, .empty e duas saídas. Hoje é a página por omissão do Laravel (sem resources/views/errors)."
+ },
+ {
+  "file": "500.html",
+  "title": "Erro do servidor",
+  "group": "Estados",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "500 com cabeçalho mínimo (o layout pode ser a causa do erro), Tentar novamente e Ligar. Deve ser HTML estático sem consultas. Hoje é a página por omissão do Laravel."
+ },
+ {
+  "file": "manutencao.html",
+  "title": "Em manutenção",
+  "group": "Estados",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "503 de manutenção (php artisan down) sem cabeçalho: logótipo, horário, morada e Ligar. Hoje é a página por omissão do Laravel."
+ },
+ {
+  "file": "offline.html",
+  "title": "Sem ligação",
+  "group": "Estados",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Página offline do service worker: .empty + Tentar novamente + factos guardados e Ligar (tel: funciona sem dados). Hoje o service worker devolve a / em cache, sem página própria."
+ }
+]

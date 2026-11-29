@@ -1,0 +1,92 @@
+[
+ {
+  "file": "pd-post.html",
+  "title": "Pratos do dia · post",
+  "group": "Feed 4:5",
+  "w": 1080,
+  "h": 1350,
+  "implemented": false,
+  "notes": "Template daily-menu-portrait (§44). Fotografia no topo, cartão HOJE com leaders pontilhados, menu do dia e take away. Campos da base de dados: data, sopa, pratos, preço, inclusões. Recorte 3:4 da grelha do perfil: margem lateral 64 px (?guias=1)."
+ },
+ {
+  "file": "pd-story.html",
+  "title": "Pratos do dia · story",
+  "group": "Story 9:16",
+  "w": 1080,
+  "h": 1920,
+  "implemented": false,
+  "notes": "Template daily-menu-story (§44). Zonas inseguras de 250 px no topo e na base (?guias=1 mostra-as): todo o texto e o logótipo entre y=250 e y=1670; só a fotografia sangra."
+ },
+ {
+  "file": "prato-destaque.html",
+  "title": "Prato em destaque",
+  "group": "Feed 4:5",
+  "w": 1080,
+  "h": 1350,
+  "implemented": false,
+  "notes": "Template dish-feature (§44). Fotografia a toda a área com legenda sobre gradiente, como a zona Comida da TV. Exemplo real do seeder: Grelhada mista 12,50 € e inclusões do Menu Grelhados."
+ },
+ {
+  "file": "takeaway.html",
+  "title": "Take away",
+  "group": "Feed 4:5",
+  "w": 1080,
+  "h": 1350,
+  "implemented": false,
+  "notes": "Template takeaway (§44). Telefone dominante; 4 preços ao quilo do seeder; tempo de preparação por aprovar (.tbd). Título é copy de exemplo."
+ },
+ {
+  "file": "bulgaria.html",
+  "title": "Conheça a Bulgária",
+  "group": "Feed 4:5",
+  "w": 1080,
+  "h": 1350,
+  "implemented": false,
+  "notes": "Template bulgaria-story (§44, pilar Bulgária §19). Textos da Bulgária e número da série em .tbd. Sem bandeira nem folclore literal (§17)."
+ },
+ {
+  "file": "bastidores.html",
+  "title": "Bastidores",
+  "group": "Feed 4:5",
+  "w": 1080,
+  "h": 1350,
+  "implemented": false,
+  "notes": "Pilar Mariana / pessoas (§19). Fotografia ≈ 75 % + legenda curta (máx. ~40 caracteres) escrita pelo operador; sem preços. Legenda é exemplo."
+ },
+ {
+  "file": "aviso.html",
+  "title": "Aviso de fecho excepcional",
+  "group": "Feed 4:5",
+  "w": 1080,
+  "h": 1350,
+  "implemented": false,
+  "notes": "Template opening-hours (§44), variante fecho excepcional. Datas em .tbd; horário habitual real. Lacuna: não há modelo de horário excepcional no produto."
+ },
+ {
+  "file": "evento.html",
+  "title": "Evento",
+  "group": "Feed 4:5",
+  "w": 1080,
+  "h": 1350,
+  "implemented": false,
+  "notes": "Template special-event (§44). Nome, data, hora e condições em .tbd; só morada e telefone são factos. Remate com a frase de campanha."
+ },
+ {
+  "file": "campanha.html",
+  "title": "Campanha sazonal · Natal",
+  "group": "Feed 4:5",
+  "w": 1080,
+  "h": 1350,
+  "implemented": false,
+  "notes": "Seasonal campaign (§19). Fundo --brand para se distinguir do dia a dia. Datas, horário especial e ano em .tbd."
+ },
+ {
+  "file": "legenda-exemplo.html",
+  "title": "Legenda no feed",
+  "group": "Texto da publicação",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Como fica a caption gerada (§16/§44) num feed genérico (mock neutro, sem marca de plataforma). Imagem = pd-post.html reduzido. Conta e hashtags em .tbd. A caption só usa factos da base de dados."
+ }
+]

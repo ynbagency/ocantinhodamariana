@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Social · Evento — post 4:5</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<link rel="stylesheet" href="social.css">
+<script src="../shared/frame.js"></script>
+<script src="guias.js"></script>
+<style>
+/* Template special-event (MASTER_SPEC §44). Canvas 1080×1350.
+   Nome, data, hora e condições do evento estão por aprovar (.tbd); só morada e telefone são factos. */
+html,body{width:1080px;height:1350px}
+.wrapc{padding:64px 72px 0;display:flex;flex-direction:column;flex:1}
+.photo{position:relative;height:490px;overflow:visible}
+.cal{position:absolute;left:44px;bottom:-70px;width:200px;border-radius:26px;overflow:hidden;text-align:center;background:var(--surface);box-shadow:0 2px 0 var(--rule),0 30px 60px -30px rgba(60,20,10,.45);z-index:2}
+.cal .m{background:var(--brand);color:var(--on-brand);font:600 26px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;padding:18px 0}
+.cal .d{font:400 110px/1 var(--f-display);color:var(--ink);padding:20px 0 6px}
+.cal .w{font:600 22px/1 var(--f-body);color:var(--ink-2);padding-bottom:22px}
+.txt{margin-top:40px;padding-left:280px;min-height:110px}
+.wrapc .t1{margin-top:44px;font-size:104px}
+.facts{margin-top:40px;display:flex;flex-direction:column}
+.fact{display:flex;align-items:baseline;gap:24px;padding:18px 0;border-top:2px solid var(--rule);font:400 36px/1.25 var(--f-body)}
+.fact b{font:600 22px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--warm);width:190px;flex:none}
+.foot{margin-top:auto}
+.foot .claim{font:400 34px/1 var(--f-display);color:var(--brand)}
+.safe{left:64px;right:64px;top:0;bottom:0}
+</style></head>
+<body>
+<div class="post">
+  <div class="wrapc">
+    <div class="ph photo" data-label="Fotografia · sala / evento">
+      <div class="cal" aria-label="Data do evento"><div class="m"><span class="tbd">dez.</span></div><div class="d"><span class="tbd">12</span></div><div class="w"><span class="tbd">sábado</span></div></div>
+    </div>
+    <div class="txt"><span class="eb warm">Evento</span><br><span class="eb" style="display:inline-block;margin-top:14px">Na casa da Mariana</span></div>
+    <h1 class="t1"><span class="tbd">[Nome do evento]</span></h1>
+    <div class="facts">
+      <div class="fact"><b>Hora</b><span><span class="tbd">[a partir das 19h30]</span></span></div>
+      <div class="fact"><b>Onde</b><span>Av. Visconde de Alverca, n.º 46, Condeixa-a-Nova</span></div>
+      <div class="fact"><b>Reservas</b><span class="num">964 776 766 · <span class="tbd">[lugares limitados?]</span></span></div>
+    </div>
+  </div>
+  <div class="foot">
+    <span class="claim">Comida boa. Conversas melhores.</span>
+    <img class="logo sm" src="../assets/logo-ink.png" alt="O Cantinho da Mariana">
+  </div>
+  <div class="safe"></div>
+</div>
+<span class="tag-ni">Não implementado</span>
+</body></html>

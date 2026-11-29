@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Social · Publicações — estado por canal</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:14px;word-break:break-all}
+.kv{display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center;font-size:15px}
+.kv>span:first-child{color:var(--ink-2)}
+.kv>b{font-weight:600;text-align:right}
+.list.card{padding-block:4px}
+.chs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:40px;padding:0 12px;border-radius:var(--r-md);background:var(--paper);font:600 13px var(--f-body)}
+.ch .s.ok{color:var(--ok)}.ch .s.bad{color:var(--danger)}.ch .s.warn{color:var(--warn)}.ch .s.n{color:var(--ink-2)}
+.pub{display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit}
+.pub h3{font:600 17px/1.25 var(--f-body)}</style></head>
+<body><span class="tag-ni">Não implementado</span>
+<div class="app">
+<header class="appbar"><a class="back" href="#" aria-label="Voltar">‹</a><h1>Publicações</h1><span class="av" aria-label="Operadora AM">AM</span></header>
+<main>
+  <div class="notice bad"><span><b>1 publicação precisa de atenção.</b> A TV e o site estão certos.</span></div>
+  <h2 class="sec">Hoje · Domingo, 29 de novembro</h2>
+  <a class="card pub" href="#">
+    <div class="between"><h3>Pratos de hoje</h3><span class="small muted">11:42</span></div>
+    <div class="chs"><span class="ch">Televisão<span class="s ok">✓ 11:42</span></span><span class="ch">Site<span class="s ok">✓ 11:42</span></span><span class="ch">Instagram<span class="s bad">✕ Falhou</span></span><span class="ch">Facebook<span class="s ok">✓ 11:43</span></span></div>
+    <span class="link">Ver o que falhou ›</span>
+  </a>
+  <a class="card pub" href="#">
+    <div class="between"><h3>Bulgária · Banitsa</h3><span class="small muted">10:05</span></div>
+    <div class="chs"><span class="ch">Televisão<span class="s ok">✓ 10:05</span></span><span class="ch">Site<span class="s ok">✓ 10:05</span></span><span class="ch">Instagram<span class="s warn">Em fila</span></span><span class="ch">Facebook<span class="s warn">Em fila</span></span></div>
+  </a>
+  <h2 class="sec">Sábado, 28 de novembro</h2>
+  <a class="card pub" href="#">
+    <div class="between"><h3>Pratos de hoje</h3><span class="small muted">11:30</span></div>
+    <div class="chs"><span class="ch">Televisão<span class="s ok">✓ 11:30</span></span><span class="ch">Site<span class="s ok">✓ 11:30</span></span><span class="ch">Instagram<span class="s ok">✓ 11:31</span></span><span class="ch">Facebook<span class="s ok">✓ 11:31</span></span></div>
+  </a>
+  <a class="card pub" href="#">
+    <div class="between"><h3>Pratos de hoje</h3><span class="small muted">Sex. 11:28</span></div>
+    <div class="chs"><span class="ch">Televisão<span class="s ok">✓ 11:28</span></span><span class="ch">Site<span class="s ok">✓ 11:28</span></span><span class="ch">Instagram<span class="s n">Não configurado</span></span><span class="ch">Facebook<span class="s n">Não configurado</span></span></div>
+  </a>
+</main></div></body></html>

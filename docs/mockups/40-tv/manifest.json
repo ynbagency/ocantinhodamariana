@@ -1,0 +1,182 @@
+[
+ {
+  "file": "tv-comida-bulgaria-hoje.html",
+  "title": "Comida + Bulgária + Hoje",
+  "group": "Layouts",
+  "w": 1920,
+  "h": 1080,
+  "implemented": false,
+  "notes": "Versão final da âncora A: zonas 34/32/34, zona segura 48px, todo o texto do HOJE ≥ 40px (data, rótulos, inclusões e CTA subiram de 18–26px para 40px)."
+ },
+ {
+  "file": "tv-promo-hoje.html",
+  "title": "Promoção + Hoje",
+  "group": "Layouts",
+  "w": 1920,
+  "h": 1080,
+  "implemented": false,
+  "notes": "Promoção 66% + HOJE 34% (SIGNAGE.md). Cópia do §8.4; preço «desde 9,00 €» tirado dos Menus Take Away do seeder. Duração 10–12 s."
+ },
+ {
+  "file": "tv-destaque-hoje.html",
+  "title": "Prato em destaque + Hoje",
+  "group": "Layouts",
+  "w": 1920,
+  "h": 1080,
+  "implemented": false,
+  "notes": "Destaque 66% + HOJE 34%: fotografia do prato do dia (o manifest já gera slides «PRATOS DE HOJE» a partir das fotos dos pratos). Ken Burns lento ilustrado com scale 1,04."
+ },
+ {
+  "file": "tv-takeover.html",
+  "title": "Ecrã inteiro · aviso",
+  "group": "Layouts",
+  "w": 1920,
+  "h": 1080,
+  "implemented": false,
+  "notes": "Takeover excepcional (§8.4/§39): só por instantes e com limite de frequência; texto de exemplo por aprovar. Sem painel HOJE, por isso nunca deve durar mais do que um ciclo curto."
+ },
+ {
+  "file": "tv-hoje-sem-sopa.html",
+  "title": "HOJE · sem sopa",
+  "group": "Painel HOJE",
+  "w": 1920,
+  "h": 1080,
+  "implemented": false,
+  "notes": "Sem sopa: a linha «Sopa» desaparece por inteiro (sem rótulo vazio). Inclusões de exemplo ajustadas («Inclui bebida e café»)."
+ },
+ {
+  "file": "tv-hoje-1-prato.html",
+  "title": "HOJE · 1 prato",
+  "group": "Painel HOJE",
+  "w": 1920,
+  "h": 1080,
+  "implemented": false,
+  "notes": "Só sopa + 1 prato: o preço e a CTA continuam ancorados em baixo; o espaço livre fica em papel, sem esticar o texto."
+ },
+ {
+  "file": "tv-hoje-nome-longo.html",
+  "title": "HOJE · nome longo",
+  "group": "Painel HOJE",
+  "w": 1920,
+  "h": 1080,
+  "implemented": false,
+  "notes": "Nome com 42 caracteres: quebra em até 3 linhas a 44px, nunca reduz abaixo de 40px nem sai da zona. Regra de prioridade proposta: quando não cabe, a CTA sai primeiro (§39: CTA é opcional)."
+ },
+ {
+  "file": "tv-hoje-esgotado.html",
+  "title": "HOJE · prato esgotado",
+  "group": "Painel HOJE",
+  "w": 1920,
+  "h": 1080,
+  "implemented": false,
+  "notes": "Prato marcado como indisponível com um toque (§40): fica riscado com selo «Esgotado» em vez de desaparecer. Hoje o renderer esconde o prato (renderReleaseHtml salta available=false) — decidir."
+ },
+ {
+  "file": "tv-fallback.html",
+  "title": "Sem menu publicado",
+  "group": "Fallback",
+  "w": 1920,
+  "h": 1080,
+  "implemented": false,
+  "notes": "Sem publicação para hoje (manifest layout=fallback): HOJE mostra «Pergunte-nos pelos pratos de hoje» + factos fixos (grelhados desde 10,50 €, horário); zona de 66% roda os slides de marca. Nunca campos vazios."
+ },
+ {
+  "file": "tv-marca-1.html",
+  "title": "Marca 1 · grelha e carta",
+  "group": "Fallback",
+  "w": 1920,
+  "h": 1080,
+  "implemented": false,
+  "notes": "Slide de marca de fallback: carta dos grelhados com preços reais do CantinhoMenuSeeder. Usado quando não há menu nem conteúdo editorial; a zona HOJE mostra o fallback."
+ },
+ {
+  "file": "tv-marca-2.html",
+  "title": "Marca 2 · Take away",
+  "group": "Fallback",
+  "w": 1920,
+  "h": 1080,
+  "implemented": false,
+  "notes": "Slide de marca de fallback: Take away + telefone (cópia do §8.4). Telefone real 964 776 766."
+ },
+ {
+  "file": "tv-marca-3.html",
+  "title": "Marca 3 · Bulgária à mesa",
+  "group": "Fallback",
+  "w": 1920,
+  "h": 1080,
+  "implemented": false,
+  "notes": "Slide de marca de fallback: Bulgária à mesa. Texto e história da Mariana por aprovar (.tbd); fotografia por aprovar."
+ },
+ {
+  "file": "tv-horario.html",
+  "title": "Cartão · horário",
+  "group": "Fallback",
+  "w": 1920,
+  "h": 1080,
+  "implemented": false,
+  "notes": "Cartão de serviço com o horário real («Todos os dias, das 8h às 22h»). Entra na rotação normal e no fallback; aqui com o HOJE normal."
+ },
+ {
+  "file": "tv-contacto.html",
+  "title": "Cartão · contacto",
+  "group": "Fallback",
+  "w": 1920,
+  "h": 1080,
+  "implemented": false,
+  "notes": "Cartão de serviço com morada e telefone reais. Sem mapa (não há imagem aprovada); a fotografia da fachada é .ph."
+ },
+ {
+  "file": "tv-qr.html",
+  "title": "Cartão · QR da app",
+  "group": "Fallback",
+  "w": 1920,
+  "h": 1080,
+  "implemented": false,
+  "notes": "Cartão QR para abrir/instalar a PWA e aderir à fidelização (§8.5: usar com parcimónia; nunca para ver o menu). Este QR é de instalação e pode ser fixo; o QR de pontos é rotativo e vive só na app (§14/§43). Recompensa e n.º de visitas por aprovar; domínio da app por definir."
+ },
+ {
+  "file": "pi-primeiro-arranque.html",
+  "title": "Pi · primeiro arranque",
+  "group": "Pi / dispositivo",
+  "w": 1920,
+  "h": 1080,
+  "implemented": false,
+  "notes": "Primeiro arranque, ainda sem nenhuma versão guardada: logótipo + «A preparar o ecrã…». Sem texto técnico; assim que houver conteúdo válido passa para a playlist. Pulso lento (2,4 s), sem animação rápida."
+ },
+ {
+  "file": "pi-splash.html",
+  "title": "Pi · splash de arranque",
+  "group": "Pi / dispositivo",
+  "w": 1920,
+  "h": 1080,
+  "implemented": false,
+  "notes": "Imagem de arranque do sistema (ecrã de boot do Pi, antes do Chromium): só o logótipo branco sobre --brand-ink. Imagem estática, sem texto, para os segundos do boot; substitui o texto do Linux."
+ },
+ {
+  "file": "pi-comissionamento.html",
+  "title": "Pi · comissionamento (técnico)",
+  "group": "Pi / dispositivo",
+  "w": 1920,
+  "h": 1080,
+  "implemented": false,
+  "notes": "Ecrã técnico de instalação, fundo escuro: hostname, IP, ID do ecrã, hora, servidor ✓/✕, token, conteúdo e QR de emparelhamento. Valores de exemplo. Nunca aparece a clientes; como se entra/sai deste modo está por definir (hoje só existe device/scripts/commission-check.sh em consola)."
+ },
+ {
+  "file": "pi-sem-rede.html",
+  "title": "Pi · sem rede",
+  "group": "Pi / dispositivo",
+  "w": 1920,
+  "h": 1080,
+  "implemented": false,
+  "notes": "Sem Internet: continua a mostrar a última playlist válida (current), sem avisos para o cliente (§9). Só um anel de 12px a 35% no canto, fora da zona segura, para o pessoal/técnico. As anotações azuis são de mockup."
+ },
+ {
+  "file": "tv-transicoes.html",
+  "title": "Movimento · storyboard",
+  "group": "Movimento",
+  "w": 1920,
+  "h": 1080,
+  "implemented": false,
+  "notes": "Prancha 1920×1080 com 6 fotogramas: crossfade 500–800 ms, Ken Burns ≤ 6 % lento, zonas desfasadas, HOJE estável (só crossfade de conteúdo ao publicar). O renderer actual já faz fade de 0,7 s; Ken Burns e desfasamento não existem."
+ }
+]

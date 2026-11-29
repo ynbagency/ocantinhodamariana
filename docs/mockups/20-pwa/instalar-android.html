@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PWA · Instalar — Android</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>.mono{position:relative;overflow:hidden;aspect-ratio:1}
+.mono img{position:absolute;width:300%;max-width:none;height:auto;left:-100%;top:0}
+.appicon{display:grid;place-items:center;background:var(--brand);border-radius:22%}
+.appicon .mono{width:52%}
+.appicon img{filter:brightness(0) invert(1)}</style></head>
+<body><div class="app has-tabbar">
+<header class="appbar"><img src="../assets/logo-ink.png" alt="O Cantinho da Mariana"><span style="flex:1"></span><a class="btn ghost sm" href="entrar.html">Entrar</a></header><main>
+  <div><p class="muted small">Domingo, 29 de novembro</p><h2 class="h2">Hoje no Cantinho</h2></div>
+  <section class="card stack" style="--pad:20px;--gap:12px" aria-labelledby="pd">
+    <div class="between"><span id="pd" class="eyebrow brand">Pratos de hoje</span><span class="status ok">Publicado às 11:42</span></div>
+    <div class="ph" data-label="Fotografia · Prato do dia" style="height:150px;border-radius:var(--r-md)"></div>
+    <div class="list">
+      <div class="li"><span class="grow">Sopa de legumes</span></div>
+      <div class="li"><span class="grow">Bacalhau à Brás</span><span class="pill bad">Esgotado</span></div>
+      <div class="li"><span class="grow">Frango assado com batata</span></div>
+    </div>
+    <div class="dish"><span class="n">Menu do dia<span class="d">Inclui sopa, bebida e café</span></span><span class="p">9,50 €</span></div>
+    <a class="btn primary block" href="tel:964776766">Ligar para encomendar</a>
+  </section>
+  <section class="card" style="--pad:18px"><div class="between"><span><b>Aberto agora</b><br><span class="muted small">Todos os dias, das 8h às 22h</span></span><a class="btn ghost sm" href="mais.html">Como chegar</a></div></section>
+</main>
+<div class="scrim"></div>
+<section class="sheet stack" role="dialog" aria-labelledby="ti" style="--gap:16px">
+  <div class="row" style="--gap:14px;flex-wrap:nowrap">
+    <div class="appicon" style="width:64px;height:64px;flex:none"><div class="mono"><img src="../assets/logo-white.png" alt=""></div></div>
+    <div><h2 id="ti" class="h3">Instalar O Cantinho</h2><p class="muted small">Fica no ecrã principal, como uma aplicação.</p></div>
+  </div>
+  <ul class="stack small" style="--gap:8px;margin:0;padding-left:20px">
+    <li>Pratos de hoje e menu num toque.</li>
+    <li>O seu cartão de fidelização sempre à mão.</li>
+    <li>Sem loja de aplicações. Ocupa muito pouco espaço.</li>
+  </ul>
+  <button class="btn primary block" type="button">Instalar</button>
+  <button class="btn ghost block" type="button">Agora não</button>
+  <p class="small muted" style="text-align:center">Pode instalar mais tarde em Mais → Instalar no telemóvel.</p>
+  <p class="small muted" style="text-align:center">Quando mostrar este convite: <span class="tbd">regra por definir (ex.: 2.ª visita ao site)</span></p>
+</section>
+<nav class="tabbar" aria-label="Navegação">
+  <a href="hoje.html" aria-current="page"><i class="ico" style="--i:url(../assets/rapidos.svg)"></i>Hoje</a>
+  <a href="menu.html"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i>Menu</a>
+  <a href="cartao.html"><i class="ico" style="--i:url(../assets/sobremesas.svg)"></i>Fidelização</a>
+  <a href="mais.html"><i class="ico" style="--i:url(../assets/cafetaria.svg)"></i>Mais</a>
+</nav>
+</div>
+<span class="tag-ni">Não implementado</span>
+</body></html>

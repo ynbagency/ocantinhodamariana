@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Encomendas · Fila — nova encomenda</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:14px;word-break:break-all}
+.kv{display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center;font-size:15px}
+.kv>span:first-child{color:var(--ink-2)}
+.kv>b{font-weight:600;text-align:right}
+.list.card{padding-block:4px}
+.alarm{display:flex;flex-direction:column;gap:12px;background:var(--danger);color:#fff;border-radius:var(--r-lg);padding:18px;box-shadow:0 0 0 6px color-mix(in srgb,var(--danger) 25%,transparent)}
+.alarm h2{font:400 34px/1 var(--f-display)}
+.alarm .btn{background:#fff;color:var(--danger)}
+.ord{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit}
+.ord h3{font:600 17px var(--f-body)}
+.it{display:flex;justify-content:space-between;gap:12px;font-size:15px}</style></head>
+<body><span class="tag-ni">Não implementado</span>
+<div class="app">
+<header class="appbar"><a class="back" href="#" aria-label="Voltar">‹</a><h1>Encomendas</h1><span class="av" aria-label="Operadora AM">AM</span></header>
+<main>
+  <section class="alarm" role="alert">
+    <span class="eyebrow" style="color:#fff">Nova encomenda · toca até responder</span>
+    <h2>#0412 · Ana M.</h2>
+    <p>Levantar às 12:30 · 22,00 € · responda em <b>04:12</b></p>
+    <a class="btn block" href="#">Abrir e responder</a>
+  </section>
+  <div class="seg" role="group" aria-label="Estado" style="align-self:flex-start"><button aria-pressed="true">Activas 3</button><button aria-pressed="false">Prontas 1</button><button aria-pressed="false">Fechadas</button></div>
+  <a class="card ord" href="#"><div class="between"><h3>#0411 · Levantar 12:15</h3><span class="pill">Em preparação</span></div><span class="small muted">2 × Grelhada mista (menu) · 22,00 €</span></a>
+  <a class="card ord" href="#"><div class="between"><h3>#0410 · Levantar 12:15</h3><span class="pill ok">Aceite</span></div><span class="small muted">1 kg Frango churrasco · 14,90 €</span></a>
+  <a class="card ord" href="#"><div class="between"><h3>#0409 · Levantar 12:00</h3><span class="pill ok">Pronta</span></div><span class="small muted">À espera do cliente desde 11:58</span></a>
+  <p class="small muted">Se ninguém responder a tempo, a encomenda expira e o cliente é avisado. Tempo <span class="tbd">5 min</span>.</p>
+</main></div></body></html>

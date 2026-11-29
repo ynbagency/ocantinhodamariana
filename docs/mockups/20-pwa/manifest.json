@@ -1,0 +1,326 @@
+[
+ {
+  "file": "instalar-android.html",
+  "title": "Instalar · Android",
+  "group": "Instalação e shell",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Convite próprio (beforeinstallprompt) em folha inferior, sobre o Hoje. Hoje só existe o convite nativo do Chrome; quando mostrar é por decidir."
+ },
+ {
+  "file": "instalar-ios.html",
+  "title": "Instalar · iPhone",
+  "group": "Instalação e shell",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "iOS não tem convite automático: instruções Partilhar → Adicionar ao ecrã principal, com a barra do Safari simulada. A posição do Partilhar varia entre versões do iOS (por isso o aviso do ⋯)."
+ },
+ {
+  "file": "splash.html",
+  "title": "Arranque (splash)",
+  "group": "Instalação e shell",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Ecrã de arranque. No Android é gerado pelo sistema a partir de name, background_color e ícone do manifesto: hoje o fundo é creme e o ícone tem o logótipo com texto. Proposta: fundo brand e monograma."
+ },
+ {
+  "file": "icones.html",
+  "title": "Ícones (prancha)",
+  "group": "Instalação e shell",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Prancha 512 any, 192, Apple 180, 512 maskable com zona segura de 80 %, pré-visualização no ecrã principal e comparação com o ícone actual (existe em public/assets/icons, com texto ilegível em tamanho pequeno)."
+ },
+ {
+  "file": "offline.html",
+  "title": "Sem ligação (shell offline)",
+  "group": "Instalação e shell",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Shell offline: últimos pratos em cache com hora, aviso de que a disponibilidade pode ter mudado, telefone (funciona sem dados) e cartão limitado. O service worker actual devolve a página em cache mas sem aviso nem hora."
+ },
+ {
+  "file": "nova-versao.html",
+  "title": "Nova versão (toast)",
+  "group": "Instalação e shell",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Toast acima da barra de navegação. Hoje o service worker faz skipWaiting e actualiza sozinho, sem aviso: decidir se se mantém automático ou se se pede ao cliente."
+ },
+ {
+  "file": "hoje.html",
+  "title": "Hoje (convidado)",
+  "group": "Convidado",
+  "w": 390,
+  "h": 844,
+  "implemented": true,
+  "notes": "Pratos de hoje com estado de publicação, esgotado, menu do dia, telefone como acção principal, horário e convite à fidelização. Conteúdo existe em /hoje; a barra Hoje/Menu/Fidelização/Mais não (hoje: Hoje/Carta/Takeaway/Contactos)."
+ },
+ {
+  "file": "hoje-vazio.html",
+  "title": "Hoje · fallback e carregamento",
+  "group": "Convidado",
+  "w": 390,
+  "h": 844,
+  "implemented": true,
+  "notes": "Fallback «Pergunte-nos pelos pratos de hoje» (já existe no site) com telefone; e esqueleto de carregamento na mesma prancha."
+ },
+ {
+  "file": "menu.html",
+  "title": "Menu",
+  "group": "Convidado",
+  "w": 390,
+  "h": 844,
+  "implemented": true,
+  "notes": "Carta real do CantinhoMenuSeeder com preços, atalhos por secção em fila deslizante (sem scroll horizontal da página). Sem conta. Conteúdo existe em /menu; shell e atalhos não."
+ },
+ {
+  "file": "fidelizacao-convite.html",
+  "title": "Fidelização · aderir",
+  "group": "Convidado",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Separador Fidelização para convidado: explica a mecânica de visitas (§43), sem obrigar a conta para o resto. Hoje /fidelizacao só diz que o programa está em preparação."
+ },
+ {
+  "file": "registo.html",
+  "title": "Registo",
+  "group": "Conta",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Nome e email; consentimento de comunicações em caixa separada e NÃO pré-marcada (§21). Aceitação do serviço por texto, não por caixa. Hoje o registo só é feito pelo operador no backoffice, com um único consentimento."
+ },
+ {
+  "file": "registo-erro.html",
+  "title": "Registo · erros",
+  "group": "Conta",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Erros por campo junto do campo, com aria-describedby; resumo no topo. Segundo estado: email já registado encaminha para entrar (atenção à enumeração de contas: decidir se se mostra)."
+ },
+ {
+  "file": "entrar.html",
+  "title": "Entrar",
+  "group": "Conta",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Entrada sem palavra-passe, por código enviado por email."
+ },
+ {
+  "file": "entrar-codigo.html",
+  "title": "Entrar · código",
+  "group": "Conta",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "6 campos numéricos com autocomplete one-time-code; Entrar fica inactivo até 6 dígitos; reenviar só depois de 30 s."
+ },
+ {
+  "file": "entrar-codigo-errado.html",
+  "title": "Entrar · código errado",
+  "group": "Conta",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Erro de código, código expirado e limite de tentativas (§21 rate limiting) na mesma prancha."
+ },
+ {
+  "file": "cartao.html",
+  "title": "Cartão",
+  "group": "Fidelização",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Direcção A aprovada (âncora pwa-loyalty): QR rotativo «Renova-se em 24 s», selos 6/10. O modelo Customer não tem hoje token de QR; o backoffice marca visitas à mão."
+ },
+ {
+  "file": "cartao-offline.html",
+  "title": "Cartão · sem ligação",
+  "group": "Fidelização",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "O QR não é mostrado sem rede (um código antigo não pode valer). Alternativa: dizer o nome ao balcão; saldo em cache com hora. Risco: homónimos na pesquisa por nome no backoffice."
+ },
+ {
+  "file": "recompensas.html",
+  "title": "Recompensas",
+  "group": "Fidelização",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Uma mecânica simples no lançamento (§14): uma recompensa em progresso, lista de prontas (vazia) e regras. Recompensa, limiar e validade por aprovar."
+ },
+ {
+  "file": "recompensa-pronta.html",
+  "title": "Recompensa desbloqueada",
+  "group": "Fidelização",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Cartão completo 10/10, recompensa e validade por aprovar; uso explícito ao balcão (o código de resgate expira)."
+ },
+ {
+  "file": "resgate.html",
+  "title": "Resgate",
+  "group": "Fidelização",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "QR de resgate rotativo e diferente do QR de visita; estado «à espera da confirmação do balcão». Hoje o resgate é só um botão no backoffice; RewardRedemption já tem code_hash e expires_at."
+ },
+ {
+  "file": "resgate-ok.html",
+  "title": "Resgate confirmado",
+  "group": "Fidelização",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Sucesso confirmado pelo balcão; cartão volta a 0."
+ },
+ {
+  "file": "historico.html",
+  "title": "Histórico",
+  "group": "Fidelização",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Livro de movimentos do cliente (§6): ganho, resgate, correcção e anulação com motivo, nunca só um total."
+ },
+ {
+  "file": "historico-vazio.html",
+  "title": "Histórico vazio",
+  "group": "Fidelização",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Estado vazio do histórico, com acção para o cartão."
+ },
+ {
+  "file": "perfil.html",
+  "title": "Perfil",
+  "group": "Perfil",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Dados mínimos, ligações para comunicações e direitos RGPD; terminar sessão."
+ },
+ {
+  "file": "preferencias.html",
+  "title": "Comunicações",
+  "group": "Perfil",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Consentimento de marketing desligado por defeito e separado das mensagens de serviço; gravação imediata com confirmação. Base legal do email «recompensa pronta» por confirmar."
+ },
+ {
+  "file": "dados.html",
+  "title": "Os seus dados",
+  "group": "Perfil",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Exportação e eliminação (§21) no próprio ecrã, com confirmação escrita e aviso das visitas que se perdem. Prazos de retenção e textos por aprovar."
+ },
+ {
+  "file": "mais.html",
+  "title": "Mais",
+  "group": "Perfil",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Horário, ligar, direcções, morada, perfil, encomendas e favoritos (Fase F), sobre, privacidade, Livro de Reclamações e instalar. A informação existe no site (/contactos, /privacidade) mas não este ecrã."
+ },
+ {
+  "file": "enc-lista.html",
+  "title": "Encomendar · lista",
+  "group": "Fase F · encomendas",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Catálogo encomendável com preços take away reais, esgotado, favoritos e barra do carrinho. Artigos ao kg exigem regra de quantidade (por definir). Lugar na navegação por decidir (aqui dentro de Menu)."
+ },
+ {
+  "file": "enc-carrinho.html",
+  "title": "Encomendar · carrinho",
+  "group": "Fase F · encomendas",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Carrinho com quantidades, nota, total e pagamento no balcão (por confirmar). Escolha dos 3 acompanhamentos não existe nos dados."
+ },
+ {
+  "file": "enc-hora.html",
+  "title": "Encomendar · hora",
+  "group": "Fase F · encomendas",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Faixas de 15 min (ilustrativas): passadas, cheias (riscadas, não só cor) e escolhida. Antecedência, capacidade e encomendas para outro dia por definir."
+ },
+ {
+  "file": "enc-confirmacao.html",
+  "title": "Encomendar · confirmar",
+  "group": "Fase F · encomendas",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Revisão final antes de PLACED: hora, artigos, total, nome, pagamento (por confirmar) e aviso de aceitação com prazo (§15 timeout)."
+ },
+ {
+  "file": "enc-estado.html",
+  "title": "Encomenda · estado",
+  "group": "Fase F · encomendas",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Linha temporal PLACED→ACCEPTED→PREPARING→READY→COLLECTED (Recebida, Aceite, Em preparação, Pronta, Levantada). PENDING_ACCEPTANCE (§15) fica dentro de «Recebida». Hora prevista por definir."
+ },
+ {
+  "file": "enc-estado-rejeitada.html",
+  "title": "Encomenda · recusada/cancelada/expirada",
+  "group": "Fase F · encomendas",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Estados terminais alternativos de §15 na mesma prancha, cada um com acção de saída (ligar ou refazer). Expirada deixa claro que a encomenda não existe."
+ },
+ {
+  "file": "enc-historico.html",
+  "title": "Encomendas · histórico",
+  "group": "Fase F · encomendas",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Encomenda a decorrer em destaque e anteriores com estado em texto (não só cor) e «Repetir»."
+ },
+ {
+  "file": "favoritos.html",
+  "title": "Favoritos",
+  "group": "Fase F · encomendas",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Lista de favoritos com adicionar à encomenda e esgotado; estado vazio na mesma prancha."
+ },
+ {
+  "file": "notificacoes-permissao.html",
+  "title": "Notificações · permissão",
+  "group": "Fase F · encomendas",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Pré-pedido explicado antes do pedido do sistema (nunca ao abrir a aplicação); estado bloqueado. Em iOS, web push exige instalação no ecrã principal."
+ }
+]

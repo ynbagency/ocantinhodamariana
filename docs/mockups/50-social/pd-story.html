@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Social · Pratos do dia — story 9:16</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<link rel="stylesheet" href="social.css">
+<script src="../shared/frame.js"></script>
+<script src="guias.js"></script>
+<style>
+/* Template daily-menu-story (MASTER_SPEC §44). Canvas 1080×1920 (9:16).
+   Zonas inseguras: 250 px no topo (barra de progresso, perfil) e 250 px na base (resposta/partilha).
+   Todo o texto e o logótipo ficam entre y=250 e y=1670; a fotografia pode sangrar para as zonas inseguras. */
+html,body{width:1080px;height:1920px}
+.hero{position:absolute;left:0;right:0;top:0;height:820px}
+.main{position:absolute;left:56px;right:56px;top:540px;height:1110px;padding:56px 60px 48px;display:flex;flex-direction:column;gap:34px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.head .big{font-size:176px}
+.head .date{font:400 36px/1.2 var(--f-body);color:var(--ink-2);margin-top:10px}
+.dishes{display:flex;flex-direction:column;gap:30px;border-top:3px solid var(--brand);padding-top:36px}
+.dl .n{font-size:58px}
+.pricebox{margin-top:auto;display:grid;grid-template-columns:auto 1fr;align-items:end;gap:10px 40px;border-top:2px solid var(--rule);padding-top:30px}
+.pricebox .body{padding-bottom:12px}
+.chip{justify-content:center;min-height:96px;font-size:38px}
+.chip .ico{font-size:48px}
+.under{position:absolute;left:0;right:0;top:1670px;bottom:0;background:var(--paper)}
+.safe{left:56px;right:56px;top:250px;height:1420px}
+.unsafe.top{height:250px}.unsafe.bottom{height:250px}
+</style></head>
+<body>
+<div class="post">
+  <div class="ph bleed hero" data-label="Fotografia · prato do dia"></div>
+  <div class="under" aria-hidden="true"></div>
+  <section class="slab main" aria-label="Pratos de hoje">
+    <div class="head">
+      <div><span class="eb brand">Pratos do dia</span><h1 class="big brand-c">Hoje</h1><p class="date">Domingo, 29 de novembro</p></div>
+      <img class="logo" src="../assets/logo-ink.png" alt="O Cantinho da Mariana">
+    </div>
+    <div class="dishes">
+      <div class="soup"><span class="lbl">Sopa</span><div class="dl"><span class="n">Sopa de legumes</span></div></div>
+      <div class="dl"><span class="n">Bacalhau à Brás</span><i class="ico" style="--i:url(../assets/rapidos.svg)"></i></div>
+      <div class="dl"><span class="n">Frango assado com batata</span><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></div>
+    </div>
+    <div class="pricebox">
+      <div><span class="lbl">Menu do dia</span><div class="price">9,50<small>€</small></div></div>
+      <p class="body">Inclui sopa, bebida e café</p>
+    </div>
+    <span class="chip accent"><i class="ico" style="--i:url(../assets/take_away.svg)"></i>Take away · 964 776 766</span>
+  </section>
+  <div class="unsafe top"><span>Zona insegura · 250 px</span></div>
+  <div class="unsafe bottom"><span>Zona insegura · 250 px</span></div>
+  <div class="safe"></div>
+</div>
+<span class="tag-ni">Não implementado</span>
+</body></html>

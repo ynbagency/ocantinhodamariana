@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fundações · Tipografia</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>
+main{padding-block:40px 64px;display:flex;flex-direction:column;gap:32px}
+.spec{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px 24px;align-items:baseline}
+.spec dt{font:600 13px/1.3 var(--f-body);color:var(--ink-2)}
+.spec dt small{display:block;font-weight:400}
+.spec dd{margin:0;min-width:0;overflow-wrap:anywhere}
+@media (max-width:760px){.spec{grid-template-columns:1fr;gap:4px}.spec dd{margin-bottom:14px}}
+.faces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.faces{grid-template-columns:1fr}}
+.face .big{font-size:56px;line-height:1}
+</style></head>
+<body>
+<header class="top"><div class="wrap"><img class="logo" src="../assets/logo-ink.png" alt="O Cantinho da Mariana"><span class="eyebrow">Fundações</span></div></header>
+<main class="wrap">
+  <div class="stack"><p class="eyebrow brand">Direcção A · Casa portuguesa</p><h1 class="h1">Tipografia</h1>
+  <p class="lead">Três famílias, cada uma com um papel definido. Lemon Smash serve para títulos e nomes, Mona Sans para todo o resto. Rouge Script não entra na direcção A.</p></div>
+
+  <section class="faces">
+    <div class="card face stack"><span class="eyebrow">Títulos</span><span class="big display">Hoje</span><p class="small muted">Lemon Smash · 400 · nunca abaixo de 22 px nem em parágrafos</p></div>
+    <div class="card face stack"><span class="eyebrow">Corpo e números</span><span class="big" style="font-weight:600">9,50 €</span><p class="small muted">Mona Sans · 300 / 400 / 600 · algarismos tabulares nos preços</p></div>
+    <div class="card face stack"><span class="eyebrow">Fora da direcção A</span><span class="big" style="font-family:var(--f-script)">bem-vindo</span><p class="small muted">Rouge Script · só em peças especiais, se o dono aprovar</p></div>
+  </section>
+
+  <section class="stack"><h2 class="h2">Telemóvel (390 px)</h2><div class="card"><dl class="spec">
+    <dt>Título de página<small>Lemon Smash 40–44 / 1,0</small></dt><dd style="font:400 42px/1 var(--f-display)">A nossa carta</dd>
+    <dt>Título de secção<small>Lemon Smash 30 / 1,02</small></dt><dd style="font:400 30px/1.02 var(--f-display)">Hoje na Mariana</dd>
+    <dt>Nome de prato<small>Mona Sans 600 18 / 1,25</small></dt><dd style="font:600 18px/1.25 var(--f-body)">Bacalhau à Brás</dd>
+    <dt>Corpo<small>Mona Sans 400 16 / 1,5</small></dt><dd>Grelhados em Condeixa-a-Nova, todos os dias das 8h às 22h.</dd>
+    <dt>Rótulo<small>Mona Sans 600 12 · +0,14em · maiúsculas</small></dt><dd><span class="eyebrow">Menu do dia</span></dd>
+    <dt>Nota<small>Mona Sans 400 14</small></dt><dd class="small muted">Inclui sopa, bebida e café</dd>
+  </dl></div></section>
+
+  <section class="stack"><h2 class="h2">Computador (1280 px)</h2><div class="card"><dl class="spec">
+    <dt>Hero<small>Lemon Smash clamp(44–84) / 1,0</small></dt><dd style="font:400 clamp(44px,6vw,84px)/1 var(--f-display)">Uma casa daqui.</dd>
+    <dt>Título de secção<small>Lemon Smash 40–48</small></dt><dd style="font:400 44px/1 var(--f-display)">A nossa carta</dd>
+    <dt>Lead<small>Mona Sans 400 19 / 1,5 · máx. 46ch</small></dt><dd class="lead">Com sabores que vieram de longe.</dd>
+  </dl></div></section>
+
+  <section class="stack"><h2 class="h2">Televisão (1920×1080, vista a 3–6 m)</h2><div class="card scroll-x"><dl class="spec">
+    <dt>HOJE<small>Lemon Smash 128 / 1,05</small></dt><dd style="font:400 128px/1.05 var(--f-display);color:var(--brand)">Hoje</dd>
+    <dt>Prato<small>Mona Sans 600 44 · mínimo 40</small></dt><dd style="font:600 44px/1.12 var(--f-body)">Frango assado com batata</dd>
+    <dt>Preço<small>Mona Sans 600 76 · tabular</small></dt><dd style="font:600 76px/1 var(--f-body);color:var(--brand)">9,50 €</dd>
+    <dt>Legenda de foto<small>Lemon Smash 60 · corpo 26</small></dt><dd style="font:400 60px/1.02 var(--f-display)">Grelhada mista</dd>
+    <dt>Mínimo absoluto<small>Mona Sans 400 24</small></dt><dd style="font-size:24px">Nada no ecrã abaixo de 24 px.</dd>
+  </dl></div></section>
+</main>
+</body></html>

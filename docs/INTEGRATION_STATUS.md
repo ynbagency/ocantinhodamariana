@@ -1,5 +1,7 @@
 # Integration status — 2026-10-12
 
+> Superado por [AUDIT_2026-11-29.md](AUDIT_2026-11-29.md).
+
 This report supersedes the historical Gate reports for current runtime evidence. It is not a production sign-off.
 
 Update on 2026-10-13: [Daily operator workflow](DAILY_OPERATION.md) adds yesterday-copy, explicit draft availability, one-tap published availability and same-day scheduled publication. Current-form publication is atomic; existing drafts are preserved by availability changes; schedule execution is locked and idempotent. A tenth migration adds scheduling.

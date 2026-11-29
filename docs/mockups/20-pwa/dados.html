@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PWA · Perfil — os seus dados</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>.danger-zone{border:2px solid color-mix(in srgb,var(--danger) 35%,transparent);box-shadow:none}</style></head>
+<body><div class="app has-tabbar">
+<header class="appbar"><a class="back" href="perfil.html" aria-label="Voltar">←</a><h1>Os seus dados</h1></header><main>
+  <section class="card stack" style="--pad:20px;--gap:12px">
+    <h2 class="h3">Exportar</h2>
+    <p class="small">Enviamos para o seu email um ficheiro com os seus dados e o histórico do cartão.</p>
+    <button class="btn ghost block" type="button">Exportar os meus dados</button>
+  </section>
+  <span class="state-label">Confirmação aberta</span>
+  <section class="card stack danger-zone" style="--pad:20px;--gap:14px" aria-labelledby="del">
+    <h2 id="del" class="h3">Eliminar a conta</h2>
+    <p class="small">Isto apaga o seu cartão, as visitas e as recompensas por usar. <b>Não pode ser desfeito.</b></p>
+    <p class="small muted">Alguns registos podem ser guardados durante <span class="tbd">prazo legal por definir</span> por obrigação legal. <span class="tbd">texto por aprovar</span></p>
+    <div class="notice bad small"><span>!</span><span>Tem 6 visitas no cartão. Vai perdê-las.</span></div>
+    <div class="field"><label for="cf">Para confirmar, escreva ELIMINAR</label><input class="input" id="cf" autocomplete="off" value="ELIM"></div>
+    <button class="btn danger solid block" type="button" disabled>Eliminar a conta</button>
+    <button class="btn ghost block" type="button">Cancelar</button>
+  </section>
+</main>
+<nav class="tabbar" aria-label="Navegação">
+  <a href="hoje.html"><i class="ico" style="--i:url(../assets/rapidos.svg)"></i>Hoje</a>
+  <a href="menu.html"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i>Menu</a>
+  <a href="cartao.html"><i class="ico" style="--i:url(../assets/sobremesas.svg)"></i>Fidelização</a>
+  <a href="mais.html" aria-current="page"><i class="ico" style="--i:url(../assets/cafetaria.svg)"></i>Mais</a>
+</nav>
+</div>
+<span class="tag-ni">Não implementado</span>
+</body></html>

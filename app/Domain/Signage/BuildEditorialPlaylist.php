@@ -27,8 +27,8 @@ class BuildEditorialPlaylist
         return $out;
     }
 
-    private function extension(string $path): string
+    private function extension(?string $path): string
     {
-        return strtolower(pathinfo($path,PATHINFO_EXTENSION) ?: 'jpg');
+        return strtolower(pathinfo((string)$path,PATHINFO_EXTENSION) ?: 'jpg');
     }
 }

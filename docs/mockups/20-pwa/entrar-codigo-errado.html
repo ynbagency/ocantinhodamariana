@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PWA · Conta — código errado</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>.code{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.code .box{min-height:56px;padding:0;text-align:center;font:600 24px var(--f-body);font-variant-numeric:tabular-nums}
+.code .focus{outline:3px solid color-mix(in srgb,var(--brand) 30%,transparent);border-color:var(--brand)}</style></head>
+<body><div class="app has-tabbar">
+<header class="appbar"><a class="back" href="entrar.html" aria-label="Voltar">←</a><h1>Verifique o email</h1></header><main>
+  <span class="state-label">Código errado</span>
+  <form class="card stack" style="--pad:20px;--gap:14px">
+    <div class="code"><input class="input box invalid" inputmode="numeric" maxlength="1" value="4" aria-label="Dígito 1" autocomplete="one-time-code"><input class="input box invalid" inputmode="numeric" maxlength="1" value="8" aria-label="Dígito 2"><input class="input box invalid" inputmode="numeric" maxlength="1" value="1" aria-label="Dígito 3"><input class="input box invalid" inputmode="numeric" maxlength="1" value="9" aria-label="Dígito 4"><input class="input box invalid" inputmode="numeric" maxlength="1" value="2" aria-label="Dígito 5"><input class="input box invalid" inputmode="numeric" maxlength="1" value="0" aria-label="Dígito 6"></div>
+    <span class="err small" style="color:var(--danger);font-weight:600" role="alert">Código errado. Confirme os 6 dígitos ou peça um novo.</span>
+    <button class="btn primary block" type="submit">Tentar novamente</button>
+    <div class="between small"><button class="btn ghost sm" type="button">Reenviar código</button><a class="link" href="entrar.html">Usar outro email</a></div>
+  </form>
+  <span class="state-label">Código expirado</span>
+  <div class="notice warn"><span>⏱</span><span>Este código já expirou. <a class="link" href="#">Enviar um código novo</a></span></div>
+  <span class="state-label">Demasiadas tentativas</span>
+  <div class="notice bad"><span>!</span><span>Por segurança, bloqueámos novas tentativas durante <span class="tbd">15 minutos</span>. Se precisar, fale com a equipa ao balcão.</span></div>
+</main>
+<nav class="tabbar" aria-label="Navegação">
+  <a href="hoje.html"><i class="ico" style="--i:url(../assets/rapidos.svg)"></i>Hoje</a>
+  <a href="menu.html"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i>Menu</a>
+  <a href="cartao.html" aria-current="page"><i class="ico" style="--i:url(../assets/sobremesas.svg)"></i>Fidelização</a>
+  <a href="mais.html"><i class="ico" style="--i:url(../assets/cafetaria.svg)"></i>Mais</a>
+</nav>
+</div>
+<span class="tag-ni">Não implementado</span>
+</body></html>

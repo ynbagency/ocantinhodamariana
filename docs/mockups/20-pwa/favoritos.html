@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PWA · Favoritos</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>.qty{display:inline-flex;align-items:center;border:1px solid var(--rule);border-radius:var(--r-pill);background:var(--surface)}
+.qty button{width:44px;height:44px;border:0;background:transparent;font:600 20px var(--f-body);color:var(--ink);border-radius:50%}
+.qty span{min-width:22px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-inline:-16px;padding:2px 16px 6px;scrollbar-width:none}
+.chips a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:var(--r-pill);background:var(--surface);box-shadow:0 1px 0 var(--rule);font:600 14px var(--f-body);color:var(--ink);text-decoration:none}
+.chips a .ico{font-size:18px;color:var(--warm)}
+.chips a[aria-current]{background:var(--brand);color:var(--on-brand)}
+.chips a[aria-current] .ico{color:var(--on-brand)}
+.fav{width:44px;height:44px;border:0;background:transparent;font:400 22px var(--f-body);color:var(--ink-2);flex:none;margin-left:-10px}
+.fav.on{color:var(--brand)}
+.oi.out b{color:var(--ink-2);text-decoration:line-through}
+.cartbar{position:fixed;left:12px;right:12px;bottom:76px;max-width:456px;margin-inline:auto;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:0 8px 0 20px;border-radius:var(--r-pill);background:var(--brand);color:var(--on-brand);text-decoration:none;font-weight:600;box-shadow:0 10px 30px -10px rgba(40,10,10,.45)}
+.cartbar .go{background:var(--surface);color:var(--brand);border-radius:var(--r-pill);min-height:44px;padding:0 16px;display:inline-flex;align-items:center}
+.app:has(.cartbar) main{padding-bottom:96px}</style></head>
+<body><div class="app has-tabbar">
+<header class="appbar"><a class="back" href="mais.html" aria-label="Voltar">←</a><h1>Favoritos</h1></header><main>
+  <section class="card" style="--pad:8px 20px">
+    <div class="list">
+      <div class="li oi"><button class="fav on" type="button" aria-label="Remover dos favorito" aria-pressed="true">♥</button><span class="grow"><b>Frango no churrasco</b><small>9,00 € · take away</small></span><button class="btn ghost sm" type="button">Adicionar</button></div>
+      <div class="li oi"><button class="fav on" type="button" aria-label="Remover dos favorito" aria-pressed="true">♥</button><span class="grow"><b>Entrecosto</b><small>11,00 € · take away</small></span><button class="btn ghost sm" type="button">Adicionar</button></div>
+      <div class="li oi out"><button class="fav on" type="button" aria-label="Remover dos favorito" aria-pressed="true">♥</button><span class="grow"><b>Picanha</b><small>13,00 € · take away</small></span><span class="pill bad">Esgotado</span></div>
+    </div>
+  </section>
+  <p class="small muted" style="text-align:center">Toque em ♡ no menu de encomendas para guardar aqui.</p>
+  <span class="state-label">Sem favoritos</span>
+  <section class="card" style="--pad:8px"><div class="empty"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i><h2>Ainda sem favoritos</h2><p>Guarde os pratos que pede mais vezes para encomendar mais depressa.</p><a class="btn ghost" href="enc-lista.html">Ver o menu</a></div></section>
+</main>
+<nav class="tabbar" aria-label="Navegação">
+  <a href="hoje.html"><i class="ico" style="--i:url(../assets/rapidos.svg)"></i>Hoje</a>
+  <a href="menu.html"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i>Menu</a>
+  <a href="cartao.html"><i class="ico" style="--i:url(../assets/sobremesas.svg)"></i>Fidelização</a>
+  <a href="mais.html" aria-current="page"><i class="ico" style="--i:url(../assets/cafetaria.svg)"></i>Mais</a>
+</nav>
+</div>
+<span class="tag-ni">Não implementado</span>
+</body></html>

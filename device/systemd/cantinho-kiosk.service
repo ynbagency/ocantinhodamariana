@@ -1,12 +1,30 @@
+# Chromium kiosk inside the cage Wayland compositor, started directly on tty1 (no desktop
+# session or display manager needed). Pattern follows the cage project's systemd guidance.
+# NOT yet validated on physical Raspberry Pi hardware: see docs/RASPBERRY_PI.md.
 [Unit]
-Description=O Cantinho da Mariana Chromium Kiosk
-After=graphical.target cantinho-agent.service
-Wants=cantinho-agent.service
+Description=O Cantinho da Mariana Chromium Kiosk (cage)
+After=systemd-user-sessions.service plymouth-quit-wait.service dbus.socket systemd-logind.service cantinho-agent.service getty@tty1.service
+Wants=dbus.socket systemd-logind.service cantinho-agent.service
+Conflicts=getty@tty1.service
+ConditionPathExists=/dev/tty1
+StartLimitIntervalSec=0
 
 [Service]
+Type=simple
 User=cantinho
-Environment=DISPLAY=:0
-ExecStart=/usr/bin/chromium --kiosk --no-first-run --disable-session-crashed-bubble http://127.0.0.1:8765/
+PAMName=cantinho-kiosk
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+TTYVTDisallocate=yes
+StandardInput=tty-fail
+StandardOutput=journal
+StandardError=journal
+UtmpIdentifier=tty1
+UtmpMode=user
+Environment=XDG_SESSION_TYPE=wayland
+Environment=WLR_LIBINPUT_NO_DEVICES=1
+ExecStart=/usr/bin/cage -d -- /opt/cantinho/device/kiosk/launch.sh
 Restart=always
 RestartSec=3
 

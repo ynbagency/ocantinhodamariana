@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PWA · Encomendas — recusada, cancelada, expirada</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style></style></head>
+<body><div class="app has-tabbar">
+<header class="appbar"><a class="back" href="enc-historico.html" aria-label="Voltar">←</a><h1>Encomenda n.º 0123</h1></header><main>
+  <span class="state-label">REJECTED · Recusada</span>
+  <section class="card stack" style="--pad:20px;--gap:10px">
+    <div class="between"><h2 class="h3">Encomenda recusada</h2><span class="pill bad">Recusada</span></div>
+    <p class="small">O restaurante não pode aceitar esta encomenda agora.</p>
+    <p class="small"><b>Motivo:</b> Picanha esgotada <span class="tbd">lista de motivos por definir</span></p>
+    <p class="small muted">Não foi cobrado nada.</p>
+    <div class="grid2" style="--gap:10px"><a class="btn ghost" href="tel:964776766">Ligar</a><a class="btn primary" href="enc-lista.html">Alterar</a></div>
+  </section>
+  <span class="state-label">CANCELLED · Cancelada</span>
+  <section class="card stack" style="--pad:20px;--gap:10px">
+    <div class="between"><h2 class="h3">Encomenda cancelada</h2><span class="pill neutral">Cancelada</span></div>
+    <p class="small">Cancelou esta encomenda às 12:04, antes de ser aceite.</p>
+    <a class="btn ghost block" href="enc-lista.html">Fazer nova encomenda</a>
+  </section>
+  <span class="state-label">EXPIRED · Expirada</span>
+  <section class="card stack" style="--pad:20px;--gap:10px">
+    <div class="between"><h2 class="h3">Sem resposta do restaurante</h2><span class="pill warn">Expirada</span></div>
+    <p class="small">O restaurante não respondeu em <span class="tbd">5 min</span>. A encomenda <b>não</b> foi feita.</p>
+    <a class="btn primary block" href="tel:964776766">Ligar 964 776 766</a>
+  </section>
+</main>
+<nav class="tabbar" aria-label="Navegação">
+  <a href="hoje.html"><i class="ico" style="--i:url(../assets/rapidos.svg)"></i>Hoje</a>
+  <a href="menu.html"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i>Menu</a>
+  <a href="cartao.html"><i class="ico" style="--i:url(../assets/sobremesas.svg)"></i>Fidelização</a>
+  <a href="mais.html" aria-current="page"><i class="ico" style="--i:url(../assets/cafetaria.svg)"></i>Mais</a>
+</nav>
+</div>
+<span class="tag-ni">Não implementado</span>
+</body></html>

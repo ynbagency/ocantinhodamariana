@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administração · Convidar — formulário</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:14px;word-break:break-all}
+.kv{display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center;font-size:15px}
+.kv>span:first-child{color:var(--ink-2)}
+.kv>b{font-weight:600;text-align:right}
+.list.card{padding-block:4px}
+
+.role{display:flex;gap:12px;align-items:flex-start;min-height:56px;padding:12px 14px;border:1px solid var(--rule);border-radius:var(--r-md)}
+.role input{width:22px;height:22px;accent-color:var(--accent);margin-top:2px;flex:none}
+.role.on{border-color:var(--brand);background:var(--tint)}
+.role small{display:block;color:var(--ink-2);font-size:13px}</style></head>
+<body><span class="tag-ni">Não implementado</span>
+<div class="app">
+<header class="appbar"><a class="back" href="#" aria-label="Voltar">‹</a><h1>Convidar</h1><span class="av" aria-label="Operadora AM">AM</span></header>
+<main>
+  <form class="card stack" style="--gap:16px">
+    <div class="field"><label for="n">Nome</label><input class="input" id="n" placeholder="Como aparece no registo"></div>
+    <div class="field"><label for="e">E-mail</label><input class="input" id="e" type="email" inputmode="email"></div>
+    <fieldset class="stack" style="--gap:10px;border:0;padding:0;margin:0"><legend class="label" style="margin-bottom:10px">Papel</legend>
+      <label class="role on"><input type="radio" name="r" checked><span><b>Operador</b><small>Pratos de hoje, disponibilidade e visitas.</small></span></label>
+      <label class="role"><input type="radio" name="r"><span><b>Gestor</b><small>Também carta, fotografias, promoções, clientes e publicações.</small></span></label>
+      <label class="role"><input type="radio" name="r"><span><b>Suporte</b><small>Só ecrãs e diagnóstico. Sem dados de clientes.</small></span></label>
+      <label class="role"><input type="radio" name="r"><span><b>Admin</b><small>Tudo, incluindo utilizadores e contas ligadas.</small></span></label>
+    </fieldset>
+    <button class="btn brand block" type="button">Enviar convite</button>
+    <p class="small muted">O convite expira em <span class="tbd">48 horas</span>. A pessoa escolhe a própria palavra-passe.</p>
+  </form>
+</main></div></body></html>

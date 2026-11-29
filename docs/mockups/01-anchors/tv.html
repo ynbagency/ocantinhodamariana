@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8">
+<title>TV · Comida + Bulgária + Hoje</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<script src="../shared/frame.js"></script>
+<style>
+/* Canvas de referência 1920×1080 (MASTER_SPEC §39). Zona segura 48px. Zonas 34/32/34. */
+html,body{width:1920px;height:1080px;overflow:hidden}
+.tv{position:relative;width:1920px;height:1080px;display:grid;grid-template-columns:34fr 32fr 34fr;overflow:hidden}
+.zone{position:relative;min-width:0;overflow:hidden}
+.ph{position:absolute;inset:0}
+.cap{position:absolute;z-index:2}
+.eyebrow{font:600 20px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase}
+.today .date{font:400 26px/1.2 var(--f-body)}
+.dish{display:flex;align-items:baseline;gap:16px}
+.dish .n{font:600 44px/1.12 var(--f-body)}
+.soup .n{font-weight:400}
+.today .lbl{font:600 18px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase}
+.price{font:600 76px/1 var(--f-body);font-variant-numeric:tabular-nums;white-space:nowrap}
+.price small{font-size:.5em;margin-left:4px}
+.cta{white-space:nowrap}
+.incl{font:400 24px/1.35 var(--f-body)}
+.cta{font:600 26px/1.2 var(--f-body);display:flex;align-items:center;gap:14px}
+.cta .ico{font-size:34px}
+.safe{position:absolute;inset:48px;border:2px dashed rgba(0,160,255,.5);pointer-events:none;z-index:50;display:none}
+html.show-safe .safe{display:block}
+
+/* ───── A · Casa portuguesa: papel, cartão de ementa, leaders pontilhados ───── */
+[data-dir="a"] body{background:var(--paper)}
+[data-dir="a"] .tv{gap:24px;padding:48px;background:var(--paper)}
+[data-dir="a"] .zone{border-radius:var(--r-lg)}
+[data-dir="a"] .food .cap,[data-dir="a"] .story .cap{left:0;right:0;bottom:0;padding:120px 40px 40px;background:linear-gradient(transparent,color-mix(in srgb,var(--brand-ink) 88%,transparent));color:#fff}
+[data-dir="a"] .cap h2{font:400 60px/1.02 var(--f-display);margin-top:14px}
+[data-dir="a"] .cap p{font:400 26px/1.35 var(--f-body);margin-top:12px;max-width:26ch;opacity:.92}
+[data-dir="a"] .today{background:var(--surface);padding:56px 52px 44px;display:flex;flex-direction:column;gap:22px;box-shadow:0 1px 0 var(--rule),0 30px 60px -40px rgba(60,20,10,.35)}
+[data-dir="a"] .today h1{font:400 128px/1.05 var(--f-display);color:var(--brand)}
+[data-dir="a"] .today .date{color:var(--ink-2);margin-top:4px}
+[data-dir="a"] .list{display:flex;flex-direction:column;gap:22px;border-top:2px solid var(--brand);padding-top:28px}
+[data-dir="a"] .dish .n{color:var(--ink)}
+[data-dir="a"] .dish::after{content:"";flex:1;border-bottom:3px dotted var(--rule);transform:translateY(-10px);order:1}
+[data-dir="a"] .dish .ico{order:2;font-size:36px;color:var(--warm)}
+[data-dir="a"] .soup .lbl{color:var(--warm);display:block;margin-bottom:6px}
+[data-dir="a"] .pricebox{margin-top:auto;display:grid;grid-template-columns:auto 1fr;align-items:end;gap:14px 28px;border-top:1px solid var(--rule);padding-top:26px}
+[data-dir="a"] .pricebox .cta{grid-column:1/-1}
+[data-dir="a"] .price{color:var(--brand)}
+[data-dir="a"] .incl{color:var(--ink-2);padding-bottom:8px}
+[data-dir="a"] .cta{color:var(--accent)}
+[data-dir="a"] .brandmark{position:absolute;left:88px;top:84px;z-index:3;width:120px;filter:brightness(0) invert(1);opacity:.95}
+
+/* ───── B · Contemporânea: zonas sangradas, HOJE em bloco de cor, números grandes ───── */
+[data-dir="b"] body{background:#000}
+[data-dir="b"] .tv{gap:0}
+[data-dir="b"] .food .cap,[data-dir="b"] .story .cap{left:48px;right:40px;bottom:48px;color:#fff}
+[data-dir="b"] .food::after,[data-dir="b"] .story::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(transparent,rgba(0,0,0,.78));z-index:1}
+[data-dir="b"] .cap .eyebrow{display:inline-block;background:#fff;color:var(--ink);padding:10px 14px}
+[data-dir="b"] .cap h2{font:600 64px/1 var(--f-body);letter-spacing:-.02em;margin-top:18px}
+[data-dir="b"] .cap p{font:400 26px/1.35 var(--f-body);margin-top:12px;max-width:26ch;opacity:.9}
+[data-dir="b"] .story{border-left:8px solid var(--brand)}
+[data-dir="b"] .today{background:var(--brand);color:var(--on-brand);padding:48px 56px 48px 56px;display:flex;flex-direction:column;gap:26px}
+[data-dir="b"] .today h1{font:600 150px/.82 var(--f-body);letter-spacing:-.05em;text-transform:uppercase}
+[data-dir="b"] .today .date{color:var(--on-brand-2);text-transform:uppercase;letter-spacing:.12em;font-size:22px;font-weight:600}
+[data-dir="b"] .list{display:flex;flex-direction:column;gap:0}
+[data-dir="b"] .list>*{border-top:2px solid color-mix(in srgb,var(--on-brand) 30%,transparent);padding:20px 0}
+[data-dir="b"] .dish .ico{display:none}
+[data-dir="b"] .soup .lbl{color:var(--on-brand-2);display:block;margin-bottom:8px}
+[data-dir="b"] .pricebox{margin-top:auto;display:grid;gap:14px}
+[data-dir="b"] .price{font-size:120px;letter-spacing:-.04em}
+[data-dir="b"] .price small{font-size:.4em;letter-spacing:0}
+[data-dir="b"] .incl{color:var(--on-brand-2)}
+[data-dir="b"] .cta{background:var(--on-brand);color:var(--brand);padding:18px 22px;justify-content:center}
+[data-dir="b"] .brandmark{position:absolute;left:48px;top:48px;z-index:3;width:96px;filter:brightness(0) invert(1)}
+
+/* ───── C · Raízes búlgaras: fundo profundo com padrão, arcos, script contido ───── */
+[data-dir="c"] body{background:var(--brand-ink)}
+[data-dir="c"] .tv{gap:28px;padding:48px;background:var(--brand-ink)}
+[data-dir="c"] .tv::before{content:"";position:absolute;inset:0;background:url(../assets/icon-pattern-white.svg) 0 0/576px auto;opacity:.06;pointer-events:none}
+[data-dir="c"] .food,[data-dir="c"] .story{border-radius:420px 420px 12px 12px}
+[data-dir="c"] .food .cap,[data-dir="c"] .story .cap{left:0;right:0;bottom:0;padding:140px 44px 44px;text-align:center;color:#fff;background:linear-gradient(transparent,color-mix(in srgb,var(--brand-ink) 92%,transparent))}
+[data-dir="c"] .cap .eyebrow{color:var(--on-brand-2)}
+[data-dir="c"] .cap h2{font:400 62px/1 var(--f-display);margin-top:14px}
+[data-dir="c"] .cap p{font:300 26px/1.35 var(--f-body);margin:12px auto 0;max-width:24ch}
+[data-dir="c"] .today{position:relative;background:var(--paper);border-radius:12px;padding:52px 52px 44px;display:flex;flex-direction:column;gap:22px;text-align:center;outline:2px solid var(--rule);outline-offset:-14px}
+[data-dir="c"] .today::before{content:"";position:absolute;left:50%;top:-12px;width:28px;height:28px;background:var(--accent);transform:translateX(-50%) rotate(45deg)}
+[data-dir="c"] .today h1{font:400 140px/1 var(--f-script);color:var(--brand);margin-bottom:10px}
+[data-dir="c"] .food .ph::after,[data-dir="c"] .story .ph::after{left:50%;top:140px;transform:translateX(-50%)}
+[data-dir="c"] .today .date{color:var(--ink-2);letter-spacing:.12em;text-transform:uppercase;font-size:20px;font-weight:600}
+[data-dir="c"] .list{display:flex;flex-direction:column;gap:22px;padding:26px 0;border-block:1px solid var(--rule)}
+[data-dir="c"] .dish{justify-content:center}
+[data-dir="c"] .dish .n{font-family:var(--f-display);font-weight:400;font-size:48px}
+[data-dir="c"] .dish .ico{display:none}
+[data-dir="c"] .soup .lbl{color:var(--accent);display:block;margin-bottom:8px}
+[data-dir="c"] .pricebox{margin-top:auto;display:grid;gap:10px;justify-items:center}
+[data-dir="c"] .price{color:var(--brand)}
+[data-dir="c"] .incl{color:var(--ink-2)}
+[data-dir="c"] .cta{color:var(--accent);justify-content:center}
+[data-dir="c"] .brandmark{position:absolute;left:50%;top:84px;transform:translateX(-50%);z-index:3;width:110px;filter:brightness(0) invert(1)}
+</style></head>
+<body>
+<div class="tv">
+  <section class="zone food">
+    <div class="ph" data-label="Fotografia · grelhada mista"></div>
+    <img class="brandmark" src="../assets/logo-white.png" alt="">
+    <div class="cap">
+      <span class="eyebrow">Na grelha</span>
+      <h2>Grelhada mista</h2>
+      <p>Com três acompanhamentos à escolha, sopa, bebida e café. <span style="white-space:nowrap">12,50 €</span></p>
+    </div>
+  </section>
+  <section class="zone story">
+    <div class="ph" data-label="Fotografia · Bulgária (por aprovar)"></div>
+    <div class="cap">
+      <span class="eyebrow">Bulgária à mesa</span>
+      <h2>Banitsa</h2>
+      <p>Massa folhada com queijo, feita ao domingo de manhã.</p>
+    </div>
+  </section>
+  <section class="zone today" aria-label="Pratos de hoje">
+    <div>
+      <h1>Hoje</h1>
+      <p class="date">Domingo, 29 de novembro</p>
+    </div>
+    <div class="list">
+      <div class="soup"><span class="lbl">Sopa</span><div class="dish"><span class="n">Sopa de legumes</span></div></div>
+      <div class="dish"><span class="n">Bacalhau à Brás</span><i class="ico" style="--i:url(../assets/rapidos.svg)"></i></div>
+      <div class="dish"><span class="n">Frango assado com batata</span><i class="ico" style="--i:url(../assets/grelhados.svg)"></i></div>
+    </div>
+    <div class="pricebox">
+      <div><div class="lbl">Menu do dia</div><div class="price">9,50<small> €</small></div></div>
+      <p class="incl">Inclui sopa, bebida e café</p>
+      <p class="cta"><i class="ico" style="--i:url(../assets/take_away.svg)"></i>Take away · 964 776 766</p>
+    </div>
+  </section>
+  <div class="safe"></div>
+</div>
+</body></html>

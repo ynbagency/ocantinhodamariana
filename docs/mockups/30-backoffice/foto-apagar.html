@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fotografias · Apagar — em uso e sem uso</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>
+.ph[data-label=""]::after{display:none}
+.hello{font-size:15px;color:var(--ink-2)}
+.hello b{display:block;font:400 30px/1.05 var(--f-display);color:var(--ink);margin-top:2px}
+.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.pc{--pad:22px;display:flex;flex-direction:column;gap:14px}
+.pc h2.t{font:400 34px/1 var(--f-display)}
+.dl{display:flex;align-items:center;gap:12px;min-height:52px;font-size:16px;border-top:1px solid var(--rule)}
+.dl>span{flex:1;min-width:0}
+.sw{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font:600 13px var(--f-body);border:1px solid var(--rule);border-radius:var(--r-pill);background:transparent;color:var(--ink-2)}
+.sw.out{color:var(--danger);border-color:var(--danger)}
+.chs{--pad:0}
+.ch{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 18px;font-size:15px;border-top:1px solid var(--rule)}
+.ch:first-child{border-top:0}
+.ch .s{margin-left:auto;font:600 13px var(--f-body)}
+.ch .s.ok{color:var(--ok)}.ch .s.bad{color:var(--danger)}.ch .s.warn{color:var(--warn)}.ch .s.mut{color:var(--ink-2)}
+.ch small{display:block;color:var(--ink-2);font-size:13px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.health{--pad:14px;display:flex;gap:12px;align-items:center;font-size:14px}
+.ni-mark{display:inline-block;font:600 10px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;background:#1d1d1d;color:#fff;padding:4px 6px;border-radius:4px;vertical-align:middle;white-space:nowrap}
+.tabbar a .ico{color:inherit}
+.app main{padding-bottom:40px}
+.acts{display:flex;flex-direction:column;gap:10px}
+.acts2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sheet.inline{position:relative;left:auto;right:auto;bottom:auto;box-shadow:0 10px 40px -16px rgba(40,10,10,.35);border-radius:24px}
+.stage{background:color-mix(in srgb,var(--ink) 40%,var(--paper));border-radius:var(--r-lg);padding:28px 12px 12px}
+</style></head>
+<body>
+<div class="app">
+<header class="appbar"><a class="back" href="foto-ponto-focal.html" aria-label="Voltar">←</a><h1>Apagar fotografia</h1></header>
+<main>
+
+<span class="state-label">Estado 1 · a fotografia está em uso</span>
+<div class="stage"><div class="sheet inline" role="dialog" aria-labelledby="a1"><div class="stack" style="--gap:14px">
+  <h2 id="a1" style="font:400 26px/1.05 var(--f-display)">Esta fotografia está a ser usada</h2>
+  <p class="muted">Retire-a primeiro destes sítios para a poder apagar:</p>
+  <div class="list"><a class="li" href="pd-editor.html" style="text-decoration:none;color:inherit"><span class="grow">Bacalhau à Brás<small>Pratos de hoje</small></span><span>›</span></a><a class="li" href="cont-editar.html" style="text-decoration:none;color:inherit"><span class="grow">Bacalhau à Brás<small>Conteúdo da TV · Comida</small></span><span>›</span></a></div>
+  <button class="btn danger solid block" disabled>Apagar fotografia</button>
+  <a class="btn ghost block" href="foto-ponto-focal.html">Fechar</a>
+</div></div></div>
+<span class="state-label">Estado 2 · sem uso</span>
+<div class="stage"><div class="sheet inline" role="dialog" aria-labelledby="a2"><div class="stack" style="--gap:14px">
+  <h2 id="a2" style="font:400 26px/1.05 var(--f-display)">Apagar «Sala»?</h2>
+  <p class="muted">A fotografia e as versões para TV e site são apagadas. Não pode ser desfeito.</p>
+  <a class="btn danger solid block" href="foto-grelha.html">Apagar fotografia</a>
+  <a class="btn ghost block" href="foto-grelha.html">Cancelar</a>
+</div></div></div>
+</main>
+
+</div>
+</body></html>

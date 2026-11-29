@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PWA · Encomendas — hora de recolha</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slot{min-height:48px;border:1px solid var(--rule);border-radius:var(--r-md);background:var(--surface);font:600 15px var(--f-body);color:var(--ink);font-variant-numeric:tabular-nums}
+.slot.sel{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.slot.off{background:repeating-linear-gradient(135deg,var(--paper) 0 4px,transparent 4px 8px);color:var(--ink-2);text-decoration:line-through}
+.slot.past{opacity:.4}
+.sw2{display:inline-block;width:14px;height:14px;border-radius:4px;border:1px solid var(--rule);vertical-align:-2px}
+.sw2.off{background:repeating-linear-gradient(135deg,var(--rule) 0 3px,transparent 3px 6px)}</style></head>
+<body><div class="app has-tabbar">
+<header class="appbar"><a class="back" href="enc-carrinho.html" aria-label="Voltar">←</a><h1>Hora de recolha</h1></header><main>
+  <div class="seg" role="group" aria-label="Dia"><button type="button" aria-pressed="true">Hoje, dom. 29</button><button type="button" aria-pressed="false" disabled>Amanhã</button></div>
+  <p class="small muted">Precisamos de pelo menos <span class="tbd">30 min</span> para preparar. Horas cheias ficam indisponíveis (<span class="tbd">capacidade por definir</span>).</p>
+  <section class="card stack" style="--pad:20px;--gap:12px">
+    <h2 class="sec">Almoço</h2>
+    <div class="slots"><button class="slot past" type="button" disabled aria-label="12:00 · já passou">12:00</button><button class="slot past" type="button" disabled aria-label="12:15 · já passou">12:15</button><button class="slot off" type="button" disabled aria-label="12:30 · indisponível">12:30</button><button class="slot sel" type="button" aria-pressed="true" aria-label="12:45 · escolhida">12:45</button><button class="slot off" type="button" disabled aria-label="13:00 · indisponível">13:00</button><button class="slot off" type="button" disabled aria-label="13:15 · indisponível">13:15</button><button class="slot " type="button" aria-label="13:30">13:30</button><button class="slot " type="button" aria-label="13:45">13:45</button><button class="slot " type="button" aria-label="14:00">14:00</button><button class="slot off" type="button" disabled aria-label="14:15 · indisponível">14:15</button><button class="slot " type="button" aria-label="14:30">14:30</button><button class="slot " type="button" aria-label="14:45">14:45</button></div>
+    <div class="row small muted" style="--gap:16px"><span><span class="sw2"></span> Disponível</span><span><span class="sw2 off"></span> Indisponível</span></div>
+  </section>
+  <a class="btn primary block" href="enc-confirmacao.html">Continuar · 12:45</a>
+</main>
+<nav class="tabbar" aria-label="Navegação">
+  <a href="hoje.html"><i class="ico" style="--i:url(../assets/rapidos.svg)"></i>Hoje</a>
+  <a href="menu.html" aria-current="page"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i>Menu</a>
+  <a href="cartao.html"><i class="ico" style="--i:url(../assets/sobremesas.svg)"></i>Fidelização</a>
+  <a href="mais.html"><i class="ico" style="--i:url(../assets/cafetaria.svg)"></i>Mais</a>
+</nav>
+</div>
+<span class="tag-ni">Não implementado</span>
+</body></html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fidelização · Ler QR — câmara</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:14px;word-break:break-all}
+.kv{display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center;font-size:15px}
+.kv>span:first-child{color:var(--ink-2)}
+.kv>b{font-weight:600;text-align:right}
+.list.card{padding-block:4px}
+
+body{background:#111}
+.app{background:#111;color:#fff}
+.appbar .back{background:rgba(255,255,255,.12);color:#fff;box-shadow:none}
+.appbar .av{background:rgba(255,255,255,.12);color:#fff}
+.cam{position:relative;flex:1;min-height:420px;border-radius:var(--r-lg);overflow:hidden;background:
+ radial-gradient(circle at 40% 35%,#3a302b,#151110 70%)}
+.cam::after{content:"Câmara";position:absolute;left:12px;top:10px;font:600 11px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:#cfc6c0;background:rgba(0,0,0,.4);padding:5px 8px;border-radius:4px}
+.frame{position:absolute;left:50%;top:46%;width:min(240px,64%);aspect-ratio:1;transform:translate(-50%,-50%)}
+.frame i{position:absolute;width:44px;height:44px;border:5px solid #fff}
+.frame i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0;border-radius:14px 0 0 0}
+.frame i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0;border-radius:0 14px 0 0}
+.frame i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 14px}
+.frame i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 14px 0}
+.scan{position:absolute;left:8%;right:8%;top:50%;height:2px;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+.cap{position:absolute;left:16px;right:16px;bottom:18px;text-align:center;font-size:16px}
+.cap small{display:block;color:#cfc6c0;font-size:13px;margin-top:4px}
+.btn.ghost{border-color:rgba(255,255,255,.4);color:#fff}</style></head>
+<body><span class="tag-ni">Não implementado</span>
+<div class="app">
+<header class="appbar"><a class="back" href="#" aria-label="Voltar">‹</a><h1>Ler QR</h1><span class="av">AM</span></header>
+<main>
+  <div class="cam" role="img" aria-label="Pré-visualização da câmara">
+    <div class="frame"><i></i><i></i><i></i><i></i><span class="scan"></span></div>
+    <p class="cap">Aponte para o QR na app do cliente<small>O código muda a cada <span class="tbd">30 segundos</span>. Não aceite fotografias ou capturas.</small></p>
+  </div>
+  <a class="btn ghost block" href="#">Procurar por nome ou telemóvel</a>
+</main></div></body></html>

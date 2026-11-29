@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Impressos · Farda — conceito opcional</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<link rel="stylesheet" href="print.css">
+<script src="../shared/frame.js"></script>
+<script src="print.js"></script>
+<style>
+/* Prancha de conceito 1280×800 da farda (opcional, §54): avental e t-shirt. Silhuetas esquemáticas, não moldes.
+   Logótipo provisório; aplicação em bordado ou serigrafia a uma cor. Cores de tecido referidas aos tokens. */
+html,body{width:1280px;height:800px}
+body{background:var(--paper)}
+.page{background:var(--paper);padding:36px 48px;display:flex;flex-direction:column;gap:22px}
+.hd2{display:flex;justify-content:space-between;align-items:center}
+.hd2 h1{font:400 34px/1 var(--f-display)}
+.boards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;flex:1}
+.board{background:var(--surface);border-radius:20px;box-shadow:0 1px 0 var(--rule);padding:22px 24px;display:flex;flex-direction:column;gap:12px}
+.board svg{width:100%;height:390px;display:block}
+.board h2{font:400 24px/1 var(--f-display)}
+.board p{font:400 14px/1.45 var(--f-body);color:var(--ink-2)}
+.fab-apron{fill:var(--brand-ink)}
+.fab-tee{fill:var(--cream);stroke:color-mix(in srgb,var(--ink) 25%,transparent);stroke-width:1.5}
+.strap{fill:none;stroke:var(--brand-ink);stroke-width:9;stroke-linecap:round}
+.seam{fill:none;stroke:color-mix(in srgb,var(--on-brand) 30%,transparent);stroke-width:1.5;stroke-dasharray:5 5}
+.claim{font:400 19px var(--f-display);fill:var(--brand)}
+.sw{display:flex;gap:10px;align-items:center;font:600 12px/1 var(--f-body);color:var(--ink-2)}
+.sw i{width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 1px var(--rule)}
+</style></head>
+<body>
+<div class="page">
+  <div class="hd2"><h1>Farda</h1><span class="state-label">Conceito opcional · não é arte final</span></div>
+  <div class="boards">
+    <section class="board">
+      <svg viewBox="0 0 300 380" aria-label="Avental com peitilho">
+        <path class="strap" d="M108 52 C108 4 192 4 192 52"/>
+        <path class="strap" d="M74 168 L14 186 M226 168 L286 186"/>
+        <path class="fab-apron" d="M100 48 L200 48 L206 150 C222 160 240 162 256 170 L246 368 L54 368 L44 170 C60 162 78 160 94 150 Z"/>
+        <path class="seam" d="M74 270 L226 270 M150 270 L150 340"/>
+        <image href="../assets/logo-white.png" x="105" y="68" width="90" height="61"/>
+      </svg>
+      <h2>Avental de peitilho</h2>
+      <p>Tecido --brand-ink (quase preto avinhado: disfarça nódoas da grelha). Logótipo branco bordado no peito, ~9 cm. Bolso duplo à frente.</p>
+      <div class="sw"><i style="background:var(--brand-ink)"></i>Tecido<i style="background:#fff"></i>Bordado</div>
+    </section>
+    <section class="board">
+      <svg viewBox="0 0 300 380" aria-label="T-shirt, frente">
+        <path class="fab-tee" d="M104 40 L62 54 L12 102 L46 150 L76 128 L76 356 L224 356 L224 128 L254 150 L288 102 L238 54 L196 40 C186 70 114 70 104 40 Z"/>
+        <image href="../assets/logo-ink.png" x="168" y="96" width="44" height="30"/>
+      </svg>
+      <h2>T-shirt · frente</h2>
+      <p>Algodão cor --cream. Logótipo pequeno ao peito, ~7 cm, em --brand (serigrafia a uma cor). Para sala e balcão.</p>
+      <div class="sw"><i style="background:var(--cream)"></i>Tecido<i style="background:var(--brand)"></i>Estampagem</div>
+    </section>
+    <section class="board">
+      <svg viewBox="0 0 300 380" aria-label="T-shirt, costas">
+        <path class="fab-tee" d="M104 40 L62 54 L12 102 L46 150 L76 128 L76 356 L224 356 L224 128 L254 150 L288 102 L238 54 L196 40 C176 50 124 50 104 40 Z"/>
+        <text class="claim" x="150" y="140" text-anchor="middle">Comida boa.</text>
+        <text class="claim" x="150" y="166" text-anchor="middle">Conversas melhores.</text>
+      </svg>
+      <h2>T-shirt · costas</h2>
+      <p>Frase de campanha «Comida boa. Conversas melhores.» abaixo da nuca, ~24 cm de largura. Sem telefone nem preços na farda.</p>
+      <div class="sw"><i style="background:var(--brand)"></i>Estampagem a uma cor</div>
+    </section>
+  </div>
+  <p class="legal" style="font-size:12px">Por decidir: fornecedor, tamanhos, quantidades, bordado vs. serigrafia, e se a farda entra no lançamento (opcional segundo o MASTER_SPEC §54). Logótipo só a partir de vector aprovado.</p>
+</div>
+<span class="tag-ni">Não implementado</span>
+</body></html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fotografias · Ponto focal — tocar na fotografia</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>
+.ph[data-label=""]::after{display:none}
+.hello{font-size:15px;color:var(--ink-2)}
+.hello b{display:block;font:400 30px/1.05 var(--f-display);color:var(--ink);margin-top:2px}
+.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.pc{--pad:22px;display:flex;flex-direction:column;gap:14px}
+.pc h2.t{font:400 34px/1 var(--f-display)}
+.dl{display:flex;align-items:center;gap:12px;min-height:52px;font-size:16px;border-top:1px solid var(--rule)}
+.dl>span{flex:1;min-width:0}
+.sw{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font:600 13px var(--f-body);border:1px solid var(--rule);border-radius:var(--r-pill);background:transparent;color:var(--ink-2)}
+.sw.out{color:var(--danger);border-color:var(--danger)}
+.chs{--pad:0}
+.ch{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 18px;font-size:15px;border-top:1px solid var(--rule)}
+.ch:first-child{border-top:0}
+.ch .s{margin-left:auto;font:600 13px var(--f-body)}
+.ch .s.ok{color:var(--ok)}.ch .s.bad{color:var(--danger)}.ch .s.warn{color:var(--warn)}.ch .s.mut{color:var(--ink-2)}
+.ch small{display:block;color:var(--ink-2);font-size:13px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.health{--pad:14px;display:flex;gap:12px;align-items:center;font-size:14px}
+.ni-mark{display:inline-block;font:600 10px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;background:#1d1d1d;color:#fff;padding:4px 6px;border-radius:4px;vertical-align:middle;white-space:nowrap}
+.tabbar a .ico{color:inherit}
+.app main{padding-bottom:40px}
+.acts{display:flex;flex-direction:column;gap:10px}
+.acts2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sheet.inline{position:relative;left:auto;right:auto;bottom:auto;box-shadow:0 10px 40px -16px rgba(40,10,10,.35);border-radius:24px}
+.stage{background:color-mix(in srgb,var(--ink) 40%,var(--paper));border-radius:var(--r-lg);padding:28px 12px 12px}
+
+.focal{position:relative;aspect-ratio:4/3;border-radius:var(--r-lg);overflow:hidden}
+.focal .ph{position:absolute;inset:0;border-radius:0}
+.focal .pt{position:absolute;left:38%;top:58%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px rgba(0,0,0,.35),inset 0 0 0 2px rgba(0,0,0,.25)}
+.focal .pt::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#fff}
+.focal .gx{position:absolute;left:38%;top:0;bottom:0;border-left:1px dashed rgba(255,255,255,.8)}
+.focal .gy{position:absolute;top:58%;left:0;right:0;border-top:1px dashed rgba(255,255,255,.8)}
+.thumbs{display:grid;grid-template-columns:34fr 40fr 26fr;gap:8px;align-items:end}
+.thumbs .ph{border-radius:8px}.thumbs .ph::after{display:none}
+.thumbs small{display:block;text-align:center;font-size:11px;color:var(--ink-2);margin-top:4px}
+</style></head>
+<body><span class="tag-ni">Não implementado</span>
+<div class="app">
+<header class="appbar"><a class="back" href="foto-grelha.html" aria-label="Voltar">←</a><h1>Ponto focal</h1></header>
+<main>
+
+<p class="muted">Toque na parte mais importante da fotografia. Os recortes da TV e das redes ficam centrados aí.</p>
+<div class="focal" aria-label="Fotografia com ponto focal"><span class="ph" data-label="Fotografia · Bacalhau à Brás"></span><span class="gx"></span><span class="gy"></span><span class="pt" aria-hidden="true"></span></div>
+<div class="thumbs" aria-label="Recortes resultantes">
+  <div><span class="ph" style="display:block;aspect-ratio:653/1080;background-position:38% 58%"></span><small>TV</small></div>
+  <div><span class="ph" style="display:block;aspect-ratio:4/5"></span><small>Publicação</small></div>
+  <div><span class="ph" style="display:block;aspect-ratio:9/16"></span><small>História</small></div>
+</div>
+<section class="card stack" style="--pad:18px">
+  <div class="field"><label for="t">Nome</label><input class="input" id="t" value="Bacalhau à Brás"></div>
+  <div class="field"><label for="a">Descrição para leitores de ecrã</label><input class="input" id="a" value="Prato de bacalhau à Brás com salsa"></div>
+</section>
+<a class="btn brand block" href="foto-recortes.html">Guardar e ver recortes</a>
+<a class="btn danger" href="foto-apagar.html">Apagar fotografia</a>
+</main>
+
+</div>
+</body></html>

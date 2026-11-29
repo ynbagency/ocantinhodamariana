@@ -33,4 +33,5 @@ class PublicSiteController {
  public function takeaway():View{return view('public.takeaway',['publication'=>$this->todayPublication(),'takeaway'=>$this->category('takeaway'),'takeawayMenus'=>$this->category('menus-takeaway')]);}
  public function contacts():View{return view('public.contacts');}
  public function loyalty():View{return view('pwa.loyalty');}
+ public function privacy():View{return view('public.privacy');}
 }

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Encomendas · Preparar — em preparação</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:14px;word-break:break-all}
+.kv{display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center;font-size:15px}
+.kv>span:first-child{color:var(--ink-2)}
+.kv>b{font-weight:600;text-align:right}
+.list.card{padding-block:4px}
+.alarm{display:flex;flex-direction:column;gap:12px;background:var(--danger);color:#fff;border-radius:var(--r-lg);padding:18px;box-shadow:0 0 0 6px color-mix(in srgb,var(--danger) 25%,transparent)}
+.alarm h2{font:400 34px/1 var(--f-display)}
+.alarm .btn{background:#fff;color:var(--danger)}
+.ord{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit}
+.ord h3{font:600 17px var(--f-body)}
+.it{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.track{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.track span{display:flex;flex-direction:column;gap:6px;font:600 12px var(--f-body);color:var(--ink-2)}
+.track span::before{content:"";height:6px;border-radius:6px;background:var(--rule)}
+.track span.on{color:var(--brand)}.track span.on::before{background:var(--brand)}</style></head>
+<body><span class="tag-ni">Não implementado</span>
+<div class="app">
+<header class="appbar"><a class="back" href="#" aria-label="Voltar">‹</a><h1>#0411</h1><span class="av" aria-label="Operadora AM">AM</span></header>
+<main>
+  <div class="track" aria-label="Progresso"><span class="on">Aceite</span><span class="on">A preparar</span><span>Pronta</span><span>Levantada</span></div>
+  <section class="card stack" style="--gap:12px">
+    <div class="between"><h2 class="h3">Levantar 12:15</h2><span class="pill">faltam 14 min</span></div>
+    <div class="it"><span>2 × Grelhada mista <small class="muted">(menu take away)</small></span><b>22,00 €</b></div>
+    <p class="small muted">Acompanhamentos: batata frita, arroz, salada.</p>
+  </section>
+  <button class="btn primary block" type="button">Marcar como pronta</button>
+  <p class="small muted" style="text-align:center">O cliente é avisado quando estiver pronta.</p>
+  <span class="state-label">Etapa seguinte</span>
+  <section class="card stack" style="--gap:12px">
+    <div class="track"><span class="on">Aceite</span><span class="on">A preparar</span><span class="on">Pronta</span><span>Levantada</span></div>
+    <button class="btn brand block" type="button">Entregue ao cliente</button>
+  </section>
+</main></div></body></html>

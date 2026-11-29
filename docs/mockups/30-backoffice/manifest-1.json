@@ -1,0 +1,290 @@
+[
+ {
+  "file": "entrar.html",
+  "title": "Entrar",
+  "group": "Acesso",
+  "w": 390,
+  "h": 844,
+  "implemented": true,
+  "notes": "Ecrã de entrada (rota /entrar). Email, palavra-passe, «Manter sessão iniciada». A ligação «Esqueceu-se da palavra-passe?» não existe hoje (marcada)."
+ },
+ {
+  "file": "entrar-erro.html",
+  "title": "Entrar — erro",
+  "group": "Acesso",
+  "w": 390,
+  "h": 1500,
+  "implemented": true,
+  "notes": "Credenciais erradas (existe) e limite de tentativas na mesma prancha. throttle:5,1 existe; a mensagem «Tente de novo daqui a 60 s» com botão bloqueado não existe (marcada)."
+ },
+ {
+  "file": "recuperar.html",
+  "title": "Recuperar palavra-passe",
+  "group": "Acesso",
+  "w": 390,
+  "h": 1180,
+  "implemented": false,
+  "notes": "Pedido + confirmação «email enviado» (resposta igual exista ou não a conta, para não revelar emails). Não há rota nem vista de recuperação hoje. Validade da ligação por aprovar."
+ },
+ {
+  "file": "dois-fatores.html",
+  "title": "Dois factores",
+  "group": "Acesso",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Código TOTP de 6 dígitos após palavra-passe, com código de recuperação e erro. Não existe 2FA hoje. Duração de «confiar neste dispositivo» por aprovar. Decidir que papéis são obrigados (sugestão: administrador)."
+ },
+ {
+  "file": "inicio-vazio.html",
+  "title": "Início — vazio",
+  "group": "Início",
+  "w": 390,
+  "h": 844,
+  "implemented": true,
+  "notes": "Nada publicado hoje: acção única «Publicar pratos de hoje», atalho «Usar os de ontem», fallback da TV explicado. Existe (dashboard com «Definir pratos de hoje»)."
+ },
+ {
+  "file": "inicio-publicado.html",
+  "title": "Início — publicado",
+  "group": "Início",
+  "w": 390,
+  "h": 844,
+  "implemented": true,
+  "notes": "Âncora aprovada adaptada a tudo ✓: hora de publicação, pratos com Disponível/Esgotado, estado por canal, atalhos e saúde da TV. Esgotado com um toque no Início não existe (só no editor)."
+ },
+ {
+  "file": "inicio-agendado.html",
+  "title": "Início — agendado",
+  "group": "Início",
+  "w": 390,
+  "h": 844,
+  "implemented": true,
+  "notes": "Rascunho agendado para hoje: hora, pratos, o que o público vê até lá. Existe (aviso «Publicação agendada»). «Publicar já» a partir do Início é atalho novo."
+ },
+ {
+  "file": "inicio-falha.html",
+  "title": "Início — falha",
+  "group": "Início",
+  "w": 390,
+  "h": 844,
+  "implemented": true,
+  "notes": "Falha de canal acima da dobra, com «Tentar novamente» como acção primária (§40). Canais com sucesso não são revertidos. O alerta existe; a repetição por canal não existe (marcada)."
+ },
+ {
+  "file": "pd-editor-vazio.html",
+  "title": "Editor — vazio",
+  "group": "Pratos de hoje",
+  "w": 390,
+  "h": 844,
+  "implemented": true,
+  "notes": "Editor sem pratos: «Usar os de ontem» como acção primária com pré-visualização do que vai ser copiado. Campos sopa, prato 1, prato 2, preço, fotografia (§40). Existe (copy-yesterday). «Adicionar outro prato» (3.º prato) não existe hoje."
+ },
+ {
+  "file": "pd-editor.html",
+  "title": "Editor — rascunho",
+  "group": "Pratos de hoje",
+  "w": 390,
+  "h": 844,
+  "implemented": true,
+  "notes": "Rascunho com sopa e prato 1 escolhidos da carta (com fotografia), prato 2 a escrever com sugestões da carta ou prato ocasional, e preço inválido validado no próprio campo (§7 Segurança). Existe; validação hoje só no servidor e sugestões são um select."
+ },
+ {
+  "file": "pd-preview.html",
+  "title": "Pré-visualizar",
+  "group": "Pratos de hoje",
+  "w": 390,
+  "h": 1500,
+  "implemented": true,
+  "notes": "Pré-visualização com .seg TV/Site/Social e mini-render de cada canal (os três mostrados para comparação). TV e Site existem (rota preview/{channel}); Social e o recorte para redes não existem (marcado). Acção única «Publicar agora»."
+ },
+ {
+  "file": "pd-confirmar.html",
+  "title": "Publicado ✓",
+  "group": "Pratos de hoje",
+  "w": 390,
+  "h": 844,
+  "implemented": true,
+  "notes": "Confirmação §7: «Publicado» + ✓ por canal + hora. Existe como mensagem de sucesso e lista de estados no editor; este ecrã dedicado é desenho novo."
+ },
+ {
+  "file": "pd-falha-parcial.html",
+  "title": "Falha parcial",
+  "group": "Pratos de hoje",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Falha parcial §7: sucesso não é revertido, «Tentar novamente» por canal e alternativa manual (guardar imagem + copiar texto). O estado «Falhou» existe; repetir por canal e a alternativa manual não existem."
+ },
+ {
+  "file": "pd-agendar.html",
+  "title": "Agendar",
+  "group": "Pratos de hoje",
+  "w": 390,
+  "h": 844,
+  "implemented": true,
+  "notes": "Agendar com atalhos de dia (hoje/amanhã/outro) e hora, com resumo do que vai sair. Existe (datetime-local + ?data=). Os atalhos são desenho novo; mudar os pratos cancela o agendamento (regra real)."
+ },
+ {
+  "file": "pd-esgotado.html",
+  "title": "Esgotado + anular",
+  "group": "Pratos de hoje",
+  "w": 390,
+  "h": 844,
+  "implemented": true,
+  "notes": "Marcar esgotado com um toque (§40) e notificação «Bacalhau à Brás marcado como esgotado · Anular». A troca existe (rota availability); a notificação com anular não existe."
+ },
+ {
+  "file": "carta-lista.html",
+  "title": "Carta — secções",
+  "group": "Carta",
+  "w": 390,
+  "h": 844,
+  "implemented": true,
+  "notes": "As 14 secções reais do CantinhoMenuSeeder, pela ordem da carta impressa, com contagem e ícone (3 sem SVG: Baguetes, Sandes e Tostas, Croissants). Existe (lista de categorias + pratos numa só página). Pesquisa não existe hoje."
+ },
+ {
+  "file": "carta-categoria.html",
+  "title": "Editar secção",
+  "group": "Carta",
+  "w": 390,
+  "h": 844,
+  "implemented": true,
+  "notes": "Editar secção com nome, endereço curto (slug), tipo, ícone a escolher dos SVG da marca ou «Sem ícone», nota e activa. Nome/tipo/ordem/activa existem; slug, ícone e nota existem na base de dados mas não no formulário (marcados)."
+ },
+ {
+  "file": "carta-prato.html",
+  "title": "Editar prato",
+  "group": "Carta",
+  "w": 390,
+  "h": 1500,
+  "implemented": true,
+  "notes": "Prato real (Picanha, Menu Grelhados, 14,50 €) com descrição, fotografia, 14 alergénios UE em caixas e «Disponível na carta». Existe (catalogue-item); «Apagar prato» não existe."
+ },
+ {
+  "file": "carta-prato-apagar.html",
+  "title": "Apagar prato",
+  "group": "Carta",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Confirmação no próprio ecrã (folha inferior, sem diálogo do browser), com alternativa «Ocultar». Não há rota para apagar pratos hoje (só desactivar)."
+ },
+ {
+  "file": "cont-lista.html",
+  "title": "Conteúdos — lista",
+  "group": "Conteúdos",
+  "w": 390,
+  "h": 844,
+  "implemented": true,
+  "notes": "Biblioteca editorial da TV com filtro (Todos, Bulgária, Promoções, Avisos) e estado. Existe (famílias food/bulgaria/mariana/service/promotion); o filtro é desenho novo. Textos da Bulgária e da Mariana por aprovar."
+ },
+ {
+  "file": "cont-editar.html",
+  "title": "Editar conteúdo",
+  "group": "Conteúdos",
+  "w": 390,
+  "h": 1500,
+  "implemented": true,
+  "notes": "Editar conteúdo da TV (família, título, etiqueta, texto, fotografia, tempo 8–30 s, peso, início/fim, activo) com mini-render da coluna da TV. Existe; o mini-render e «Frequência» em vez de «Peso» numérico são desenho novo."
+ },
+ {
+  "file": "cont-apagar.html",
+  "title": "Apagar conteúdo",
+  "group": "Conteúdos",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Confirmação no ecrã antes de apagar, com alternativa «Desactivar». Apagar existe hoje mas é imediato, sem confirmação."
+ },
+ {
+  "file": "promo-lista.html",
+  "title": "Promoções — lista",
+  "group": "Promoções",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Lista de promoções separada por «a passar agora» e outras, com janela recorrente resumida. Hoje promoções são só uma família dos conteúdos, sem lista própria nem janelas recorrentes. Exemplos ilustrativos; condições por aprovar."
+ },
+ {
+  "file": "promo-editar.html",
+  "title": "Editar promoção",
+  "group": "Promoções",
+  "w": 390,
+  "h": 1400,
+  "implemented": false,
+  "notes": "Janelas recorrentes (§7 Agendamento): dias da semana + vários horários + período, frase-resumo legível, canais e tempo na TV. Hoje só há início/fim absolutos; sem dias da semana, horários nem canais."
+ },
+ {
+  "file": "foto-grelha.html",
+  "title": "Fotografias — grelha",
+  "group": "Fotografias",
+  "w": 390,
+  "h": 844,
+  "implemented": true,
+  "notes": "Biblioteca em grelha 2 colunas com indicação de uso e filtro. Existe (media-grid); o filtro e o contador de uso são desenho novo."
+ },
+ {
+  "file": "foto-upload.html",
+  "title": "Carregar fotografias",
+  "group": "Fotografias",
+  "w": 390,
+  "h": 844,
+  "implemented": true,
+  "notes": "Carregamento com progresso por ficheiro, sucesso e erro de formato (HEIC) com explicação. Carregar uma imagem e validar o formato existe; vários ficheiros e barra de progresso não existem (marcado)."
+ },
+ {
+  "file": "foto-ponto-focal.html",
+  "title": "Ponto focal",
+  "group": "Fotografias",
+  "w": 390,
+  "h": 844,
+  "implemented": false,
+  "notes": "Definir o ponto focal com um toque, com miniaturas dos recortes a reagir. Hoje existe só como dois números X/Y (0–1) no formulário. Texto alternativo não existe no formulário (o modelo prevê-o no §6)."
+ },
+ {
+  "file": "foto-recortes.html",
+  "title": "Recortes",
+  "group": "Fotografias",
+  "w": 390,
+  "h": 1100,
+  "implemented": false,
+  "notes": "Pré-visualização dos recortes TV (coluna de 34%), publicação 4:5 e história 9:16 a partir do mesmo ponto focal, com aviso de resolução baixa (§45). Hoje há derivados thumb/web/signage mas não há recortes sociais nem esta pré-visualização."
+ },
+ {
+  "file": "foto-apagar.html",
+  "title": "Apagar fotografia",
+  "group": "Fotografias",
+  "w": 390,
+  "h": 1100,
+  "implemented": true,
+  "notes": "Aviso quando a fotografia está em uso (com ligação a cada sítio) e confirmação quando não está. O bloqueio existe (isReferenced → «Retire-a primeiro»); a lista de onde está a ser usada e a confirmação prévia são desenho novo."
+ },
+ {
+  "file": "desk-inicio.html",
+  "title": "Início (computador)",
+  "group": "Computador",
+  "w": 1280,
+  "h": 800,
+  "implemented": false,
+  "notes": "Início a 1280 com barra lateral: pratos de hoje e canais lado a lado, falha do Instagram accionável. Hoje as páginas são as mesmas do telemóvel, alargadas, com navegação em baixo; não há barra lateral."
+ },
+ {
+  "file": "desk-carta.html",
+  "title": "Carta (computador)",
+  "group": "Computador",
+  "w": 1280,
+  "h": 800,
+  "implemented": false,
+  "notes": "Carta a 1280: secções à esquerda, tabela de pratos reais da secção Menu Grelhados (preço, alergénios por confirmar, fotografia, estado, editar). Hoje a carta é uma lista de cartões paginada, sem tabela nem barra lateral."
+ },
+ {
+  "file": "desk-fotos.html",
+  "title": "Fotografias (computador)",
+  "group": "Computador",
+  "w": 1280,
+  "h": 800,
+  "implemented": false,
+  "notes": "Fotografias a 1280: grelha de 4 colunas e painel de detalhe com ponto focal, recortes, onde está em uso e apagar bloqueado. Hoje a biblioteca existe mas sem painel de detalhe nem barra lateral."
+ }
+]

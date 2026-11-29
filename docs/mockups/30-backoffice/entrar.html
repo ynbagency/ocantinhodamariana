@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acesso · Entrar — vazio</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>
+.ph[data-label=""]::after{display:none}
+.hello{font-size:15px;color:var(--ink-2)}
+.hello b{display:block;font:400 30px/1.05 var(--f-display);color:var(--ink);margin-top:2px}
+.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.pc{--pad:22px;display:flex;flex-direction:column;gap:14px}
+.pc h2.t{font:400 34px/1 var(--f-display)}
+.dl{display:flex;align-items:center;gap:12px;min-height:52px;font-size:16px;border-top:1px solid var(--rule)}
+.dl>span{flex:1;min-width:0}
+.sw{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;font:600 13px var(--f-body);border:1px solid var(--rule);border-radius:var(--r-pill);background:transparent;color:var(--ink-2)}
+.sw.out{color:var(--danger);border-color:var(--danger)}
+.chs{--pad:0}
+.ch{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 18px;font-size:15px;border-top:1px solid var(--rule)}
+.ch:first-child{border-top:0}
+.ch .s{margin-left:auto;font:600 13px var(--f-body)}
+.ch .s.ok{color:var(--ok)}.ch .s.bad{color:var(--danger)}.ch .s.warn{color:var(--warn)}.ch .s.mut{color:var(--ink-2)}
+.ch small{display:block;color:var(--ink-2);font-size:13px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.health{--pad:14px;display:flex;gap:12px;align-items:center;font-size:14px}
+.ni-mark{display:inline-block;font:600 10px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;background:#1d1d1d;color:#fff;padding:4px 6px;border-radius:4px;vertical-align:middle;white-space:nowrap}
+.tabbar a .ico{color:inherit}
+.app main{padding-bottom:40px}
+.acts{display:flex;flex-direction:column;gap:10px}
+.acts2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sheet.inline{position:relative;left:auto;right:auto;bottom:auto;box-shadow:0 10px 40px -16px rgba(40,10,10,.35);border-radius:24px}
+.stage{background:color-mix(in srgb,var(--ink) 40%,var(--paper));border-radius:var(--r-lg);padding:28px 12px 12px}
+
+.auth{max-width:480px;margin-inline:auto;min-height:100vh;padding:40px 16px 32px;display:flex;flex-direction:column;gap:22px}
+.auth .logo{height:48px;width:auto}
+.auth .card{--pad:22px;display:flex;flex-direction:column;gap:16px}
+.auth h1{font:400 40px/1 var(--f-display)}
+.code{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.code .input{text-align:center;font:600 24px/1 var(--f-body);padding:0;min-height:56px;font-variant-numeric:tabular-nums}
+</style></head>
+<body>
+<div class="auth">
+<img class="logo" src="../assets/logo-ink.png" alt="O Cantinho da Mariana">
+<div><h1>Bom dia</h1><p class="muted" style="margin-top:8px">Entre para actualizar os pratos e publicar.</p></div>
+<form class="card" action="inicio-publicado.html">
+  
+  <div class="field"><label for="em">Email</label><input class="input" id="em" type="email" value="" autocomplete="username"></div>
+  <div class="field"><label for="pw">Palavra-passe</label><input class="input" id="pw" type="password" value="" autocomplete="current-password"></div>
+  <label class="check"><input type="checkbox" checked> Manter sessão iniciada neste dispositivo</label>
+  <button class="btn brand block" type="submit">Entrar</button>
+  <a class="link small" href="recuperar.html" style="align-self:center;min-height:44px;display:inline-flex;align-items:center;gap:8px">Esqueceu-se da palavra-passe? <span class="ni-mark">Não implementado</span></a>
+</form>
+</div>
+</body></html>

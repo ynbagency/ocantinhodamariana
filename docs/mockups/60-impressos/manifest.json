@@ -1,0 +1,119 @@
+[
+ {
+  "file": "carta-a4-frente.html",
+  "title": "Carta A4 · frente",
+  "group": "Carta",
+  "w": 794,
+  "h": 1123,
+  "implemented": false,
+  "notes": "A4 210×297 mm; ficheiro final com sangria 3 mm por lado (216×303 mm); margem de segurança 5 mm. Menu Grelhados, Menus Rápidos, Baguetes, Sandes e Tostas, Croissants, Pastelaria, Sobremesas — 1:1 com o CantinhoMenuSeeder. Textos legais (IVA, alergénios, Livro de Reclamações) em .tbd."
+ },
+ {
+  "file": "carta-a4-verso.html",
+  "title": "Carta A4 · verso",
+  "group": "Carta",
+  "w": 794,
+  "h": 1123,
+  "implemented": false,
+  "notes": "A4 210×297 mm; sangria 3 mm (216×303 mm). Take Away ao quilo, Menus Take Away, Cafetaria, Águas e Sumos, Cervejas, Vinhos, Aperitivos e Espirituosas — 1:1 com o seeder."
+ },
+ {
+  "file": "carta-a3.html",
+  "title": "Cartaz de parede A3",
+  "group": "Carta",
+  "w": 1123,
+  "h": 1587,
+  "implemented": false,
+  "notes": "A3 297×420 mm; sangria 3 mm (303×426 mm); margem 15 mm. Leitura a 2–3 m: Menu Grelhados, Menus Rápidos, lembrete dos pratos do dia (não impressos porque mudam) e take away."
+ },
+ {
+  "file": "carta-takeaway.html",
+  "title": "Carta take away",
+  "group": "Carta",
+  "w": 397,
+  "h": 794,
+  "implemented": false,
+  "notes": "105×210 mm (1/3 de A4; o DL estrito é 99×210 mm = 374×794 px); sangria 3 mm (111×216 mm). Menus Take Away + ao quilo, telefone no topo. Corpo a 10 px ≈ 7,5 pt: mínimo legível."
+ },
+ {
+  "file": "mini-carta-mesa.html",
+  "title": "Mini-carta de mesa",
+  "group": "Mesa",
+  "w": 559,
+  "h": 794,
+  "implemented": false,
+  "notes": "A5 148×210 mm, plastificada; sangria 3 mm (154×216 mm). Pratos principais + QR ilustrativo para a carta completa no site (endereço em .tbd)."
+ },
+ {
+  "file": "folha-pratos-dia.html",
+  "title": "Folha de pratos do dia",
+  "group": "Diário",
+  "w": 794,
+  "h": 1123,
+  "implemented": false,
+  "notes": "A4 210×297 mm, impressora de escritório: sem sangria, margem 12 mm, fundo branco e pouca tinta. Para preencher à mão (linhas de 17 mm) ou imprimir já preenchida pelo sistema (variante não desenhada)."
+ },
+ {
+  "file": "qr-mesa.html",
+  "title": "QR de mesa (tent card)",
+  "group": "Mesa",
+  "w": 378,
+  "h": 756,
+  "implemented": false,
+  "notes": "Tent card de duas faces 100×100 mm, impresso planificado 100×200 mm e dobrado (face de cima rodada 180°); sangria 3 mm (106×206 mm). Face A: carta. Face B: adesão ao Cartão Cantinho. QR ilustrativos com explicação legível (§54)."
+ },
+ {
+  "file": "qr-fidelizacao.html",
+  "title": "QR do Cartão Cantinho",
+  "group": "Balcão",
+  "w": 397,
+  "h": 559,
+  "implemented": false,
+  "notes": "A6 105×148 mm, expositor de balcão; sangria 3 mm (111×154 mm). QR só de ADESÃO; as visitas marcam-se com o QR rotativo da app (§14, §43). Recompensa e n.º de visitas (exemplo 10) em .tbd."
+ },
+ {
+  "file": "autocolante-saco.html",
+  "title": "Autocolante do saco",
+  "group": "Take away",
+  "w": 302,
+  "h": 302,
+  "implemented": false,
+  "notes": "Redondo Ø 80 mm, corte circular (linha tracejada); sangria 3 mm (Ø 86 mm). Texto circular a ≥ 6 mm do corte."
+ },
+ {
+  "file": "horario-porta.html",
+  "title": "Horário da porta",
+  "group": "Fachada",
+  "w": 794,
+  "h": 1123,
+  "implemented": false,
+  "notes": "Área A4 210×297 mm em vinil de recorte branco, uma cor, aplicado por fora no vidro (sem sangria: recorte). O fundo escuro só simula o vidro. Pagamentos e Livro de Reclamações em .tbd."
+ },
+ {
+  "file": "rodape-recibo.html",
+  "title": "Rodapé do talão",
+  "group": "Balcão",
+  "w": 302,
+  "h": 640,
+  "implemented": false,
+  "notes": "Papel térmico 80 mm (área útil ≈ 72 mm), só preto 1 bit, ~42 colunas; altura variável (aqui 640 px). Conteúdo a configurar no software de faturação certificado, não nesta plataforma. NIF e textos legais em .tbd."
+ },
+ {
+  "file": "sinal-exterior.html",
+  "title": "Sinal exterior",
+  "group": "Fachada",
+  "w": 1280,
+  "h": 800,
+  "implemented": false,
+  "notes": "Prancha de conceito. Sinal 3:1 (ex.: 180×60 ou 240×80 cm, por definir) + versão monocromática. Material, iluminação e licença municipal por decidir. Não é arte final."
+ },
+ {
+  "file": "farda.html",
+  "title": "Farda",
+  "group": "Opcional",
+  "w": 1280,
+  "h": 800,
+  "implemented": false,
+  "notes": "Prancha de conceito opcional (§54): avental de peitilho e t-shirt frente/costas. Silhuetas esquemáticas; bordado/serigrafia a uma cor. Não é arte final."
+ }
+]

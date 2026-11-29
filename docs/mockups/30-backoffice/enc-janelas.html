@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Encomendas · Janelas de serviço — capacidade</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);margin-top:6px}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:14px;word-break:break-all}
+.kv{display:flex;justify-content:space-between;gap:12px;min-height:44px;align-items:center;font-size:15px}
+.kv>span:first-child{color:var(--ink-2)}
+.kv>b{font-weight:600;text-align:right}
+.list.card{padding-block:4px}
+
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.slot{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;justify-content:center;border-radius:var(--r-md);background:var(--paper);font:600 14px var(--f-body)}
+.slot small{font:400 12px var(--f-body);color:var(--ink-2)}
+.slot.full{background:color-mix(in srgb,var(--danger) 10%,var(--surface));color:var(--danger)}
+.slot.full small{color:var(--danger)}</style></head>
+<body><span class="tag-ni">Não implementado</span>
+<div class="app">
+<header class="appbar"><a class="back" href="#" aria-label="Voltar">‹</a><h1>Janelas</h1><span class="av" aria-label="Operadora AM">AM</span></header>
+<main>
+  <section class="card stack" style="--gap:14px">
+    <div class="between"><b>Aceitar encomendas online</b><span class="switch on" role="switch" aria-checked="true"></span></div>
+    <div class="list">
+      <div class="kv"><span>Almoço</span><b><span class="tbd">12:00 – 14:30</span></b></div>
+      <div class="kv"><span>Jantar</span><b><span class="tbd">19:00 – 21:30</span></b></div>
+      <div class="kv"><span>Por intervalo de <span class="tbd">15 min</span></span><b><span class="tbd">até 4</span> encomendas</b></div>
+    </div>
+    <a class="btn ghost block" href="#">Alterar horários</a>
+  </section>
+  <h2 class="sec">Hoje · almoço</h2>
+  <section class="card">
+    <div class="slots">
+      <span class="slot">12:00<small>1/4</small></span><span class="slot full">12:15<small>Cheio</small></span><span class="slot">12:30<small>3/4</small></span><span class="slot">12:45<small>0/4</small></span>
+      <span class="slot">13:00<small>2/4</small></span><span class="slot">13:15<small>0/4</small></span><span class="slot">13:30<small>0/4</small></span><span class="slot">13:45<small>0/4</small></span>
+    </div>
+  </section>
+  <h2 class="sec">Esgotados hoje</h2>
+  <section class="card list" style="--pad:4px 18px">
+    <div class="li"><span class="grow">Frango no churrasco</span><span class="pill bad">Esgotado</span></div>
+    <div class="li"><span class="grow">Picanha</span><span class="pill ok">Disponível</span></div>
+    <div class="li"><span class="grow">Secretos de porco</span><span class="pill ok">Disponível</span></div>
+  </section>
+  <button class="btn danger block" type="button">Pausar encomendas agora</button>
+</main></div></body></html>

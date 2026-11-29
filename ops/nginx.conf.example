@@ -1,10 +1,104 @@
+# Reference Nginx vhost for O Cantinho da Mariana (nginx >= 1.25.1 for `http2 on;`).
+# Replace example.invalid, certificate paths and the PHP-FPM socket before use.
+# The two limit_req_zone lines belong in the http {} context (e.g. /etc/nginx/conf.d/cantinho-limits.conf).
+#
+# limit_req_zone $binary_remote_addr zone=cantinho_login:10m rate=10r/m;
+# limit_req_zone $binary_remote_addr zone=cantinho_signage:10m rate=120r/m;
+
 server {
- listen 443 ssl http2; server_name example.invalid;
- root /var/www/cantinho/public; index index.php;
- add_header X-Content-Type-Options nosniff always;
- add_header Referrer-Policy strict-origin-when-cross-origin always;
- add_header X-Frame-Options SAMEORIGIN always;
- location / { try_files $uri $uri/ /index.php?$query_string; }
- location ~ \.php$ { include fastcgi_params; fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name; fastcgi_pass unix:/run/php/php8.3-fpm.sock; }
- location ~ /\.(?!well-known).* { deny all; }
+    listen 80;
+    listen [::]:80;
+    server_name example.invalid;
+    server_tokens off;
+    location /.well-known/acme-challenge/ { root /var/www/letsencrypt; }
+    location / { return 301 https://$host$request_uri; }
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name example.invalid;
+    server_tokens off;
+
+    ssl_certificate     /etc/letsencrypt/live/example.invalid/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/example.invalid/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_prefer_server_ciphers off;
+    ssl_session_cache shared:cantinho_ssl:10m;
+    ssl_session_timeout 1d;
+
+    root /var/www/cantinho/public;
+    index index.php;
+    charset utf-8;
+
+    # Photo uploads are validated at 12 MB by the application.
+    client_max_body_size 13m;
+
+    gzip on;
+    gzip_vary on;
+    gzip_min_length 1024;
+    gzip_types text/css application/javascript application/json image/svg+xml application/manifest+json text/plain;
+
+    # The application (SecurityHeaders middleware) sets HSTS, CSP and Permissions-Policy;
+    # these are repeated here so static files are covered too.
+    add_header X-Content-Type-Options nosniff always;
+    add_header Referrer-Policy strict-origin-when-cross-origin always;
+    add_header X-Frame-Options SAMEORIGIN always;
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+
+    location / {
+        try_files $uri $uri/ /index.php?$query_string;
+    }
+
+    location = /entrar {
+        limit_req zone=cantinho_login burst=5 nodelay;
+        limit_req_status 429;
+        try_files $uri /index.php?$query_string;
+    }
+
+    location ^~ /api/signage/ {
+        limit_req zone=cantinho_signage burst=60 nodelay;
+        limit_req_status 429;
+        try_files $uri /index.php?$query_string;
+    }
+
+    # Versionless static assets: short cache with revalidation; fonts and images longer.
+    location ~* \.(?:css|js|webmanifest)$ {
+        try_files $uri =404;
+        add_header Cache-Control "public, max-age=3600, must-revalidate" always;
+        add_header X-Content-Type-Options nosniff always;
+        access_log off;
+    }
+    location ~* \.(?:png|jpe?g|webp|svg|ico|woff2?|ttf|otf)$ {
+        try_files $uri =404;
+        add_header Cache-Control "public, max-age=604800" always;
+        add_header X-Content-Type-Options nosniff always;
+        access_log off;
+    }
+
+    # The service worker must always be revalidated so updates reach clients.
+    location = /service-worker.js {
+        try_files $uri =404;
+        add_header Cache-Control "no-cache" always;
+    }
+
+    # Only the front controller is ever executed.
+    location = /index.php {
+        internal;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
+        fastcgi_param DOCUMENT_ROOT $realpath_root;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+        fastcgi_hide_header X-Powered-By;
+    }
+    location ~ \.php$ { return 404; }
+
+    # Never serve uploaded files as anything executable; storage symlink is images only.
+    location ^~ /storage/ {
+        location ~* \.(?:php|phtml|html?|svg|js)$ { return 404; }
+        try_files $uri =404;
+    }
+
+    location ~ /\.(?!well-known).* { deny all; }
 }

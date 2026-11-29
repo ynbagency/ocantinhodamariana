@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Impressos · Carta A4 — frente</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<link rel="stylesheet" href="print.css">
+<script src="../shared/frame.js"></script>
+<script src="print.js"></script>
+<style>
+/* Carta geral A4 (210×297 mm), frente. Conteúdo 1:1 com o CantinhoMenuSeeder, pela ordem da carta impressa:
+   Menu Grelhados, Menus Rápidos, Baguetes, Sandes e Tostas, Croissants, Pastelaria, Sobremesas. Margem 10 mm (38 px). */
+html,body{width:794px;height:1123px}
+.page{padding:38px 38px 30px;display:flex;flex-direction:column}
+.mast{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding-bottom:18px;border-bottom:2px solid var(--brand)}
+.mast .logo{width:128px}
+.mast .claim{font:400 30px/1.02 var(--f-display);max-width:15ch;margin-top:10px}
+.mast .claim em{font-style:normal;color:var(--brand)}
+.mast .facts{text-align:right;font:400 12px/1.5 var(--f-body);color:var(--ink-2)}
+.mast .facts b{display:block;font:600 22px/1.1 var(--f-body);color:var(--brand);font-variant-numeric:tabular-nums;margin-bottom:4px}
+.cols{display:grid;grid-template-columns:1.08fr 1fr;gap:34px;margin-top:22px;flex:1}
+.grill{background:var(--paper);border-radius:16px;padding:18px 20px 16px;margin:0 -4px}
+.grill .ph{height:108px;margin:-2px 0 12px}
+.cols .menu.r{font-size:12px}
+.cols .cat+.cat{margin-top:1.2em}
+.foot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;border-top:1px solid var(--rule);padding-top:10px;margin-top:14px}
+</style></head>
+<body>
+<div class="page">
+  <header class="mast">
+    <div><img class="logo" src="../assets/logo-ink.png" alt="O Cantinho da Mariana"><p class="claim">Uma casa daqui. <em>Com sabores que vieram de longe.</em></p></div>
+    <div class="facts"><b>964 776 766</b>Av. Visconde de Alverca, n.º 46<br>3150-120 Condeixa-a-Nova<br>Todos os dias, das 8h às 22h</div>
+  </header>
+
+  <div class="cols">
+    <div class="menu">
+      <section class="cat grill">
+        <div class="ph" data-label="Fotografia · grelha"></div>
+        <h2><i class="ico" style="--i:url(../assets/grelhados.svg)"></i>Menu Grelhados</h2>
+        <div class="it lg"><span class="n">Frango churrasco</span><span class="p">10,50 €</span></div>
+        <div class="it lg"><span class="n">Grelhada mista</span><span class="p">12,50 €</span></div>
+        <div class="it lg"><span class="n">Picanha</span><span class="p">14,50 €</span></div>
+        <div class="it lg"><span class="n">Secretos de porco</span><span class="p">13,50 €</span></div>
+        <div class="it lg"><span class="n">Entrecosto</span><span class="p">12,50 €</span></div>
+        <div class="it lg"><span class="n">Costeleta com ovo</span><span class="p">11,50 €</span></div>
+        <div class="it lg"><span class="n">Entremeada</span><span class="p">10,50 €</span></div>
+        <div class="it lg"><span class="n">Alheira com ovo</span><span class="p">10,50 €</span></div>
+        <div class="it lg"><span class="n">Hambúrguer com ovo</span><span class="p">10,50 €</span></div>
+        <div class="it lg"><span class="n">Salsichas (2 unid.) com ovo</span><span class="p">10,50 €</span></div>
+        <div class="it lg"><span class="n">Dourada</span><span class="p">12,50 €</span></div>
+        <div class="it lg"><span class="n">Robalo</span><span class="p">12,50 €</span></div>
+        <p class="note">Os menus incluem: 3 acompanhamentos à escolha, pão, azeitonas, sopa, bebida (água, refrigerante, copo de vinho* ou fino) e café. *O vinho Vivere não está incluído no menu.</p>
+      </section>
+      <section class="cat">
+        <h2><i class="ico" style="--i:url(../assets/rapidos.svg)"></i>Menus Rápidos</h2>
+        <div class="it lg"><span class="n">Sanduíche</span><span class="p">7,00 €</span></div>
+        <div class="it lg"><span class="n">Fatia de pizza</span><span class="p">6,50 €</span></div>
+        <div class="it lg"><span class="n">Salgados (2 unid.)</span><span class="p">6,00 €</span></div>
+        <p class="note">Todos os menus rápidos incluem: sopa, bebida (água, refrigerante, copo de vinho ou fino) e café.</p>
+      </section>
+    </div>
+
+    <div class="menu r">
+      <section class="cat">
+        <h2>Baguetes</h2>
+        <div class="it"><span>Baguete de frango</span><span class="p">3,90 €</span></div>
+        <div class="it"><span>Baguete de atum</span><span class="p">3,90 €</span></div>
+        <div class="it"><span>Baguete de delícias do mar</span><span class="p">3,90 €</span></div>
+      </section>
+      <section class="cat">
+        <h2>Sandes e Tostas</h2>
+        <div class="it"><span>Bifana no pão</span><span class="p">3,50 €</span></div>
+        <div class="it"><span>Sandes de panado</span><span class="p">3,50 €</span></div>
+        <div class="it"><span>Sandes de omelete</span><span class="p">3,50 €</span></div>
+        <div class="it"><span>Tosta mista</span><span class="p">2,90 €</span></div>
+        <div class="it"><span>Sandes mista</span><span class="p">2,20 €</span></div>
+        <div class="it"><span>Sandes de fiambre</span><span class="p">1,80 €</span></div>
+        <div class="it"><span>Sandes de queijo</span><span class="p">1,70 €</span></div>
+      </section>
+      <section class="cat">
+        <h2>Croissants</h2>
+        <div class="it"><span>Croissant misto</span><span class="p">2,20 €</span></div>
+        <div class="it"><span>Croissant com queijo</span><span class="p">1,70 €</span></div>
+        <div class="it"><span>Croissant com fiambre</span><span class="p">1,70 €</span></div>
+        <div class="it"><span>Croissant com manteiga</span><span class="p">1,50 €</span></div>
+        <div class="it"><span>Croissant simples</span><span class="p">1,30 €</span></div>
+      </section>
+      <section class="cat">
+        <h2><i class="ico" style="--i:url(../assets/pastelaria.svg)"></i>Pastelaria</h2>
+        <div class="it"><span>Torrada</span><span class="p">1,60 €</span></div>
+        <div class="it"><span>Meia torrada</span><span class="p">0,90 €</span></div>
+        <div class="it"><span>Pão com manteiga</span><span class="p">0,90 €</span></div>
+        <div class="it"><span>Pastelaria variada</span><span class="p">1,40 €</span></div>
+        <div class="it"><span>Salgados</span><span class="p">1,20 €</span></div>
+        <div class="it"><span>Folhados</span><span class="p">1,40 €</span></div>
+      </section>
+      <section class="cat">
+        <h2><i class="ico" style="--i:url(../assets/sobremesas.svg)"></i>Sobremesas</h2>
+        <div class="it"><span>Mousse de chocolate</span><span class="p">2,50 €</span></div>
+        <div class="it"><span>Natas do céu</span><span class="p">2,50 €</span></div>
+        <div class="it"><span>Salada de frutas</span><span class="p">1,95 €</span></div>
+        <div class="it"><span>Gelatina</span><span class="p">1,95 €</span></div>
+      </section>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <p class="legal"><span class="tbd">[Preços com IVA incluído à taxa em vigor · Informação sobre alergénios: peça ao nosso pessoal · Livro de Reclamações disponível — textos legais por aprovar]</span></p>
+    <span class="eb">Bebidas e take away no verso →</span>
+  </footer>
+  <div class="safe"></div>
+</div>
+<span class="tag-ni">Não implementado</span>
+</body></html>

@@ -1,0 +1,7 @@
+[Unit]
+Description=O Cantinho da Mariana agent health check
+After=cantinho-agent.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/cantinho/device/scripts/healthcheck.sh

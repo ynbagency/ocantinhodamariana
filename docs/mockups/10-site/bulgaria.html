@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Site · Bulgária à Mesa</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>
+.skip{position:absolute;left:-999px;top:0}.skip:focus{left:8px;z-index:50;background:var(--surface);padding:10px}
+.top .brand-link{display:flex;align-items:center;min-height:44px}
+.top .right{display:flex;align-items:center;gap:8px}
+.top nav a{display:inline-flex;align-items:center;min-height:44px}
+.ni{display:inline-block;vertical-align:middle;font:600 11px/1 var(--f-body);letter-spacing:.06em;text-transform:uppercase;background:#1d1d1d;color:#fff;padding:5px 8px;border-radius:4px}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.page-head{padding-block:40px 8px}
+.page-head .h1{margin-top:12px}
+.page-head .lead{margin-top:14px}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;font-size:14px;color:var(--ink-2)}
+.crumbs a{color:inherit;min-height:44px;display:inline-flex;align-items:center}
+.sec-title{font:400 clamp(30px,4vw,40px)/1.02 var(--f-display);margin-bottom:20px}
+.dish .n a{color:inherit;text-decoration:none;border-bottom:1px solid var(--rule)}
+.dish .p small{font-weight:400;color:var(--ink-2)}
+.cathead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.cathead .ico,.cathead .noico{font-size:36px;color:var(--warm)}
+.noico{display:inline-block;width:1em;height:1em;border:2px dashed var(--rule);border-radius:50%;flex:none}
+.catnote{font-size:14px;color:var(--ink-2);margin-top:12px}
+footer.site{margin-top:24px;background:var(--surface)}
+footer.site .cols{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:28px}
+footer.site h2{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:10px}
+footer.site nav{display:flex;flex-direction:column}
+footer.site nav a,footer.site .tel{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+footer.site .logo{height:56px;margin-bottom:12px}
+footer.site .legal{margin-top:20px;padding-top:16px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:4px 18px}
+@media (max-width:760px){footer.site .cols{grid-template-columns:1fr 1fr;gap:20px}footer.site .cols>:first-child{grid-column:1/-1}.page-head{padding-block:28px 4px}}
+
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.feat .ph{aspect-ratio:4/3;border-radius:var(--r-md)}
+.filt{margin-block:32px 18px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.filt button{flex:none;min-height:44px}
+.story-c{display:flex;flex-direction:column;gap:10px;align-items:flex-start;--pad:16px}
+.story-c .ph{width:100%;aspect-ratio:16/10;border-radius:var(--r-md)}
+@media (max-width:760px){.feat{grid-template-columns:1fr;gap:18px;--pad:16px}}
+</style></head>
+<body>
+<span class="tag-ni">Não implementado</span>
+<a class="skip" href="#conteudo">Saltar para o conteúdo</a><header class="top"><div class="wrap"><a class="brand-link" href="home.html"><img class="logo" src="../assets/logo-ink.png" alt="O Cantinho da Mariana"></a><nav aria-label="Principal"><a href="hoje-publicado.html">Hoje</a><a href="menu.html">Menu</a><a href="o-cantinho.html">O Cantinho</a><a href="bulgaria.html" aria-current="page">Bulgária à Mesa</a><a href="takeaway.html">Takeaway</a><a href="contactos-aberto.html">Contactos</a></nav><div class="right"><a class="btn primary sm" href="tel:964776766">Ligar</a><button class="menu-btn" type="button" aria-label="Abrir menu">Menu</button></div></div></header>
+<main id="conteudo">
+<section class="page-head"><div class="wrap">
+ <p class="eyebrow brand">Bulgária à Mesa</p>
+ <h1 class="h1">Sabores que vieram de longe</h1>
+ <p class="lead"><span class="tbd">[Introdução: porque é que há Bulgária n’O Cantinho — por aprovar]</span></p>
+</div></section>
+<section class="s" style="padding-top:24px"><div class="wrap">
+ <article class="card feat">
+  <div class="ph" data-label="Fotografia · Banitsa"></div>
+  <div class="stack">
+   <span class="pill">Comida</span>
+   <h2 class="h2">Banitsa</h2>
+   <p class="muted"><span class="tbd">[O que é a banitsa e como se come — por aprovar]</span></p>
+   <p class="small muted">Quando há na casa: <span class="tbd">[por confirmar]</span></p>
+   <p class="small muted">Fonte e direitos da fotografia: <span class="tbd">[por confirmar]</span></p>
+  </div>
+ </article>
+ <div class="seg filt" role="group" aria-label="Filtrar por tema"><button aria-pressed="true">Tudo</button><button aria-pressed="false">Comida</button><button aria-pressed="false">Cultura</button><button aria-pressed="false">Tradição</button><button aria-pressed="false">Lugar</button><button aria-pressed="false">Curiosidade</button></div>
+ <div class="grid3"><article class="card story-c"><div class="ph" data-label="Fotografia · tradição"></div><span class="pill neutral">Tradição</span><h3 class="h3"><span class="tbd">[Título]</span></h3><p class="small muted"><span class="tbd">[Texto curto — por aprovar]</span></p></article><article class="card story-c"><div class="ph" data-label="Fotografia · lugar"></div><span class="pill neutral">Lugar</span><h3 class="h3"><span class="tbd">[Título]</span></h3><p class="small muted"><span class="tbd">[Texto curto — por aprovar]</span></p></article><article class="card story-c"><div class="ph" data-label="Fotografia · curiosidade"></div><span class="pill neutral">Curiosidade</span><h3 class="h3"><span class="tbd">[Título]</span></h3><p class="small muted"><span class="tbd">[Texto curto — por aprovar]</span></p></article></div>
+</div></section>
+</main>
+<footer class="site"><div class="wrap">
+ <div class="cols">
+  <div><img class="logo" src="../assets/logo-ink.png" alt="O Cantinho da Mariana"><p>Uma casa daqui. Com sabores que vieram de longe.</p><p style="margin-top:8px">Todos os dias, das 8h às 22h</p></div>
+  <div><h2>Onde estamos</h2><p>Av. Visconde de Alverca, n.º 46<br>3150-120 Condeixa-a-Nova</p><a class="tel" href="https://maps.app.goo.gl/w7DEL4kWeKnVX6d7A" rel="noopener">Ver no mapa →</a><a class="tel num" href="tel:964776766">964 776 766</a></div>
+  <nav aria-label="Rodapé"><h2>Páginas</h2><a href="hoje-publicado.html">Hoje</a><a href="menu.html">Menu</a><a href="o-cantinho.html">O Cantinho</a><a href="bulgaria.html">Bulgária à Mesa</a><a href="takeaway.html">Takeaway</a><a href="contactos-aberto.html">Contactos</a></nav>
+  <nav aria-label="Informação legal"><h2>Informação</h2><a href="fidelizacao.html">Cartão Cantinho</a><a href="privacidade.html">Política de privacidade</a><a href="termos.html">Termos e condições</a><a href="cookies.html">Cookies</a><a href="https://www.livroreclamacoes.pt/" rel="noopener" target="_blank">Livro de Reclamações</a></nav>
+ </div>
+ <p class="legal"><span>© O Cantinho da Mariana</span><span>NIF <span class="tbd">[por confirmar]</span></span><span>Preços com IVA incluído</span><span>Redes sociais <span class="tbd">[por confirmar]</span></span></p>
+</div></footer>
+</body></html>

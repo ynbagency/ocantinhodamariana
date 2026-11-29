@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Site · Home</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<script src="../shared/frame.js"></script>
+<style>
+.wrap{max-width:1180px;margin-inline:auto;padding-inline:clamp(16px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;font:600 16px/1 var(--f-body);text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn .ico{font-size:20px}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.brand{background:var(--brand);color:var(--on-brand)}
+.btn.ghost{border-color:currentColor;color:inherit;background:transparent}
+header.top{position:sticky;top:0;z-index:10}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.top .logo{height:44px}
+.top nav{display:flex;gap:26px;font:600 15px/1 var(--f-body)}
+.top nav a{color:inherit;text-decoration:none}
+.top nav a[aria-current]{color:var(--brand)}
+.menu-btn{display:none;width:44px;height:44px;border:0;background:transparent;color:inherit;font:600 14px var(--f-body)}
+.hero h1{text-wrap:balance}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.today-card .dishes{display:grid;gap:14px}
+.today-card .d{display:flex;align-items:baseline;gap:12px;font:600 22px/1.2 var(--f-body)}
+.today-card .d small{font:400 14px var(--f-body);color:var(--ink-2)}
+.tabs{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+.tab{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:96px;padding:14px 10px;font:600 13px/1.15 var(--f-body);text-align:center;border:1px solid var(--rule);background:var(--surface);color:var(--ink)}
+.tab .ico{font-size:34px;color:var(--warm)}
+.tab[aria-selected="true"]{border-color:var(--brand);color:var(--brand)}
+.tab[aria-selected="true"] .ico{color:var(--brand)}
+.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:22px}
+.item{display:flex;gap:12px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--rule);font-size:17px}
+.item span:first-child{flex:1}
+.item .p{font-weight:600;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--ink-2);margin-top:14px;max-width:70ch}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.info h3{font:600 13px/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin-bottom:10px}
+.info p{font-size:18px}
+.open{display:inline-flex;align-items:center;gap:8px;font:600 14px var(--f-body);color:var(--accent)}
+.open::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+footer{font-size:14px}
+.link{font-weight:600;color:var(--brand);text-decoration:none}
+section{padding-block:64px}
+@media (max-width:760px){
+ .top nav{display:none}.menu-btn{display:block}
+ .items{grid-template-columns:1fr}
+ .info{grid-template-columns:1fr}
+ section{padding-block:44px}
+}
+
+/* ───── A · Casa ───── */
+[data-dir="a"] body{background:var(--paper)}
+[data-dir="a"] .top{background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+[data-dir="a"] .btn{border-radius:var(--r-pill)}
+[data-dir="a"] .hero{padding-block:56px 64px}
+[data-dir="a"] .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+[data-dir="a"] .hero h1{font:400 clamp(44px,6vw,84px)/1 var(--f-display);color:var(--ink)}
+[data-dir="a"] .hero h1 em{font-style:normal;color:var(--brand)}
+[data-dir="a"] .hero p{font-size:19px;color:var(--ink-2);margin:20px 0 28px;max-width:40ch}
+[data-dir="a"] .hero .ph{aspect-ratio:4/5;border-radius:var(--r-lg)}
+[data-dir="a"] .today-card{background:var(--surface);border-radius:var(--r-lg);padding:36px;display:grid;grid-template-columns:1fr auto;gap:36px;box-shadow:0 1px 0 var(--rule)}
+[data-dir="a"] .today-card h2{font:400 44px/1 var(--f-display);color:var(--brand)}
+[data-dir="a"] .today-card .date{color:var(--ink-2);margin:6px 0 22px}
+[data-dir="a"] .today-card .d::after{content:"";flex:1;border-bottom:2px dotted var(--rule);order:1;transform:translateY(-6px)}
+[data-dir="a"] .today-card .d small{order:2}
+[data-dir="a"] .pricebox{border-left:1px solid var(--rule);padding-left:36px;display:flex;flex-direction:column;gap:14px;justify-content:center;min-width:240px}
+[data-dir="a"] .pricebox b{font:600 52px/1 var(--f-body);color:var(--brand);font-variant-numeric:tabular-nums}
+[data-dir="a"] h2.sec{font:400 40px/1 var(--f-display);margin-bottom:24px}
+[data-dir="a"] .tab{border-radius:var(--r-md)}
+[data-dir="a"] .story{background:var(--surface)}
+[data-dir="a"] .story .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+[data-dir="a"] .story .ph{aspect-ratio:1;border-radius:var(--r-lg)}
+[data-dir="a"] .story h2{font:400 48px/1.02 var(--f-display);margin-bottom:18px}
+[data-dir="a"] .story p{font-size:18px;color:var(--ink-2);max-width:46ch}
+[data-dir="a"] .loyal{background:var(--brand);color:var(--on-brand);border-radius:var(--r-lg);padding:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+[data-dir="a"] .loyal h2{font:400 36px/1.05 var(--f-display)}
+[data-dir="a"] footer{border-top:1px solid var(--rule);padding-block:32px;color:var(--ink-2)}
+@media (max-width:760px){[data-dir="a"] .hero .wrap,[data-dir="a"] .story .wrap{grid-template-columns:1fr}[data-dir="a"] .hero .ph{aspect-ratio:4/3;order:-1}[data-dir="a"] .today-card{grid-template-columns:1fr;padding:24px}[data-dir="a"] .pricebox{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:20px;min-width:0}}
+
+/* ───── B · Contemporânea ───── */
+[data-dir="b"] body{background:var(--surface)}
+[data-dir="b"] .top{background:var(--surface);border-bottom:2px solid var(--ink)}
+[data-dir="b"] .top nav a{text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+[data-dir="b"] .hero{padding:0;position:relative}
+[data-dir="b"] .hero .ph{height:min(72vh,620px)}
+[data-dir="b"] .hero .wrap{position:relative;margin-top:-180px;z-index:2}
+[data-dir="b"] .hero-box{background:var(--brand);color:var(--on-brand);padding:40px;max-width:720px}
+[data-dir="b"] .hero h1{font:600 clamp(38px,5.4vw,72px)/.98 var(--f-body);letter-spacing:-.03em}
+[data-dir="b"] .hero h1 em{font-style:normal;font-family:var(--f-display);font-weight:400;letter-spacing:0}
+[data-dir="b"] .hero p{font-size:18px;color:var(--on-brand-2);margin:16px 0 26px;max-width:44ch}
+[data-dir="b"] .hero .btn.primary{background:var(--on-brand);color:var(--brand)}
+[data-dir="b"] .hero .btn.ghost{color:var(--on-brand)}
+[data-dir="b"] .today-sec{padding-top:56px}
+[data-dir="b"] .today-card{display:grid;grid-template-columns:1fr 300px;border:2px solid var(--ink)}
+[data-dir="b"] .today-card>div:first-child{padding:32px}
+[data-dir="b"] .today-card h2{font:600 15px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--brand)}
+[data-dir="b"] .today-card .date{font:600 34px/1.1 var(--f-body);letter-spacing:-.02em;margin:10px 0 24px}
+[data-dir="b"] .today-card .d{border-top:1px solid var(--rule);padding-top:14px}
+[data-dir="b"] .today-card .d small{margin-left:auto}
+[data-dir="b"] .pricebox{background:var(--ink);color:#fff;padding:32px;display:flex;flex-direction:column;gap:14px;justify-content:flex-end}
+[data-dir="b"] .pricebox b{font:600 72px/1 var(--f-body);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+[data-dir="b"] .pricebox .btn.primary{background:var(--accent)}
+[data-dir="b"] h2.sec{font:600 40px/1 var(--f-body);letter-spacing:-.03em;margin-bottom:24px}
+[data-dir="b"] .tab{border-width:2px}
+[data-dir="b"] .tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+[data-dir="b"] .tab[aria-selected="true"] .ico{color:var(--on-brand)}
+[data-dir="b"] .story{background:var(--ink);color:#fff}
+[data-dir="b"] .story .wrap{display:grid;grid-template-columns:1fr 1fr;gap:0}
+[data-dir="b"] .story .ph{min-height:420px}
+[data-dir="b"] .story .t{padding:48px;display:flex;flex-direction:column;justify-content:center;gap:16px;background:var(--brand-ink)}
+[data-dir="b"] .story h2{font:400 52px/1 var(--f-display)}
+[data-dir="b"] .story p{font-size:18px;opacity:.85}
+[data-dir="b"] .story .link{color:#fff}
+[data-dir="b"] .hero .open{color:#fff}
+[data-dir="b"] .pricebox .note{color:#cfc6c1}
+[data-dir="b"] .loyal{border:2px solid var(--ink);padding:36px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+[data-dir="b"] .loyal h2{font:600 30px/1.1 var(--f-body);letter-spacing:-.02em}
+[data-dir="b"] footer{background:var(--ink);color:#d8d0cb;padding-block:32px}
+@media (max-width:760px){[data-dir="b"] .hero .ph{height:300px}[data-dir="b"] .hero .wrap{margin-top:-60px}[data-dir="b"] .hero-box{padding:24px}[data-dir="b"] .today-card,[data-dir="b"] .story .wrap{grid-template-columns:1fr}[data-dir="b"] .story .ph{min-height:240px}[data-dir="b"] .story .t{padding:28px}}
+
+/* ───── C · Raízes ───── */
+[data-dir="c"] body{background:var(--paper)}
+[data-dir="c"] .top{background:var(--brand-ink);color:var(--on-brand)}
+[data-dir="c"] .top nav a[aria-current]{color:var(--on-brand);border-bottom:2px solid var(--warm);padding-bottom:4px}
+[data-dir="c"] .btn{border-radius:var(--r-pill)}
+[data-dir="c"] .hero{background:var(--brand-ink);color:var(--on-brand);position:relative;overflow:hidden;padding-block:56px 0}
+[data-dir="c"] .hero::before{content:"";position:absolute;inset:0;background:url(../assets/icon-pattern-white.svg) 0 0/480px auto;opacity:.07}
+[data-dir="c"] .hero .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end}
+[data-dir="c"] .hero .t{padding-bottom:64px}
+[data-dir="c"] .hero .script{font:400 56px/1 var(--f-script);color:var(--warm)}
+[data-dir="c"] .hero h1{font:400 clamp(40px,5.6vw,76px)/1.02 var(--f-display);margin-top:6px}
+[data-dir="c"] .hero h1 em{font-style:normal;color:var(--on-brand-2)}
+[data-dir="c"] .hero p{font-size:18px;color:var(--on-brand-2);margin:18px 0 28px;max-width:40ch}
+[data-dir="c"] .hero .btn.ghost{color:var(--on-brand)}
+[data-dir="c"] .hero .open{color:#9fd8b8}
+[data-dir="c"] .hero .ph{aspect-ratio:4/5;border-radius:999px 999px 0 0}
+[data-dir="c"] .today-card{position:relative;background:var(--surface);border-radius:var(--r-md);padding:40px;text-align:center;border:1px solid var(--rule);display:grid;gap:8px;max-width:760px;margin-inline:auto}
+[data-dir="c"] .today-card::before{content:"";position:absolute;left:50%;top:-12px;width:22px;height:22px;background:var(--accent);transform:translateX(-50%) rotate(45deg)}
+[data-dir="c"] .today-card h2{font:400 64px/1 var(--f-script);color:var(--brand)}
+[data-dir="c"] .today-card .date{color:var(--ink-2);letter-spacing:.1em;text-transform:uppercase;font-size:13px;font-weight:600;margin-bottom:16px}
+[data-dir="c"] .today-card .dishes{justify-items:center}
+[data-dir="c"] .today-card .d{font:400 28px/1.2 var(--f-display);flex-direction:column;align-items:center;gap:2px}
+[data-dir="c"] .pricebox{border-top:1px solid var(--rule);margin-top:20px;padding-top:20px;display:flex;flex-direction:column;align-items:center;gap:12px}
+[data-dir="c"] .pricebox b{font:600 44px/1 var(--f-body);color:var(--brand)}
+[data-dir="c"] h2.sec{font:400 44px/1 var(--f-display);margin-bottom:24px;text-align:center}
+[data-dir="c"] .tabs{justify-content:center}
+[data-dir="c"] .tab{border-radius:120px 120px var(--r-sm) var(--r-sm);padding-top:20px}
+[data-dir="c"] .story{background:var(--cream)}
+[data-dir="c"] .story .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+[data-dir="c"] .story .ph{aspect-ratio:3/4;border-radius:999px 999px var(--r-md) var(--r-md)}
+[data-dir="c"] .story h2{font:400 48px/1.02 var(--f-display);margin-bottom:16px}
+[data-dir="c"] .story p{font-size:18px;color:var(--ink-2)}
+[data-dir="c"] .loyal{background:var(--accent);color:#fff;border-radius:var(--r-lg);padding:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;position:relative;overflow:hidden}
+[data-dir="c"] .loyal h2{font:400 36px/1.05 var(--f-display)}
+[data-dir="c"] .loyal .btn.brand{background:#fff;color:var(--accent)}
+[data-dir="c"] footer{background:var(--brand-ink);color:var(--on-brand-2);padding-block:32px}
+@media (max-width:760px){[data-dir="c"] .hero .wrap,[data-dir="c"] .story .wrap{grid-template-columns:1fr}[data-dir="c"] .hero .t{padding-bottom:8px}[data-dir="c"] .hero .ph{aspect-ratio:1;max-width:320px;margin-inline:auto;width:100%}[data-dir="c"] .today-card{padding:28px 20px}}
+</style></head>
+<body>
+<header class="top"><div class="wrap">
+  <img class="logo" src="../assets/logo-ink.png" alt="O Cantinho da Mariana" data-ink>
+  <nav aria-label="Principal"><a href="#" aria-current="page">Hoje</a><a href="#">Menu</a><a href="#">O Cantinho</a><a href="#">Bulgária à Mesa</a><a href="#">Takeaway</a><a href="#">Contactos</a></nav>
+  <button class="menu-btn" type="button" aria-label="Abrir menu">Menu</button>
+</div></header>
+
+<section class="hero"><div class="ph" data-label="Fotografia · prato do dia" hidden></div><div class="wrap">
+  <div class="t hero-box">
+    <p class="script" hidden>bem-vindo</p>
+    <h1>Uma casa daqui. <em>Com sabores que vieram de longe.</em></h1>
+    <p>Grelhados em Condeixa-a-Nova, todos os dias das 8h às 22h. <span class="open">Aberto agora</span></p>
+    <div class="actions"><a class="btn primary" href="#hoje">Ver pratos de hoje</a><a class="btn ghost" href="#">Ligar 964 776 766</a></div>
+  </div>
+  <div class="ph" data-label="Fotografia · grelha / sala"></div>
+</div></section>
+
+<section class="today-sec" id="hoje"><div class="wrap"><div class="today-card">
+  <div>
+    <h2>Hoje na Mariana</h2>
+    <p class="date">Domingo, 29 de novembro</p>
+    <div class="dishes">
+      <div class="d">Sopa de legumes <small>sopa</small></div>
+      <div class="d">Bacalhau à Brás <small>prato</small></div>
+      <div class="d">Frango assado com batata <small>prato</small></div>
+    </div>
+  </div>
+  <div class="pricebox">
+    <span>Menu do dia</span><b>9,50 €</b>
+    <span class="note" style="margin:0">Inclui sopa, bebida e café</span>
+    <a class="btn primary" href="#">Ligar para encomendar</a>
+  </div>
+</div></div></section>
+
+<section><div class="wrap">
+  <h2 class="sec">A nossa carta</h2>
+  <div class="tabs" role="tablist" aria-label="Secções da carta">
+    <button class="tab" role="tab" aria-selected="true"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i>Grelhados</button>
+    <button class="tab" role="tab" aria-selected="false"><i class="ico" style="--i:url(../assets/rapidos.svg)"></i>Menus rápidos</button>
+    <button class="tab" role="tab" aria-selected="false"><i class="ico" style="--i:url(../assets/take_away.svg)"></i>Take Away</button>
+    <button class="tab" role="tab" aria-selected="false"><i class="ico" style="--i:url(../assets/pastelaria.svg)"></i>Pastelaria</button>
+    <button class="tab" role="tab" aria-selected="false"><i class="ico" style="--i:url(../assets/sobremesas.svg)"></i>Sobremesas</button>
+    <button class="tab" role="tab" aria-selected="false"><i class="ico" style="--i:url(../assets/cafetaria.svg)"></i>Cafetaria</button>
+    <button class="tab" role="tab" aria-selected="false"><i class="ico" style="--i:url(../assets/vinho.svg)"></i>Vinhos</button>
+  </div>
+  <div class="items">
+    <div class="item"><span>Frango churrasco</span><span class="p">10,50 €</span></div>
+    <div class="item"><span>Grelhada mista</span><span class="p">12,50 €</span></div>
+    <div class="item"><span>Picanha</span><span class="p">14,50 €</span></div>
+    <div class="item"><span>Secretos de porco</span><span class="p">13,50 €</span></div>
+    <div class="item"><span>Entrecosto</span><span class="p">12,50 €</span></div>
+    <div class="item"><span>Costeleta com ovo</span><span class="p">11,50 €</span></div>
+    <div class="item"><span>Dourada</span><span class="p">12,50 €</span></div>
+    <div class="item"><span>Robalo</span><span class="p">12,50 €</span></div>
+  </div>
+  <p class="note">Os menus incluem: 3 acompanhamentos à escolha, pão, azeitonas, sopa, bebida (água, refrigerante, copo de vinho ou fino) e café.</p>
+</div></section>
+
+<section class="story"><div class="wrap">
+  <div class="ph" data-label="Fotografia · Mariana / sala"></div>
+  <div class="t">
+    <h2>Comida boa. Conversas melhores.</h2>
+    <p><span class="tbd">[História da Mariana — texto por aprovar]</span></p>
+    <a class="link" href="#">Conhecer O Cantinho →</a>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="info">
+    <div><h3>Morada</h3><p>Av. Visconde de Alverca, n.º 46<br>3150-120 Condeixa-a-Nova</p></div>
+    <div><h3>Horário</h3><p>Todos os dias, das 8h às 22h</p></div>
+    <div><h3>Encomendas</h3><p class="num">964 776 766</p></div>
+  </div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="loyal">
+  <div><h2>Cartão Cantinho</h2><p style="margin-top:8px;opacity:.9">Junte visitas e ganhe <span class="tbd">[recompensa por definir]</span>.</p></div>
+  <a class="btn brand" href="#">Aderir no telemóvel</a>
+</div></div></section>
+
+<footer><div class="wrap">© O Cantinho da Mariana · Política de privacidade · Livro de Reclamações</div></footer>
+<script>
+// Logo branco quando o cabeçalho é escuro (direcção C)
+if(document.documentElement.dataset.dir==='c'){document.querySelector('[data-ink]').src='../assets/logo-white.png'}
+// Direcção B mostra a fotografia sangrada antes da caixa
+if(document.documentElement.dataset.dir==='b'){var h=document.querySelector('.hero');h.querySelector('.ph[hidden]').hidden=false;h.querySelector('.wrap>.ph').hidden=true}
+if(document.documentElement.dataset.dir==='c'){document.querySelector('.script').hidden=false}
+</script>
+</body></html>

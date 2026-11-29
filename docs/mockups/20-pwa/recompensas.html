@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-PT" data-dir="a"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PWA · Fidelização — recompensas</title>
+<link rel="stylesheet" href="../shared/tokens.css">
+<link rel="stylesheet" href="../shared/a.css">
+<script src="../shared/frame.js"></script>
+<style>.lcard{position:relative;padding:22px;display:flex;flex-direction:column;gap:16px;overflow:hidden;background:var(--brand);color:var(--on-brand);border-radius:var(--r-lg)}
+.lcard .top2{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.lcard .nm{font:600 18px/1.2 var(--f-body)}
+.lcard .id{font:400 13px var(--f-body);opacity:.85}
+.lcard img{height:40px;filter:brightness(0) invert(1)}
+.qrwrap{align-self:center;background:#fff;padding:14px;display:grid;gap:8px;justify-items:center;border-radius:var(--r-md)}
+canvas.qr{width:188px;height:188px;image-rendering:pixelated}
+.qrwrap small{font:600 12px var(--f-body);color:var(--ink-2);display:flex;align-items:center;gap:6px}
+.qrwrap small::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.explain{font-size:14px;text-align:center}
+.panel{background:var(--surface);border-radius:var(--r-lg);padding:20px;display:grid;gap:16px;box-shadow:0 1px 0 var(--rule)}
+.sec{font:600 12px/1 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2)}
+.prog{display:flex;justify-content:space-between;align-items:baseline}
+.prog b{font:600 28px var(--f-body);font-variant-numeric:tabular-nums}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.st{aspect-ratio:1;display:grid;place-items:center;border-radius:50%;border:2px dashed var(--rule);color:var(--rule)}
+.st .ico{font-size:26px}
+.st.on{border:0;background:var(--tint);color:var(--brand)}
+.bar{height:12px;border-radius:999px;background:var(--tint);overflow:hidden}
+.bar span{display:block;height:100%;background:var(--brand);border-radius:999px}</style></head>
+<body><div class="app has-tabbar">
+<header class="appbar"><a class="back" href="cartao.html" aria-label="Voltar">←</a><h1>Recompensas</h1></header><main>
+  <section class="panel">
+    <div class="between"><div><span class="eyebrow brand">Em progresso</span><h2 class="h3" style="margin-top:6px"><span class="tbd">Recompensa por definir</span></h2></div><span class="pill neutral">Faltam 4</span></div>
+    <div class="bar" role="progressbar" aria-valuenow="6" aria-valuemin="0" aria-valuemax="10" aria-label="6 de 10 visitas"><span style="width:60%"></span></div>
+    <div class="between small"><span>6 de <span class="tbd">10 visitas</span></span><span class="muted">Válida <span class="tbd">por definir</span></span></div>
+  </section>
+  <section class="panel">
+    <h2 class="sec">Prontas a usar</h2>
+    <div class="empty" style="padding:16px 8px"><i class="ico" style="--i:url(../assets/sobremesas.svg)"></i><p>Ainda não tem recompensas prontas. Complete o cartão para desbloquear a primeira.</p></div>
+  </section>
+  <section class="panel">
+    <h2 class="sec">Regras</h2>
+    <ul class="small" style="margin:0;padding-left:20px;display:grid;gap:6px">
+      <li>Uma visita por dia, marcada ao balcão. <span class="tbd">regra por aprovar</span></li>
+      <li>A recompensa é entregue ao balcão e não troca por dinheiro. <span class="tbd">por aprovar</span></li>
+    </ul>
+  </section>
+</main>
+<nav class="tabbar" aria-label="Navegação">
+  <a href="hoje.html"><i class="ico" style="--i:url(../assets/rapidos.svg)"></i>Hoje</a>
+  <a href="menu.html"><i class="ico" style="--i:url(../assets/grelhados.svg)"></i>Menu</a>
+  <a href="cartao.html" aria-current="page"><i class="ico" style="--i:url(../assets/sobremesas.svg)"></i>Fidelização</a>
+  <a href="mais.html"><i class="ico" style="--i:url(../assets/cafetaria.svg)"></i>Mais</a>
+</nav>
+</div>
+<span class="tag-ni">Não implementado</span>
+</body></html>

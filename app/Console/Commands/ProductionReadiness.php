@@ -2,6 +2,7 @@
 namespace App\Console\Commands;
 
 use App\Domain\Restaurant\RestaurantFacts;
+use App\Domain\Social\MetaConfig;
 use App\Models\Screen;
 use App\Models\User;
 use Illuminate\Console\Command;
@@ -34,11 +35,17 @@ class ProductionReadiness extends Command
         $checks['scheduler heartbeat (<5 min)'] = $this->probe(fn () => throw_unless(
             Cache::get('cantinho:scheduler-heartbeat', 0) > now()->subMinutes(5)->getTimestamp(), \RuntimeException::class));
 
+        // Social is optional; when switched on, at least one channel must be able to publish.
+        $social = [];
+        foreach (MetaConfig::CHANNELS as $channel) if ($p = MetaConfig::problems($channel)) $social[] = "{$channel}: ".implode(', ', $p);
+        $checks['social channels (only if META_ENABLED)'] = !config('services.meta.enabled') || count($social) < count(MetaConfig::CHANNELS);
+
         $missing = $this->probe(fn () => $facts->missing(), ['(erro ao ler os factos)']);
         $checks['restaurant facts confirmed'] = $missing === [];
 
         foreach ($checks as $name => $ok) $this->line(($ok ? '[OK] ' : '[FAIL] ').$name);
         if ($missing) $this->line('       por confirmar: '.implode(', ', $missing));
+        if (config('services.meta.enabled') && $social) $this->line('       redes: '.implode('; ', $social));
 
         return in_array(false, $checks, true) ? self::FAILURE : self::SUCCESS;
     }

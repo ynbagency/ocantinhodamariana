@@ -10,6 +10,7 @@
 <form method="get" action="{{ route('operation.edit') }}" class="day-picker"><label>Dia<input type="date" name="data" value="{{ $date->toDateString() }}" min="{{ today()->toDateString() }}" max="{{ today()->addDays(\App\Http\Controllers\DailyMenuController::PREPARE_DAYS)->toDateString() }}"></label><button class="btn soft">Abrir</button>@unless($isToday)<a class="btn" href="{{ route('operation.edit') }}">Voltar a hoje</a>@endunless</form>
 @if($upcoming->isNotEmpty())<p class="muted">Dias já preparados: @foreach($upcoming as $u)<a href="{{ route('operation.edit',['data'=>$u->service_date->toDateString()]) }}">{{ $u->service_date->translatedFormat('D d/m') }}{{ $u->scheduled_at?' · agendado '.$u->scheduled_at->format('H:i'):'' }}</a>@if(!$loop->last) · @endif @endforeach</p>@endif
 @if(session('success'))<p class="alert" role="status">{{ session('success') }}</p>@endif
+@if(session('error'))<div class="alert error" role="alert">{{ session('error') }}</div>@endif
 @if($errors->any())<div class="alert error" role="alert">{{ implode(' ', $errors->all()) }}</div>@endif
 @php($soup=$menu->items->firstWhere('category','sopa'))
 @php($dishes=$menu->items->where('category','prato')->values())
@@ -50,11 +51,12 @@
 <button class="btn {{ $item['available']?'soft':'primary' }}">{{ $item['available']?'Esgotou':'Voltar a disponibilizar' }}</button></form></div>
 @endforeach
 <p class="muted" style="margin-top:12px">A disponibilidade altera apenas o menu publicado. O rascunho em preparação mantém-se separado.</p>
-@foreach($publication->attempts as $attempt)
-<div class="statusrow"><span>{{ ['website'=>'Site','signage'=>'Conteúdo da TV','facebook'=>'Facebook','instagram'=>'Instagram'][$attempt->channel]??'Canal' }}</span>@php($label=['published'=>'Publicado','pending'=>'Pendente','queued'=>'Em fila','failed'=>'Falhou','not_configured'=>'Não configurado'][$attempt->status]??$attempt->status)
-<span class="badge {{ $attempt->status==='published'?'ok':($attempt->status==='not_configured'?'':'warn') }}"><span class="dot"></span>{{ $label }}</span></div>
+@foreach($publication->attempts->whereIn('channel',['website','signage']) as $attempt)
+<div class="statusrow"><span>{{ $attempt->channel==='website'?'Site':'Conteúdo da TV' }}</span><span class="badge {{ $attempt->tone() }}"><span class="dot"></span>{{ $attempt->label() }}</span></div>
 @endforeach
 @else<p class="muted">Ainda não existe uma publicação para hoje.</p>@endif
-</section>@endif
+</section>
+@if($publication)@include('operation.partials.social')@endif
+@endif
 <script src="/daily-menu.js" defer></script>
 @endsection

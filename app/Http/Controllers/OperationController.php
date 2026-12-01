@@ -16,7 +16,7 @@ class OperationController
         $publication = $menu ? Publication::with('attempts')->where('daily_menu_id',$menu->id)->where('status','published')->latest('version')->first() : null;
         $screens = Screen::orderBy('name')->get();
         $snapshot=$publication?->payload;
-        $alerts=OperationalEvent::whereNull('resolved_at')->whereIn('type',['schedule_expired','schedule_failed','screen_offline','social_publish_failed'])->latest()->limit(10)->get();
+        $alerts=OperationalEvent::whereNull('resolved_at')->whereIn('type',['schedule_expired','schedule_failed','screen_offline','social_publish_failed','social_publish_unconfirmed'])->latest()->limit(10)->get();
         return view('operation.dashboard', compact('menu','publication','screens','snapshot','alerts'));
     }
 

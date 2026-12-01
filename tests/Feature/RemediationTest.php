@@ -16,7 +16,6 @@ use App\Models\Screen;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
-use Illuminate\Support\Facades\Queue;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -230,11 +229,7 @@ class RemediationTest extends TestCase
         $p = app(PublishDailyMenu::class)->execute($menu);
         $this->assertSame(['not_configured'], $p->attempts->whereIn('channel', ['facebook', 'instagram'])->pluck('status')->unique()->values()->all());
 
-        Queue::fake();
-        config(['services.meta.enabled' => true]);
-        $p2 = app(PublishDailyMenu::class)->execute($menu);
-        $this->assertSame(['queued'], $p2->attempts->whereIn('channel', ['facebook', 'instagram'])->pluck('status')->unique()->values()->all());
-        Queue::assertPushed(\App\Jobs\PublishSocialChannel::class, 2);
+        // Queued/skipped behaviour with Meta configured: tests/Feature/SocialPublishingTest.php
     }
 
     public function test_future_day_is_prepared_then_published_by_its_schedule(): void

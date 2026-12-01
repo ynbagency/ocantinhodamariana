@@ -45,7 +45,20 @@ class DailyMenuController
         $catalogue=\App\Models\MenuItem::visible()->with('category')->orderBy('name')->get();
         $media=\App\Models\MediaAsset::latest()->get();
         $upcoming=DailyMenu::whereDate('service_date','>',today())->whereDate('service_date','<=',today()->addDays(self::PREPARE_DAYS))->orderBy('service_date')->get();
-        return view('operation.daily-menu', compact('menu','publication','catalogue','media','date','upcoming'));
+        // Per social channel, the attempt that matters today: the last one actually sent
+        // (any version), falling back to the latest publication's own state.
+        $social=collect();
+        if($publication){
+            $sent=\App\Models\PublicationAttempt::with('publication')->whereIn('channel',\App\Domain\Social\MetaConfig::CHANNELS)
+                ->whereHas('publication',fn($q)=>$q->where('daily_menu_id',$menu->id))
+                ->whereNotIn('status',['skipped','not_configured'])->orderByDesc('id')->get()->unique('channel')->keyBy('channel');
+            foreach(\App\Domain\Social\MetaConfig::CHANNELS as $channel){
+                $own=$publication->attempts->firstWhere('channel',$channel);
+                if($attempt=$sent[$channel]??$own){$attempt->setRelation('publication',$attempt->publication??$publication);$social[$channel]=$attempt;}
+            }
+        }
+        $canSendVersion=$publication && $date->isToday() && $publication->attempts->where('status','skipped')->isNotEmpty();
+        return view('operation.daily-menu', compact('menu','publication','catalogue','media','date','upcoming','social','canSendVersion'));
     }
 
     public function store(Request $request)

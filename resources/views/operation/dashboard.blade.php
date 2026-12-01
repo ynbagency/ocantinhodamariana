@@ -21,7 +21,7 @@
 @if($alerts->isNotEmpty())
 <section class="card operational-alerts" aria-labelledby="avisos"><h2 id="avisos">Precisa de atenção</h2>
 @foreach($alerts as $alert)
-@php($message=match($alert->type){'schedule_expired'=>'Um agendamento terminou sem publicar. Reveja os pratos de hoje.','schedule_failed'=>'Uma publicação agendada não foi concluída. Reveja e publique os pratos de hoje.','screen_offline'=>'A TV está sem contacto. Confirme se está ligada e, se necessário, contacte o apoio.','social_publish_failed'=>'Uma publicação nas redes sociais falhou. O site e o conteúdo da TV continuam disponíveis.'})
+@php($message=match($alert->type){'schedule_expired'=>'Um agendamento terminou sem publicar. Reveja os pratos de hoje.','schedule_failed'=>'Uma publicação agendada não foi concluída. Reveja e publique os pratos de hoje.','screen_offline'=>'A TV está sem contacto. Confirme se está ligada e, se necessário, contacte o apoio.','social_publish_failed'=>'Uma publicação nas redes sociais falhou. O site e o conteúdo da TV continuam disponíveis.',default=>$alert->message})
 <p>{{ $message }} <small class="muted">{{ $alert->created_at->diffForHumans() }}</small></p>
 @endforeach
 <a class="btn soft" href="{{ route('operation.edit') }}">Rever pratos de hoje</a></section>
@@ -37,9 +37,9 @@
 @if($publication)
 @foreach($publication->attempts as $attempt)
 @php($label=['website'=>'Site','signage'=>'Conteúdo da TV','facebook'=>'Facebook','instagram'=>'Instagram'][$attempt->channel]??'Canal')
-<div class="statusrow"><span>{{ $label }}</span><span class="badge {{ $attempt->status==='published'?'ok':($attempt->status==='not_configured'?'':'warn') }}"><span class="dot"></span>{{ ['published'=>'Publicado','failed'=>'Precisa de atenção','queued'=>'Em fila','not_configured'=>'Não configurado'][$attempt->status]??'Pendente' }}</span></div>
+<div class="statusrow"><span>{{ $label }}</span><span class="badge {{ $attempt->tone() }}"><span class="dot"></span>{{ $attempt->label() }}</span></div>
 @endforeach
-<p class="muted" style="margin-top:12px">As redes sociais aguardam configuração. O estado da TV acima confirma o contacto com o restaurante.</p>
+@if(!\App\Domain\Social\MetaConfig::ready('facebook') && !\App\Domain\Social\MetaConfig::ready('instagram'))<p class="muted" style="margin-top:12px">As redes sociais aguardam configuração. Pode publicar à mão a partir de <a href="{{ route('operation.edit') }}">Pratos de hoje</a>.</p>@endif
 @else<p class="muted">Os canais aparecem depois da primeira publicação.</p>@endif
 </section>
 <section class="grid grid2 dashboard-shortcuts" aria-label="Outras tarefas">

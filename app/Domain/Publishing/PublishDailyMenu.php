@@ -1,6 +1,8 @@
 <?php
 namespace App\Domain\Publishing;
 
+use App\Domain\Social\MetaConfig;
+use App\Jobs\PublishSocialChannel;
 use App\Models\DailyMenu;
 use App\Models\Publication;
 use Illuminate\Support\Facades\DB;
@@ -45,12 +47,14 @@ class PublishDailyMenu
                     'completed_at' => now(),
                 ]);
             }
-            // Social channels never block web/TV. Without Meta configuration the state is
-            // explicit ("not_configured") instead of a pending state that never resolves.
-            $social = config('services.meta.enabled') ? 'queued' : 'not_configured';
-            foreach (['facebook', 'instagram'] as $channel) {
-                $publication->attempts()->create(['channel' => $channel, 'status' => $social]);
-                if ($social === 'queued') \App\Jobs\PublishSocialChannel::dispatch($publication->id, $channel)->afterCommit();
+            // Social channels never block web/TV. Only the day's first publication is posted
+            // automatically; later versions (sold out, corrections) are "skipped" so the feed
+            // is not flooded, and the operator can send one explicitly.
+            $firstOfDay = $menu->version === 0;
+            foreach (MetaConfig::CHANNELS as $channel) {
+                $status = !MetaConfig::ready($channel) ? 'not_configured' : ($firstOfDay ? 'queued' : 'skipped');
+                $publication->attempts()->create(['channel' => $channel, 'status' => $status]);
+                if ($status === 'queued') PublishSocialChannel::dispatch($publication->id, $channel)->afterCommit();
             }
 
             $menu->forceFill([

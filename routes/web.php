@@ -8,12 +8,15 @@ use App\Http\Controllers\Operation\LoyaltyController;
 use App\Http\Controllers\Operation\MediaController;
 use App\Http\Controllers\Operation\MenuCatalogueController;
 use App\Http\Controllers\Operation\RestaurantSettingsController;
+use App\Http\Controllers\Operation\SocialController;
+use App\Http\Controllers\SocialImageController;
 use App\Http\Controllers\PublicMediaController;
 use App\Http\Controllers\PublicSiteController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/health', HealthController::class)->name('health');
 Route::get('/media/{asset}/{variant}', PublicMediaController::class)->name('media.public');
+Route::get('/redes/{publication}/post.jpg', SocialImageController::class)->whereNumber('publication')->name('social.image');
 
 Route::get('/', [PublicSiteController::class, 'home'])->name('home');
 Route::get('/hoje', [PublicSiteController::class, 'home'])->name('today');
@@ -42,6 +45,11 @@ Route::middleware(['auth', 'operator'])->prefix('operacao')->name('operation.')-
     Route::post('/pratos-de-hoje/agendar', [DailyMenuController::class, 'schedule'])->name('schedule');
     Route::post('/pratos-de-hoje/cancelar-agendamento', [DailyMenuController::class, 'cancelSchedule'])->name('cancel-schedule');
     Route::post('/pratos-de-hoje/disponibilidade', [DailyMenuController::class, 'availability'])->name('availability');
+
+    // Social delivery (Facebook / Instagram)
+    Route::post('/redes/{publication}/enviar', [SocialController::class, 'publishVersion'])->name('social.publish');
+    Route::post('/redes/{publication}/{channel}/repetir', [SocialController::class, 'retry'])->whereIn('channel', ['facebook', 'instagram'])->name('social.retry');
+    Route::post('/redes/{publication}/{channel}/confirmar', [SocialController::class, 'confirm'])->whereIn('channel', ['facebook', 'instagram'])->name('social.confirm');
 
     // Carta
     Route::get('/carta', [MenuCatalogueController::class, 'index'])->name('catalogue');

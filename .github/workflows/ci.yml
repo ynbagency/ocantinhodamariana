@@ -30,7 +30,7 @@ jobs:
         run: test -f ops/deploy.sh && test -f ops/backup.sh && test -f docs/MASTER_SPEC.md
 
       - name: Shell syntax
-        run: bash -n ops/*.sh device/scripts/*.sh
+        run: bash -n ops/*.sh device/scripts/*.sh device/kiosk/*.sh
       - name: Reject committed environment/secrets
         run: |
           test ! -f .env

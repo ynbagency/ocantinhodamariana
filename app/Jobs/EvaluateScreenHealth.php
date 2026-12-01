@@ -27,8 +27,26 @@ class EvaluateScreenHealth implements ShouldQueue
                     ['seconds' => $age]
                 );
             } else {
-                \App\Models\OperationalEvent::where('dedupe_key',"screen:{$screen->id}:offline")->whereNull('resolved_at')->update(['resolved_at'=>now()]);
+                $this->resolve("screen:{$screen->id}:offline");
+            }
+
+            // Talks to the server but keeps showing an older release (e.g. download failing, rollback pin).
+            if ($age <= Screen::OFFLINE_AFTER_SECONDS && $screen->isStale()) {
+                $raise->execute(
+                    'screen_stale',
+                    'warning',
+                    "screen:{$screen->id}:stale",
+                    "Ecrã {$screen->name} mostra conteúdo desatualizado.",
+                    ['content_version' => $screen->content_version, 'expected_version' => $screen->meta['expected_version'] ?? null]
+                );
+            } else {
+                $this->resolve("screen:{$screen->id}:stale");
             }
         }
+    }
+
+    private function resolve(string $key): void
+    {
+        \App\Models\OperationalEvent::where('dedupe_key',$key)->whereNull('resolved_at')->update(['resolved_at'=>now()]);
     }
 }

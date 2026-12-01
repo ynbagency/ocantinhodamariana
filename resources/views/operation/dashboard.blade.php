@@ -21,17 +21,17 @@
 @if($alerts->isNotEmpty())
 <section class="card operational-alerts" aria-labelledby="avisos"><h2 id="avisos">Precisa de atenção</h2>
 @foreach($alerts as $alert)
-@php($message=match($alert->type){'schedule_expired'=>'Um agendamento terminou sem publicar. Reveja os pratos de hoje.','schedule_failed'=>'Uma publicação agendada não foi concluída. Reveja e publique os pratos de hoje.','screen_offline'=>'A TV está sem contacto. Confirme se está ligada e, se necessário, contacte o apoio.','social_publish_failed'=>'Uma publicação nas redes sociais falhou. O site e o conteúdo da TV continuam disponíveis.',default=>$alert->message})
+@php($message=match($alert->type){'schedule_expired'=>'Um agendamento terminou sem publicar. Reveja os pratos de hoje.','schedule_failed'=>'Uma publicação agendada não foi concluída. Reveja e publique os pratos de hoje.','screen_offline'=>'A TV está sem contacto. Confirme se está ligada e, se necessário, contacte o apoio.','screen_stale'=>'A TV está ligada mas ainda mostra conteúdo antigo. Se continuar, contacte o apoio.','social_publish_failed'=>'Uma publicação nas redes sociais falhou. O site e o conteúdo da TV continuam disponíveis.',default=>$alert->message})
 <p>{{ $message }} <small class="muted">{{ $alert->created_at->diffForHumans() }}</small></p>
 @endforeach
 <a class="btn soft" href="{{ route('operation.edit') }}">Rever pratos de hoje</a></section>
 @endif
 
 <section class="grid grid2"><a class="btn soft" href="{{ route('operation.preview',['channel'=>'tv']) }}">Pré-visualizar TV</a><a class="btn soft" href="{{ route('operation.preview',['channel'=>'site']) }}">Pré-visualizar site</a></section>
-<section class="card"><h2>TV do restaurante</h2>
+<section class="card"><div class="topbar"><h2>TV do restaurante</h2>@if(auth()->user()->isAdmin())<a href="{{ route('operation.screens') }}">Gerir ecrãs</a>@endif</div>
 @forelse($screens as $screen)
-@php($health=$screen->health())
-<div class="statusrow"><div><strong>{{ $screen->name }}</strong><div class="muted">{{ $screen->last_seen_at?'Último contacto '.$screen->last_seen_at->diffForHumans():'Ainda sem contacto' }}</div></div><span class="badge {{ $health==='online'?'ok':($health==='warning'?'warn':'off') }}"><span class="dot"></span>{{ $health==='online'?'Online':($health==='warning'?'Aviso':'Offline') }}</span></div>
+@php([$healthText,$healthClass]=$screen->healthLabel())
+<div class="statusrow"><div><strong>{{ $screen->name }}</strong><div class="muted">{{ $screen->last_seen_at?'Último contacto '.$screen->last_seen_at->diffForHumans():'Ainda sem contacto' }}</div></div><span class="badge {{ $healthClass }}"><span class="dot"></span>{{ $healthText }}</span></div>
 @empty<p class="muted">A TV ainda não foi registada.</p>@endforelse</section>
 <section class="card"><h2>Publicação por canal</h2>
 @if($publication)

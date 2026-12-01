@@ -16,7 +16,7 @@ class OperationController
         $publication = $menu ? Publication::with('attempts')->where('daily_menu_id',$menu->id)->where('status','published')->latest('version')->first() : null;
         $screens = Screen::orderBy('name')->get();
         $snapshot=$publication?->payload;
-        $alerts=OperationalEvent::whereNull('resolved_at')->whereIn('type',['schedule_expired','schedule_failed','screen_offline','social_publish_failed','social_publish_unconfirmed'])->latest()->limit(10)->get();
+        $alerts=OperationalEvent::whereNull('resolved_at')->whereIn('type',['schedule_expired','schedule_failed','screen_offline','screen_stale','social_publish_failed','social_publish_unconfirmed'])->latest()->limit(10)->get();
         return view('operation.dashboard', compact('menu','publication','screens','snapshot','alerts'));
     }
 
@@ -26,5 +26,24 @@ class OperationController
         abort_unless(in_array($channel,['site','tv'],true),404);
         $menu=DailyMenu::with('items')->whereDate('service_date',today())->first();
         return view('operation.preview', compact('menu','channel'));
+    }
+
+    /** TV preview from the current draft, rendered by the same SignageRenderer as the Raspberry Pi bundle. */
+    public function previewTvScreen(Request $request, \App\Domain\Signage\SignageRenderer $renderer, \App\Domain\Signage\BuildEditorialPlaylist $playlist)
+    {
+        abort_unless($request->user()->isOperator(), 403);
+        $menu=DailyMenu::with('items.media')->whereDate('service_date',today())->first();
+        $payload=null; $photos=[];
+        if($menu && $menu->items->isNotEmpty()){
+            $payload=['date'=>$menu->service_date->toDateString(),'price_cents'=>$menu->price_cents,
+                'items'=>$menu->items->sortBy('position')->map(fn($i)=>$i->only(['category','name','description','available']))->values()->all()];
+            foreach($menu->items->sortBy('position') as $item){
+                if(!$item->available || !$item->media) continue;
+                $photos[]=['type'=>'food','eyebrow'=>'Prato de hoje','title'=>$item->name,'body'=>$item->description??'','duration'=>12,
+                    'media'=>['id'=>$item->media->id,'local_path'=>'media/'.$item->media->id.'.jpg','focal_x'=>(float)$item->media->focal_x,'focal_y'=>(float)$item->media->focal_y]];
+            }
+        }
+        $html=$renderer->render($payload,array_merge($photos,$playlist->build()),\App\Http\Controllers\Api\SignageController::absoluteAssets('operation.media.show'));
+        return response($html,200,['Content-Type'=>'text/html; charset=utf-8','Cache-Control'=>'private, no-store']);
     }
 }

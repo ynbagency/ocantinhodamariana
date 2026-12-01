@@ -6,17 +6,26 @@ from .store import Store
 from .sync import SyncClient
 from .player import with_version_watcher
 from .loop import sync_once
+from .telemetry import collect as collect_telemetry
 from urllib.parse import urlsplit, unquote
 
-FALLBACK=b"""<!doctype html><html lang="pt"><meta charset="utf-8"><style>html,body{height:100%;margin:0;background:#F7F0E4;color:#241A16;font-family:system-ui}main{height:100%;display:grid;place-items:center;text-align:center}h1{font-size:5vw;color:#7A1E1E}p{font-size:2vw}</style><main><div><h1>O Cantinho da Mariana</h1><p>Pergunte-nos pelos pratos de hoje</p></div></main>"""
+# Shown only before the first successful sync (or if the cache is unreadable). It must never look broken:
+# brand colours, system serif (the brand fonts arrive with the first bundle) and the §39 fallback message.
+FALLBACK="""<!doctype html><html lang="pt-PT"><meta charset="utf-8"><title>O Cantinho da Mariana</title><style>
+html,body{height:100%;margin:0;background:#A61E3D;color:#fff;overflow:hidden;cursor:none}
+main{height:100%;display:grid;place-items:center;text-align:center;font-family:Georgia,"DejaVu Serif",serif}
+small{display:block;font:600 2.2vh/1 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+h1{font-size:9vh;line-height:1;margin:2.4vh 0 4vh;font-weight:700}
+p{font:400 4.4vh/1.25 system-ui,sans-serif;margin:0}
+</style><main><div><small>O Cantinho da Mariana</small><h1>Pergunte-nos pelos<br>pratos de hoje</h1><p>Bem-vindo.</p></div></main>""".encode('utf-8')
 
 cfg=Config.load()
-store=Store(cfg.data_dir); state={'last_sync':None,'last_error':None,'pinned':None}; PLAYER_VERSION='1.2.0'
+store=Store(cfg.data_dir); state={'last_sync':None,'last_error':None,'pinned':None}; PLAYER_VERSION='1.3.0'
 
 def sync_loop():
     client=SyncClient(cfg)
     while True:
-        sync_once(client,store,state,PLAYER_VERSION)
+        sync_once(client,store,state,PLAYER_VERSION,lambda: collect_telemetry(cfg.data_dir))
         time.sleep(max(15,cfg.sync_seconds))
 
 class Handler(BaseHTTPRequestHandler):

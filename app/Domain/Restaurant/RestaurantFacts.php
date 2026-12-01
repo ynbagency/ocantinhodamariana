@@ -2,7 +2,7 @@
 namespace App\Domain\Restaurant; use App\Models\RestaurantSetting;
 /** Canonical restaurant facts. Registered as a scoped singleton: one query per request. */
 class RestaurantFacts {
- public const KEYS=['name','claim','phone','address','postal_code','locality','opening_hours','takeaway_note','maps_url','legal_name','nif','privacy_email'];
+ public const KEYS=['name','claim','phone','address','postal_code','locality','opening_hours','takeaway_note','daily_menu_note','maps_url','legal_name','nif','privacy_email'];
  /** Facts required before public launch (see docs/PRODUCTION_HANDOFF.md). */
  public const REQUIRED=['phone','address','opening_hours','legal_name','nif','privacy_email'];
  private ?array $cache=null;

@@ -7,7 +7,7 @@ class RestaurantSettingsController {
   $d=$r->validate([
    'name'=>'required|string|max:120','claim'=>'nullable|string|max:180','phone'=>'nullable|string|max:40',
    'address'=>'nullable|string|max:255','postal_code'=>'nullable|string|max:20','locality'=>'nullable|string|max:120',
-   'opening_hours'=>'nullable|string|max:1000','takeaway_note'=>'nullable|string|max:500',
+   'opening_hours'=>'nullable|string|max:1000','takeaway_note'=>'nullable|string|max:500','daily_menu_note'=>'nullable|string|max:80',
    // https only: the value is rendered into public href attributes (no javascript:/data: URLs).
    'maps_url'=>'nullable|url:https|max:500',
    'legal_name'=>'nullable|string|max:160','nif'=>['nullable','regex:/^\d{9}$/'],'privacy_email'=>'nullable|email|max:255',

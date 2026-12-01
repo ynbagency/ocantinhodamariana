@@ -3,7 +3,7 @@ import logging, time
 log = logging.getLogger('cantinho.agent')
 
 
-def sync_once(client, store, state, player_version):
+def sync_once(client, store, state, player_version, telemetry=None):
     """One sync cycle. Never raises: errors are recorded and reported in the heartbeat."""
     pinned = store.pinned()
     try:
@@ -18,10 +18,16 @@ def sync_once(client, store, state, player_version):
     except Exception as e:
         state['last_error'] = str(e)[:300]
     state['pinned'] = pinned
+    extra = {}
+    if telemetry:
+        try:
+            extra = telemetry() or {}
+        except Exception:  # telemetry is optional; it must never hide the heartbeat itself
+            extra = {}
     try:
         client.heartbeat({'player_version': player_version, 'content_version': store.version(),
                           'last_sync': state.get('last_sync'), 'last_error': state.get('last_error'),
-                          'pinned_version': pinned})
+                          'pinned_version': pinned, **extra})
     except Exception as e:
         if state.get('last_error') is None:
             state['last_error'] = ('heartbeat: ' + str(e))[:300]

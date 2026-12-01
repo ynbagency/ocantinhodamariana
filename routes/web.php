@@ -10,6 +10,7 @@ use App\Http\Controllers\Operation\MenuCatalogueController;
 use App\Http\Controllers\Operation\RestaurantSettingsController;
 use App\Http\Controllers\Operation\SocialController;
 use App\Http\Controllers\SocialImageController;
+use App\Http\Controllers\Operation\ScreenController;
 use App\Http\Controllers\PublicMediaController;
 use App\Http\Controllers\PublicSiteController;
 use Illuminate\Support\Facades\Route;
@@ -36,6 +37,8 @@ Route::post('/sair', [LoginController::class, 'destroy'])->middleware('auth')->n
 Route::middleware(['auth', 'operator'])->prefix('operacao')->name('operation.')->group(function () {
     Route::get('/', [OperationController::class, 'dashboard'])->name('dashboard');
     Route::get('/preview/{channel}', [OperationController::class, 'preview'])->name('preview');
+    // Raw TV page (same renderer as the Raspberry Pi bundle), shown scaled inside the preview iframe.
+    Route::get('/preview-tv/ecra', [OperationController::class, 'previewTvScreen'])->name('preview.tv-screen');
 
     // Daily menu (?data=YYYY-MM-DD prepares a future day)
     Route::get('/pratos-de-hoje', [DailyMenuController::class, 'edit'])->name('edit');
@@ -88,5 +91,12 @@ Route::middleware(['auth', 'operator'])->prefix('operacao')->name('operation.')-
         Route::post('/fidelizacao/recompensas', [LoyaltyController::class, 'reward'])->name('loyalty.reward');
         Route::post('/fidelizacao/recompensas/{reward}/toggle', [LoyaltyController::class, 'toggleReward'])->name('loyalty.reward.toggle');
         Route::post('/fidelizacao/contas/{account}/corrigir', [LoyaltyController::class, 'adjust'])->name('loyalty.adjust');
+
+        // Screens (technical): register, token rotation, health detail.
+        Route::get('/ecras', [ScreenController::class, 'index'])->name('screens');
+        Route::post('/ecras', [ScreenController::class, 'store'])->name('screens.store');
+        Route::get('/ecras/{screen}', [ScreenController::class, 'show'])->name('screens.show');
+        Route::post('/ecras/{screen}/codigo', [ScreenController::class, 'rotate'])->name('screens.rotate');
+        Route::post('/ecras/{screen}/ativar', [ScreenController::class, 'toggle'])->name('screens.toggle');
     });
 });

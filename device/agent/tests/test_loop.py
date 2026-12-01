@@ -70,3 +70,26 @@ class ManifestValidationTest(unittest.TestCase):
 
 
 if __name__ == '__main__': unittest.main()
+
+
+class TelemetryTest(unittest.TestCase):
+    def test_telemetry_is_merged_into_heartbeat(self):
+        store, client = FakeStore('2'), FakeClient('2')
+        sync_once(client, store, {}, 'test', lambda: {'hostname': 'cantinho-tv-01', 'disk_free_mb': 1024})
+        self.assertEqual('cantinho-tv-01', client.heartbeats[-1]['hostname'])
+        self.assertEqual(1024, client.heartbeats[-1]['disk_free_mb'])
+
+    def test_failing_telemetry_never_blocks_heartbeat(self):
+        def broken(): raise RuntimeError('no sensors')
+        store, client = FakeStore('2'), FakeClient('2')
+        state = sync_once(client, store, {}, 'test', broken)
+        self.assertEqual(1, len(client.heartbeats))
+        self.assertIsNone(state.get('last_error'))
+
+    def test_collect_returns_only_known_values(self):
+        from app.telemetry import collect
+        with tempfile.TemporaryDirectory() as d:
+            facts = collect(d)
+        self.assertIn('disk_free_mb', facts)
+        self.assertTrue(set(facts) <= {'hostname', 'ip', 'disk_free_mb', 'disk_total_mb', 'temperature_c', 'uptime_s'})
+        self.assertNotIn(None, facts.values())

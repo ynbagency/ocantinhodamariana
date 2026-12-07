@@ -23,6 +23,7 @@ class MediaController
         $data=$request->validate([
             'image'=>'required|file|image|mimes:jpg,jpeg,png,webp|max:12288',
             'title'=>'nullable|string|max:120',
+            'alt_text'=>'nullable|string|max:160',
             'focal_x'=>'nullable|numeric|min:0|max:1',
             'focal_y'=>'nullable|numeric|min:0|max:1',
         ]);
@@ -37,6 +38,7 @@ class MediaController
         try {
             $asset=MediaAsset::create([
                 'title'=>($data['title']??null) ?: pathinfo($file->getClientOriginalName(),PATHINFO_FILENAME),
+                'alt_text'=>($data['alt_text']??null) ?: null,
                 'disk'=>'public','path'=>$original,
                 'thumb_path'=>$variants['thumb_path'],'web_path'=>$variants['web_path'],
                 'signage_path'=>$variants['signage_path'],
@@ -67,10 +69,31 @@ class MediaController
 
     public function updateFocus(Request $request, MediaAsset $asset, Audit $audit): RedirectResponse
     {
-        $d=$request->validate(['focal_x'=>'required|numeric|min:0|max:1','focal_y'=>'required|numeric|min:0|max:1']);
+        $d=$request->validate([
+            'focal_x'=>'required|numeric|min:0|max:1','focal_y'=>'required|numeric|min:0|max:1',
+            'title'=>'sometimes|nullable|string|max:120','alt_text'=>'sometimes|nullable|string|max:160',
+        ]);
+        if (array_key_exists('title',$d) && blank($d['title'])) unset($d['title']);
+        if (array_key_exists('alt_text',$d)) $d['alt_text']=blank($d['alt_text']) ? null : trim($d['alt_text']);
         $asset->update($d);
-        $audit->write('media.focus.updated',$asset,$d,$request);
-        return back()->with('status','Ponto focal atualizado.');
+        $audit->write('media.updated',$asset,$d,$request);
+        return back()->with('status','Fotografia atualizada.');
+    }
+
+    public function confirmDestroy(MediaAsset $asset): View
+    {
+        $used=$asset->isReferenced();
+        return view('operation.confirm-delete',[
+            'title'=>'Apagar fotografia',
+            'heading'=>$used ? 'Esta fotografia está a ser usada' : 'Apagar «'.$asset->title.'»?',
+            'message'=>$used
+                ? 'Aparece num prato da carta, nos pratos do dia ou num conteúdo da TV. Troque-a aí primeiro e depois volte a esta página.'
+                : 'A fotografia e as suas versões para o site e a TV são apagadas. Não é possível desfazer.',
+            'image'=>$asset->operatorUrl('thumb'),
+            'action'=>$used ? null : route('operation.media.destroy',$asset),
+            'cancel'=>route('operation.media'),
+            'confirm'=>'Apagar fotografia',
+        ]);
     }
 
     public function destroy(Request $request, MediaAsset $asset, Audit $audit): RedirectResponse

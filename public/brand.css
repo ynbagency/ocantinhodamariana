@@ -304,3 +304,54 @@ img[loading="lazy"]{background:linear-gradient(100deg,var(--paper) 40%,#F1EAE4 5
 
 .site-foot .legal{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:var(--s-2) var(--s-5);font-size:var(--t-sm);padding-top:var(--s-5);border-top:1px solid rgba(255,255,255,.2)}
 .legal-page{max-width:var(--w-text);margin:0 auto;padding:var(--s-8) var(--gutter)}.legal-page h2{margin-top:var(--s-6);font-size:var(--t-xl)}.legal-page p{margin:var(--s-3) 0 0}.legal-page .pending{background:var(--red-tint);padding:var(--s-3) var(--s-4);border-radius:var(--r-sm)}
+
+/* ---------- Categoria, prato, Bulgária à Mesa ---------- */
+.eyebrow{font-size:var(--t-sm);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.label{font-size:var(--t-sm);font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.sec-title{font-size:var(--t-xl);margin-bottom:var(--s-5)!important}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2);font-size:var(--t-sm);color:var(--ink-2);margin-bottom:var(--s-5)}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px;color:inherit}
+.crumbs [aria-current]{color:var(--ink);font-weight:600}
+.carta-head-link{text-decoration:none}.carta-head-link:hover{color:var(--red)}
+.carta-name a{text-decoration:none;border-bottom:1px solid var(--rule)}.carta-name a:hover{color:var(--red);border-color:var(--red)}
+.cat-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-7);align-items:center}
+.cat-hero.no-cover{grid-template-columns:minmax(0,1fr);max-width:var(--w-text)}
+.cat-cover,.dish-photo{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-lg);background:var(--white)}
+.cat-icon{width:48px;height:48px}
+.cat-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--s-4)}
+.cat-tile{display:grid;gap:var(--s-1);background:var(--white);border:1px solid var(--rule);border-radius:16px;padding:var(--s-5);text-decoration:none;transition:border-color .15s}
+.cat-tile:hover{border-color:var(--ink)}
+.cat-tile img{width:36px;height:36px;margin-bottom:var(--s-2)}
+.cat-tile span{font-weight:700}.cat-tile small{color:var(--ink-2);font-size:var(--t-sm)}
+.dish-page{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-7);align-items:start}
+.dish-photo-empty{display:grid;place-items:center;background:var(--red-tint)}
+.dish-photo-empty img{opacity:.5}
+.dish-price{display:flex;justify-content:space-between;align-items:center;gap:var(--s-4);background:var(--white);border:1px solid var(--rule);border-radius:16px;padding:var(--s-4) var(--s-5)}
+.dish-price b{font-family:var(--f-display);font-weight:400;font-size:2rem;color:var(--red);white-space:nowrap;font-variant-numeric:tabular-nums}
+.dish-price b small{font-family:var(--f-body);font-size:var(--t-sm);color:var(--ink-2)}
+.dish-price p{font-size:var(--t-sm)}
+.today-list{list-style:none;margin:var(--s-2) 0 0;padding:0}
+.today-list li{padding:var(--s-2) 0;border-top:1px solid var(--rule)}
+.bg-feature{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:var(--s-7);align-items:center;background:var(--white);border-radius:24px;padding:var(--s-5);overflow:hidden}
+.bg-feature img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r-inner)}
+.bg-feature h2{font-size:var(--t-2xl)}
+.story-tile .eyebrow{margin-bottom:var(--s-2)}
+@media(max-width:900px){.cat-hero,.dish-page,.bg-feature{grid-template-columns:1fr;gap:var(--s-5)}}
+
+/* ---------- Páginas de erro ---------- */
+.err-call{min-height:44px;padding-inline:var(--s-5)}
+.err-wrap{min-height:calc(100vh - 80px);display:grid;place-items:center;padding:var(--s-7) var(--gutter)}
+.err-card{max-width:560px;text-align:center;display:grid;justify-items:center;gap:var(--s-3);background:var(--white);border-radius:24px;padding:var(--s-7) var(--s-6)}
+.err-card h1{font-size:var(--t-2xl)}
+.err-card .lead{margin-top:0}
+.err-card .actions{justify-content:center;margin-top:var(--s-3)}
+.err-icon{width:56px;height:56px}
+.err-code{font-size:var(--t-sm);font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.err-phone{font-size:var(--t-sm);margin-top:var(--s-3)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cat-tile{align-content:start}
+/* .public-body p{margin:0} vence .stack: nestas páginas o espaçamento vem do gap */
+.cat-hero .stack,.dish-page .stack,.bg-feature .stack{display:grid;gap:var(--s-4);align-content:start}
+.cat-hero .stack>*,.dish-page .stack>*,.bg-feature .stack>*{margin:0}
+.cat-hero .eyebrow+h1,.dish-page .eyebrow+h1,.bg-feature .eyebrow+h2{margin-top:calc(var(--s-2) * -1)}
+.page-title+.lead{margin-top:var(--s-4)}

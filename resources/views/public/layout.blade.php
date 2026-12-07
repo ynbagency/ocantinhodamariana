@@ -1,8 +1,9 @@
 @php
  $f=$restaurantFacts??[];
- $nav=['/'=>'Hoje','/menu'=>'Carta','/takeaway'=>'Takeaway','/o-cantinho'=>'O Cantinho','/contactos'=>'Contactos'];
+ $nav=['/'=>'Hoje','/menu'=>'Carta','/takeaway'=>'Takeaway','/o-cantinho'=>'O Cantinho','/bulgaria-a-mesa'=>'Bulgária à Mesa','/contactos'=>'Contactos'];
  $current='/'.ltrim(request()->path(),'/');
  if($current==='/hoje')$current='/';
+ if(str_starts_with($current,'/menu/'))$current='/menu';
  $tel=!empty($f['phone'])?preg_replace('/\s+/','',$f['phone']):null;
 @endphp
 <!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#A61E3D">

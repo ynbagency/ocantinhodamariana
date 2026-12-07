@@ -13,7 +13,7 @@ class MediaAsset extends Model
     public const VARIANTS = ['thumb', 'web', 'signage'];
 
     protected $fillable = [
-        'title','disk','path','thumb_path','web_path','signage_path','mime_type',
+        'title','alt_text','disk','path','thumb_path','web_path','signage_path','mime_type',
         'width','height','size_bytes','sha256','focal_x','focal_y','created_by',
     ];
 

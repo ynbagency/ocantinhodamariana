@@ -50,6 +50,20 @@ class EditorialController
         return back()->with('status',$content->active?'Conteúdo ativado.':'Conteúdo desativado.');
     }
 
+    /** Deleting cannot be undone: ask first, on its own page (works without JavaScript). */
+    public function confirmDestroy(EditorialContent $content): View
+    {
+        return view('operation.confirm-delete',[
+            'title'=>'Apagar conteúdo',
+            'heading'=>'Apagar «'.$content->title.'»?',
+            'message'=>'Deixa de aparecer na TV'.($content->type==='bulgaria'?' e na página Bulgária à Mesa':'').'. Não é possível desfazer. Se só quer tirá-lo do ar por agora, desative-o.',
+            'image'=>$content->media?->operatorUrl('thumb'),
+            'action'=>route('operation.editorial.destroy',$content),
+            'cancel'=>route('operation.editorial.edit',$content),
+            'confirm'=>'Apagar conteúdo',
+        ]);
+    }
+
     public function destroy(Request $r, EditorialContent $content, Audit $audit): RedirectResponse
     {
         $audit->write('editorial.deleted',null,['id'=>$content->id,'title'=>$content->title],$r);

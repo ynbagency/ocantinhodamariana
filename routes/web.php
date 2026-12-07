@@ -3,6 +3,7 @@ use App\Http\Controllers\HealthController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\DailyMenuController;
 use App\Http\Controllers\OperationController;
+use App\Http\Controllers\Operation\AuditController;
 use App\Http\Controllers\Operation\EditorialController;
 use App\Http\Controllers\Operation\LoyaltyController;
 use App\Http\Controllers\Operation\MediaController;
@@ -22,7 +23,10 @@ Route::get('/redes/{publication}/post.jpg', SocialImageController::class)->where
 Route::get('/', [PublicSiteController::class, 'home'])->name('home');
 Route::get('/hoje', [PublicSiteController::class, 'home'])->name('today');
 Route::get('/menu', [PublicSiteController::class, 'menu'])->name('public.menu');
-Route::get('/o-cantinho', [PublicSiteController::class, 'story'])->name('public.story');
+Route::get('/menu/{slug}', [PublicSiteController::class, 'categoryPage'])->where('slug', '[a-z0-9-]+')->name('public.category');
+Route::get('/menu/{slug}/{item}', [PublicSiteController::class, 'dish'])->where('slug', '[a-z0-9-]+')->whereNumber('item')->name('public.dish');
+Route::get('/bulgaria-a-mesa', [PublicSiteController::class, 'bulgaria'])->name('public.bulgaria');
+Route::get('/o-cantinho',[PublicSiteController::class, 'story'])->name('public.story');
 Route::get('/takeaway', [PublicSiteController::class, 'takeaway'])->name('public.takeaway');
 Route::get('/contactos', [PublicSiteController::class, 'contacts'])->name('public.contacts');
 Route::get('/fidelizacao', [PublicSiteController::class, 'loyalty'])->name('public.loyalty');
@@ -69,6 +73,7 @@ Route::middleware(['auth', 'operator'])->prefix('operacao')->name('operation.')-
     Route::get('/conteudos/{content}', [EditorialController::class, 'edit'])->name('editorial.edit');
     Route::post('/conteudos/{content}', [EditorialController::class, 'update'])->name('editorial.update');
     Route::post('/conteudos/{content}/toggle', [EditorialController::class, 'toggle'])->name('editorial.toggle');
+    Route::get('/conteudos/{content}/apagar', [EditorialController::class, 'confirmDestroy'])->name('editorial.delete');
     Route::post('/conteudos/{content}/apagar', [EditorialController::class, 'destroy'])->name('editorial.destroy');
 
     // Photos
@@ -76,6 +81,7 @@ Route::middleware(['auth', 'operator'])->prefix('operacao')->name('operation.')-
     Route::post('/fotografias', [MediaController::class, 'store'])->name('media.store');
     Route::get('/fotografias/{asset}/ver/{variant}', [MediaController::class, 'show'])->whereIn('variant', ['thumb', 'web', 'signage'])->name('media.show');
     Route::post('/fotografias/{asset}/foco', [MediaController::class, 'updateFocus'])->name('media.focus');
+    Route::get('/fotografias/{asset}/apagar', [MediaController::class, 'confirmDestroy'])->name('media.delete');
     Route::post('/fotografias/{asset}/apagar', [MediaController::class, 'destroy'])->name('media.destroy');
 
     // Loyalty — counter operations
@@ -91,6 +97,9 @@ Route::middleware(['auth', 'operator'])->prefix('operacao')->name('operation.')-
         Route::post('/fidelizacao/recompensas', [LoyaltyController::class, 'reward'])->name('loyalty.reward');
         Route::post('/fidelizacao/recompensas/{reward}/toggle', [LoyaltyController::class, 'toggleReward'])->name('loyalty.reward.toggle');
         Route::post('/fidelizacao/contas/{account}/corrigir', [LoyaltyController::class, 'adjust'])->name('loyalty.adjust');
+
+        // Audit trail (read-only).
+        Route::get('/atividade', [AuditController::class, 'index'])->name('audit');
 
         // Screens (technical): register, token rotation, health detail.
         Route::get('/ecras', [ScreenController::class, 'index'])->name('screens');

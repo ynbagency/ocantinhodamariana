@@ -4,6 +4,7 @@ use App\Models\DailyMenu;
 use App\Models\MenuCategory;
 use App\Models\Publication;
 use App\Models\EditorialContent;
+use App\Models\MenuItem;
 use Illuminate\View\View;
 class PublicSiteController {
  private function todayPublication(){
@@ -31,6 +32,31 @@ class PublicSiteController {
  public function menu():View{return view('public.menu',['publication'=>$this->todayPublication(),'categories'=>$this->categories()->reject(fn($c)=>in_array($c->slug,['takeaway','menus-takeaway'],true))]);}
  public function story():View{return view('public.story',['stories'=>EditorialContent::live()->whereIn('type',['bulgaria','mariana'])->with('media')->take(12)->get()]);}
  public function takeaway():View{return view('public.takeaway',['publication'=>$this->todayPublication(),'takeaway'=>$this->category('takeaway'),'takeawayMenus'=>$this->category('menus-takeaway')]);}
+ // Bulgária à Mesa: the editorial "bulgaria" pieces the TV shows, as a public page.
+ public function bulgaria():View{
+  $stories=EditorialContent::live()->where('type','bulgaria')->with('media')->orderByDesc('weight')->latest('id')->take(24)->get();
+  return view('public.bulgaria',['feature'=>$stories->first(),'stories'=>$stories->slice(1)->values()]);
+ }
+ public function categoryPage(string $slug):View{
+  $category=$this->category($slug);
+  abort_if(!$category||$category->items->isEmpty(),404);
+  $others=$this->categories()->reject(fn($c)=>blank($c->slug)||$c->id===$category->id||$c->items->isEmpty())->values();
+  return view('public.category',['category'=>$category,'others'=>$others]);
+ }
+ public function dish(string $slug,MenuItem $item):View{
+  $category=$this->category($slug);
+  // Only visible dishes, and only under their own category (no alternative URLs).
+  abort_if(!$category||!$item->active||$item->menu_category_id!==$category->id,404);
+  $item->load('media');
+  $publication=$this->todayPublication();
+  $today=collect($publication?->payload['items']??[])->filter(fn($i)=>($i['available']??true));
+  return view('public.dish',[
+   'category'=>$category,'item'=>$item,'publication'=>$publication,
+   // On today's menu when the published snapshot references this carta item.
+   'isToday'=>$today->contains(fn($i)=>($i['menu_item_id']??null)===$item->id),
+   'today'=>$today->values(),
+  ]);
+ }
  public function contacts():View{return view('public.contacts');}
  public function loyalty():View{return view('pwa.loyalty');}
  public function privacy():View{return view('public.privacy');}

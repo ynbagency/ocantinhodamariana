@@ -4,7 +4,7 @@
 @section('content')
 @php($isEdit=$editing->exists)
 @php($types=['food'=>'Comida','bulgaria'=>'Bulgária','mariana'=>'Mariana','service'=>'Serviço','promotion'=>'Promoção'])
-<header class="topbar"><div><small>OPERAÇÃO</small><h1>Conteúdos da TV</h1></div><div class="actions"><a class="btn secondary" href="{{ route('operation.media') }}">Fotografias</a><a class="btn secondary" href="{{ route('operation.dashboard') }}">Voltar</a></div></header>
+<header class="topbar"><div><small>OPERAÇÃO</small><h1>Conteúdos da TV</h1></div><div class="actions"><a class="btn secondary" href="{{ route('operation.media') }}">Fotografias</a></div></header>
 @if(session('status'))<div class="notice">{{ session('status') }}</div>@endif
 @if($errors->any())<div class="alert error">{{ $errors->first() }}</div>@endif
 <section class="card"><h2>{{ $isEdit?'Editar conteúdo':'Novo conteúdo' }}</h2>
@@ -20,7 +20,7 @@
 <label>Fim<input type="datetime-local" name="ends_at" value="{{ old('ends_at',$editing->ends_at?->format('Y-m-d\TH:i')) }}"></label>
 <label><input type="checkbox" name="active" value="1" @checked(old('active',$editing->active))> Ativo</label>
 <div class="actions"><button class="btn primary">{{ $isEdit?'Guardar alterações':'Guardar' }}</button>@if($isEdit)<a class="btn secondary" href="{{ route('operation.editorial') }}">Cancelar</a>@endif</div></form>
-@if($isEdit)<form method="post" action="{{ route('operation.editorial.destroy',$editing) }}" style="margin-top:16px">@csrf<button class="btn secondary">Apagar este conteúdo</button></form>@endif
+@if($isEdit)<p style="margin-top:16px"><a class="btn sm danger" href="{{ route('operation.editorial.delete',$editing) }}">Apagar este conteúdo</a></p>@endif
 </section>
 <section class="card"><h2>Biblioteca editorial</h2><div class="content-list">@forelse($items as $item)<article class="content-row"><div class="content-main">@if($item->media)<img class="content-thumb" src="{{ $item->media->operatorUrl('thumb') }}" alt="">@endif<div><small>{{ mb_strtoupper($types[$item->type]??$item->type) }} · {{ $item->active?'Ativo':'Inativo' }}</small><strong>{{ $item->title }}</strong><p>{{ $item->body }}</p></div></div><div class="actions"><a class="btn secondary" href="{{ route('operation.editorial.edit',$item) }}">Editar</a><form method="post" action="{{ route('operation.editorial.toggle',$item) }}">@csrf<button class="btn secondary">{{ $item->active?'Desativar':'Ativar' }}</button></form></div></article>@empty<p>Ainda não existem conteúdos editoriais.</p>@endforelse</div></section>
 @endsection

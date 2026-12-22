@@ -2,7 +2,7 @@
 
 Guia único para pôr o sistema a funcionar: servidor (staging e produção), Raspberry Pi da TV, redes sociais e lançamento. Os detalhes de cada peça estão em `OPERATIONS_RUNBOOK.md`, `RASPBERRY_PI.md`, `PI_INSTALLATION_CHECKLIST.md`, `SIGNAGE.md` e `SOCIAL.md`. Este documento diz **a ordem** e **os comandos**.
 
-> **Estado em 2026-12-22:** o núcleo está implementado (pratos do dia, carta, site, TV, redes sociais, fidelização ao balcão, gestão de contas) e os 104 testes PHPUnit passam. As encomendas online existem mas estão desligadas por defeito (`ENCOMENDAS.md`). Fica de fora a fidelização do lado do cliente, à espera da decisão entre visitas e pontos. **Nada deste guia foi ainda executado num servidor real nem num Raspberry Pi.** Cada passo tem uma verificação; só se avança com ela a verde.
+> **Estado em 2026-12-22:** o núcleo está implementado (pratos do dia, carta, site, TV, redes sociais, fidelização ao balcão, gestão de contas) e os 106 testes PHPUnit passam. As encomendas online existem mas estão desligadas por defeito (`ENCOMENDAS.md`). Fica de fora a fidelização do lado do cliente, à espera da decisão entre visitas e pontos. **Nada deste guia foi ainda executado num servidor real nem num Raspberry Pi.** Cada passo tem uma verificação; só se avança com ela a verde.
 
 ---
 

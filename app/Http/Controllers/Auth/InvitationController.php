@@ -34,6 +34,9 @@ class InvitationController
     private function find(string $token, bool $lock = false): ?UserInvitation
     {
         $invitation = UserInvitation::where('token_hash', hash('sha256', $token))->when($lock, fn ($q) => $q->lockForUpdate())->first();
-        return $invitation && !$invitation->isExpired() ? $invitation : null;
+        if (!$invitation || $invitation->isExpired()) return null;
+        // An invitation is only as good as the admin behind it.
+        $inviter = User::whereKey($invitation->invited_by)->when($lock, fn ($q) => $q->lockForUpdate())->first();
+        return $inviter?->isAdmin() && !$inviter->isDisabled() ? $invitation : null;
     }
 }

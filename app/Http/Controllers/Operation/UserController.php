@@ -60,6 +60,7 @@ class UserController
         $data = $request->validate(['role' => 'required|in:'.implode(',', array_keys(User::ROLES))], ['role.*' => 'Escolha um papel.']);
         $this->change($request, $user, function (User $user) use ($data, $request, $audit) {
             if ($user->role === $data['role']) return;
+            if ($user->isAdmin()) $this->revokeIssuedLinks($user);
             $user->update(['role' => $data['role']]);
             $audit->write('user.role_changed', $user, ['name' => $user->name, 'role' => $data['role']], $request);
         });
@@ -71,7 +72,10 @@ class UserController
         $user = $this->change($request, $user, function (User $user) use ($request, $audit) {
             $disable = !$user->isDisabled();
             $user->forceFill(['disabled_at' => $disable ? now() : null, 'remember_token' => Str::random(60)])->save();
-            if ($disable) Password::deleteToken($user);
+            if ($disable) {
+                Password::deleteToken($user);
+                if ($user->isAdmin()) $this->revokeIssuedLinks($user);
+            }
             $audit->write($disable ? 'user.disabled' : 'user.enabled', $user, ['name' => $user->name], $request);
         });
         return redirect()->route('operation.users')->with('status', $user->isDisabled() ? $user->name.' ficou sem acesso.' : $user->name.' voltou a ter acesso.');
@@ -97,6 +101,16 @@ class UserController
             $audit->write('user.reset_link_created', $user, ['name' => $user->name], $request);
         });
         return redirect()->route('operation.users')->with('link', ['title' => 'Nova palavra-passe de '.$user->name, 'url' => $url, 'validity' => config('auth.passwords.users.expire').' minutos']);
+    }
+
+    /**
+     * Someone losing admin rights may have kept links they created: an invitation would let them back in,
+     * a recovery link would open another account. Recovery links have no author, so all pending ones go (they last an hour).
+     */
+    private function revokeIssuedLinks(User $admin): void
+    {
+        UserInvitation::where('invited_by', $admin->id)->delete();
+        DB::table(config('auth.passwords.users.table'))->delete();
     }
 
     private function change(Request $request, User $user, \Closure $callback): User

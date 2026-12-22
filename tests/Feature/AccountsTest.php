@@ -98,6 +98,36 @@ class AccountsTest extends TestCase
         $this->assertSame(1, User::count());
     }
 
+    public function test_links_created_by_an_admin_die_with_their_admin_rights(): void
+    {
+        Notification::fake();
+        $admin = $this->admin(); $victim = $this->user();
+        foreach (['acesso' => [], 'papel' => ['role' => 'operator']] as $path => $data) {
+            $leaving = $this->user("sai-{$path}@example.test", 'admin');
+            $invite = $this->actingAs($leaving)->post('/operacao/utilizadores/convites', ['name' => 'X', 'email' => "volta-{$path}@example.test", 'role' => 'admin'])->getSession()->get('link')['url'];
+            $reset = $this->actingAs($leaving)->post("/operacao/utilizadores/{$victim->id}/recuperacao")->getSession()->get('link')['url'];
+            $this->actingAs($admin)->post("/operacao/utilizadores/{$leaving->id}/{$path}", $data)->assertSessionHasNoErrors();
+            $this->assertSame(0, UserInvitation::count());
+            $this->post('/sair');
+            $new = ['password' => self::NEW_PASSWORD, 'password_confirmation' => self::NEW_PASSWORD];
+            $this->post('/convite/'.basename($invite), $new);
+            $this->assertDatabaseMissing('users', ['email' => "volta-{$path}@example.test"]);
+            $this->post('/palavra-passe/nova', $new + ['email' => $victim->email, 'token' => basename(parse_url($reset, PHP_URL_PATH))])->assertSessionHasErrors('email');
+        }
+    }
+
+    public function test_invitation_is_refused_when_the_inviter_is_no_longer_an_active_admin(): void
+    {
+        Notification::fake();
+        $admin = $this->admin();
+        $token = basename($this->actingAs($admin)->post('/operacao/utilizadores/convites', ['name' => 'X', 'email' => 'x@example.test', 'role' => 'admin'])->getSession()->get('link')['url']);
+        $this->post('/sair');
+        $admin->forceFill(['disabled_at' => now()])->save(); // changed outside the page, e.g. in the database
+        $this->get('/convite/'.$token)->assertSee('Convite sem efeito');
+        $this->post('/convite/'.$token, ['password' => self::PASSWORD, 'password_confirmation' => self::PASSWORD]);
+        $this->assertSame(1, User::count());
+    }
+
     public function test_existing_accounts_cannot_be_invited(): void
     {
         $this->user();

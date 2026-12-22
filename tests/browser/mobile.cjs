@@ -33,8 +33,10 @@ async function main(){
   const navigation=await page.getByRole('navigation',{name:'Operação',exact:true}).boundingBox();
   assert(mainAction.y+mainAction.height<navigation.y,'Primary daily action must be visible above mobile navigation');
   await page.screenshot({path:path.join(artifactDir,'dashboard-mobile.png'),fullPage:true});
-  for(const [label,url] of [['Hoje','pratos-de-hoje'],['Conteúdos','conteudos'],['Fotografias','fotografias'],['Clientes','fidelizacao'],['Definições','definicoes'],['Início','']]){
-   await page.getByRole('navigation',{name:'Operação',exact:true}).getByRole('link',{name:label,exact:true}).click();
+  for(const [label,url,inMore] of [['Hoje','pratos-de-hoje'],['Conteúdos da TV','conteudos',true],['Fotografias','fotografias',true],['Clientes','fidelizacao'],['Definições','definicoes',true],['Início','']]){
+   const nav=page.getByRole('navigation',{name:'Operação',exact:true});
+   if(inMore)await nav.locator('summary').click();
+   await nav.getByRole('link',{name:label,exact:true}).click();
    await page.waitForURL('**/operacao'+(url?'/'+url:''));
    assert.equal(await page.locator('main').count(),1);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`Horizontal overflow on ${label}`);

@@ -2,7 +2,7 @@
 
 Guia único para pôr o sistema a funcionar: servidor (staging e produção), Raspberry Pi da TV, redes sociais e lançamento. Os detalhes de cada peça estão em `OPERATIONS_RUNBOOK.md`, `RASPBERRY_PI.md`, `PI_INSTALLATION_CHECKLIST.md`, `SIGNAGE.md` e `SOCIAL.md`. Este documento diz **a ordem** e **os comandos**.
 
-> **Estado em 2026-12-09:** o código está completo e os testes automáticos passam (73 PHPUnit). **Nada deste guia foi ainda executado num servidor real nem num Raspberry Pi.** Cada passo tem uma verificação; só se avança com ela a verde.
+> **Estado em 2026-12-22:** o núcleo está implementado (pratos do dia, carta, site, TV, redes sociais, fidelização ao balcão) e os 73 testes PHPUnit passam. Ficam de fora a fidelização do lado do cliente, as encomendas e a gestão de contas no backoffice (só por consola). **Nada deste guia foi ainda executado num servidor real nem num Raspberry Pi.** Cada passo tem uma verificação; só se avança com ela a verde.
 
 ---
 
@@ -284,7 +284,7 @@ Registar data, quem testou e resultado de cada um (`PI_INSTALLATION_CHECKLIST.md
 | Watchdog | `systemctl show -p RuntimeWatchdogUSec` | Valor activo (15 s) |
 | Rollback | `rollback.sh`, `--status`, `--unpin` | Fixa a versão anterior e depois retoma |
 | TV | Cortar energia à TV | Liga e volta à entrada HDMI; sem overscan nem protecção de ecrã |
-| Conteúdo antigo | Parar a sincronização >5 min com publicação nova | Backoffice mostra «desatualizado» e alerta |
+| Conteúdo antigo | Parar a sincronização >10 min com publicação nova | Backoffice mostra «desatualizado» e alerta |
 | 72 h | Deixar a correr | Sem quebras; memória e disco estáveis |
 
 ---

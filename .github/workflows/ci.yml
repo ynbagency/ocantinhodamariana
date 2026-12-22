@@ -45,3 +45,5 @@ jobs:
         run: npx playwright install --with-deps chromium
       - name: Mobile backoffice workflow
         run: node tests/browser/mobile.cjs
+      - name: Online order workflow
+        run: node tests/browser/orders.cjs

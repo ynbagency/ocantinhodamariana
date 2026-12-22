@@ -1,17 +1,23 @@
 <?php
 use App\Http\Controllers\HealthController;
+use App\Http\Controllers\Auth\InvitationController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\DailyMenuController;
 use App\Http\Controllers\OperationController;
+use App\Http\Controllers\Operation\AccountController;
 use App\Http\Controllers\Operation\AuditController;
 use App\Http\Controllers\Operation\EditorialController;
 use App\Http\Controllers\Operation\LoyaltyController;
 use App\Http\Controllers\Operation\MediaController;
 use App\Http\Controllers\Operation\MenuCatalogueController;
+use App\Http\Controllers\Operation\OrderController as OperationOrderController;
 use App\Http\Controllers\Operation\RestaurantSettingsController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\Operation\SocialController;
 use App\Http\Controllers\SocialImageController;
 use App\Http\Controllers\Operation\ScreenController;
+use App\Http\Controllers\Operation\UserController;
 use App\Http\Controllers\PublicMediaController;
 use App\Http\Controllers\PublicSiteController;
 use Illuminate\Support\Facades\Route;
@@ -32,17 +38,43 @@ Route::get('/contactos', [PublicSiteController::class, 'contacts'])->name('publi
 Route::get('/fidelizacao', [PublicSiteController::class, 'loyalty'])->name('public.loyalty');
 Route::get('/privacidade', [PublicSiteController::class, 'privacy'])->name('public.privacy');
 
+// Take-away orders (404 until an admin enables them)
+Route::get('/encomendar', [OrderController::class, 'create'])->name('order.create');
+Route::post('/encomendar', [OrderController::class, 'store'])->middleware('throttle:orders')->name('order.store');
+Route::get('/encomenda/{token}', [OrderController::class, 'show'])->name('order.show');
+Route::post('/encomenda/{token}/cancelar', [OrderController::class, 'cancel'])->name('order.cancel');
+
 Route::middleware('guest')->group(function () {
     Route::get('/entrar', [LoginController::class, 'create'])->name('login');
     Route::post('/entrar', [LoginController::class, 'store'])->middleware('throttle:5,1')->name('login.store');
+    Route::get('/entrar/codigo', [LoginController::class, 'challenge'])->name('login.two-factor');
+    Route::post('/entrar/codigo', [LoginController::class, 'verify'])->middleware('throttle:two-factor')->name('login.two-factor.verify');
+
+    Route::get('/recuperar', [PasswordResetController::class, 'request'])->name('password.request');
+    Route::post('/recuperar', [PasswordResetController::class, 'send'])->middleware('throttle:account-link')->name('password.email');
+    Route::get('/palavra-passe/nova/{token}', [PasswordResetController::class, 'edit'])->name('password.reset');
+    Route::post('/palavra-passe/nova', [PasswordResetController::class, 'update'])->middleware('throttle:account-link')->name('password.update');
+
+    Route::get('/convite/{token}', [InvitationController::class, 'show'])->name('invitation.show');
+    Route::post('/convite/{token}', [InvitationController::class, 'accept'])->middleware('throttle:account-link')->name('invitation.accept');
 });
 Route::post('/sair', [LoginController::class, 'destroy'])->middleware('auth')->name('logout');
 
-Route::middleware(['auth', 'operator'])->prefix('operacao')->name('operation.')->group(function () {
+Route::middleware(['auth', 'auth.session', 'operator'])->prefix('operacao')->name('operation.')->group(function () {
     Route::get('/', [OperationController::class, 'dashboard'])->name('dashboard');
     Route::get('/preview/{channel}', [OperationController::class, 'preview'])->name('preview');
     // Raw TV page (same renderer as the Raspberry Pi bundle), shown scaled inside the preview iframe.
     Route::get('/preview-tv/ecra', [OperationController::class, 'previewTvScreen'])->name('preview.tv-screen');
+
+    // Own account: password and two-factor login
+    Route::get('/conta', [AccountController::class, 'show'])->name('account');
+    Route::middleware('throttle:10,1')->group(function () {
+        Route::post('/conta/palavra-passe', [AccountController::class, 'password'])->name('account.password');
+        Route::post('/conta/dois-passos', [AccountController::class, 'startTwoFactor'])->name('account.two-factor.start');
+        Route::post('/conta/dois-passos/confirmar', [AccountController::class, 'confirmTwoFactor'])->name('account.two-factor.confirm');
+        Route::post('/conta/dois-passos/codigos', [AccountController::class, 'recoveryCodes'])->name('account.recovery-codes');
+        Route::post('/conta/dois-passos/desligar', [AccountController::class, 'disableTwoFactor'])->name('account.two-factor.disable');
+    });
 
     // Daily menu (?data=YYYY-MM-DD prepares a future day)
     Route::get('/pratos-de-hoje', [DailyMenuController::class, 'edit'])->name('edit');
@@ -57,6 +89,16 @@ Route::middleware(['auth', 'operator'])->prefix('operacao')->name('operation.')-
     Route::post('/redes/{publication}/enviar', [SocialController::class, 'publishVersion'])->name('social.publish');
     Route::post('/redes/{publication}/{channel}/repetir', [SocialController::class, 'retry'])->whereIn('channel', ['facebook', 'instagram'])->name('social.retry');
     Route::post('/redes/{publication}/{channel}/confirmar', [SocialController::class, 'confirm'])->whereIn('channel', ['facebook', 'instagram'])->name('social.confirm');
+
+    // Take-away orders
+    Route::get('/encomendas', [OperationOrderController::class, 'index'])->name('orders');
+    Route::get('/encomendas/estado', [OperationOrderController::class, 'poll'])->name('orders.poll');
+    Route::post('/encomendas/presenca', [OperationOrderController::class, 'presence'])->name('orders.presence');
+    Route::get('/encomendas/horarios', [OperationOrderController::class, 'settings'])->name('orders.settings');
+    Route::post('/encomendas/pausa', [OperationOrderController::class, 'pause'])->name('orders.pause');
+    Route::post('/encomendas/artigos/{item}/esgotado', [OperationOrderController::class, 'soldOut'])->name('orders.sold-out');
+    Route::post('/encomendas/{order}/estado', [OperationOrderController::class, 'move'])->whereNumber('order')->name('orders.move');
+    Route::post('/encomendas/{order}/rejeitar', [OperationOrderController::class, 'reject'])->whereNumber('order')->name('orders.reject');
 
     // Carta
     Route::get('/carta', [MenuCatalogueController::class, 'index'])->name('catalogue');
@@ -97,6 +139,17 @@ Route::middleware(['auth', 'operator'])->prefix('operacao')->name('operation.')-
         Route::post('/fidelizacao/recompensas', [LoyaltyController::class, 'reward'])->name('loyalty.reward');
         Route::post('/fidelizacao/recompensas/{reward}/toggle', [LoyaltyController::class, 'toggleReward'])->name('loyalty.reward.toggle');
         Route::post('/fidelizacao/contas/{account}/corrigir', [LoyaltyController::class, 'adjust'])->name('loyalty.adjust');
+
+        Route::post('/encomendas/horarios', [OperationOrderController::class, 'updateSettings'])->name('orders.settings.update');
+
+        // Accounts and invitations.
+        Route::get('/utilizadores', [UserController::class, 'index'])->name('users');
+        Route::post('/utilizadores/convites', [UserController::class, 'invite'])->name('users.invite');
+        Route::post('/utilizadores/convites/{invitation}/cancelar', [UserController::class, 'cancelInvitation'])->name('users.invitation.cancel');
+        Route::post('/utilizadores/{user}/papel', [UserController::class, 'role'])->name('users.role');
+        Route::post('/utilizadores/{user}/acesso', [UserController::class, 'toggle'])->name('users.toggle');
+        Route::post('/utilizadores/{user}/dois-passos', [UserController::class, 'resetTwoFactor'])->name('users.two-factor');
+        Route::post('/utilizadores/{user}/recuperacao', [UserController::class, 'resetLink'])->name('users.reset-link');
 
         // Audit trail (read-only).
         Route::get('/atividade', [AuditController::class, 'index'])->name('audit');

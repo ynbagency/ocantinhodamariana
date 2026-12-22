@@ -14,8 +14,10 @@
 <h2>Que dados recolhemos</h2>
 <p><strong>Visita ao site:</strong> o site não usa cookies de publicidade nem ferramentas de análise de terceiros, e as fontes são servidas pelo próprio site. O servidor guarda registos técnicos (endereço IP, data e página pedida) apenas para segurança e funcionamento, durante um período curto.</p>
 <p><strong>Programa de fidelização:</strong> se aderir no restaurante, guardamos o nome, o telefone ou email que indicar e o registo das visitas e recompensas. A base legal é o seu consentimento, dado no momento da adesão.</p>
+@php($ordering=app(\App\Domain\Ordering\OrderSettings::class)->enabled())
+@if($ordering)<p><strong>Encomendas online:</strong> guardamos o nome, o telefone e a nota que escrever, para preparar e entregar a encomenda que nos pediu. O nome, o telefone e a nota são apagados ao fim de {{ \App\Console\Commands\PurgeOrderData::RETENTION_DAYS }} dias; ficam só os artigos e os valores, sem ligação a si.</p>@endif
 <h2>Para que usamos os dados</h2>
-<p>Apenas para gerir o programa de fidelização. Não vendemos nem cedemos os dados a terceiros e não os usamos para publicidade sem um consentimento separado.</p>
+<p>Apenas para gerir o programa de fidelização{{ $ordering?' e as encomendas':'' }}. Não vendemos nem cedemos os dados a terceiros e não os usamos para publicidade sem um consentimento separado.</p>
 <h2>Durante quanto tempo</h2>
 <p>Enquanto for membro do programa. Se pedir a saída, os dados são apagados, exceto o que a lei obrigue a manter.</p>
 <h2>Os seus direitos</h2>

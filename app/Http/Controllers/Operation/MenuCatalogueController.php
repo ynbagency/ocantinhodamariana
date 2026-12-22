@@ -20,7 +20,7 @@ class MenuCatalogueController {
  public function store(Request $r,Audit $audit){$item=MenuItem::create($this->data($r));$audit->write('menu.item.created',$item,[],$r);return redirect()->route('operation.catalogue')->with('status','Prato criado na carta.');}
  public function update(Request $r,MenuItem $item,Audit $audit){$item->update($this->data($r));$audit->write('menu.item.updated',$item,[],$r);return redirect()->route('operation.catalogue')->with('status','Prato atualizado. Os menus diários já publicados mantêm-se iguais.');}
  private function data(Request $r):array{
-  $data=$r->validate(['menu_category_id'=>'required|exists:menu_categories,id','name'=>'required|string|max:160','description'=>'nullable|string|max:1000','price'=>'nullable|numeric|min:0|max:9999','allergens'=>'nullable|array','allergens.*'=>['string','distinct',Rule::in(array_keys(Allergens::LABELS))],'media_asset_id'=>'nullable|exists:media_assets,id','active'=>'required|boolean']);
+  $data=$r->validate(['menu_category_id'=>'required|exists:menu_categories,id','name'=>'required|string|max:160','description'=>'nullable|string|max:1000','price'=>'nullable|numeric|min:0|max:9999','allergens'=>'nullable|array','allergens.*'=>['string','distinct',Rule::in(array_keys(Allergens::LABELS))],'media_asset_id'=>'nullable|exists:media_assets,id','active'=>'required|boolean','orderable'=>'sometimes|boolean']);
   $data['price_cents']=isset($data['price'])?(int)round($data['price']*100):null;unset($data['price']);$data['allergens']=$data['allergens']??[];return $data;
  }
 }

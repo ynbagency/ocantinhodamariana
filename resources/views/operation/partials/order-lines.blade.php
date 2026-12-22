@@ -1,0 +1,3 @@
+<p><strong>Levantar {{ $order->pickup_at->isToday()?'hoje':$order->pickup_at->format('d/m') }} às {{ $order->pickup_at->format('H:i') }}</strong>@if($order->customer_phone) · <a href="tel:{{ $order->customer_phone }}">{{ $order->customer_phone }}</a>@endif</p>
+<ul class="order-lines">@foreach($order->items as $item)<li><span>{{ $item->quantity }} × {{ $item->name }}</span><span>{{ \App\Models\Order::euros($item->quantity*$item->unit_price_cents) }}</span></li>@endforeach<li><strong>Total ao levantar</strong><strong>{{ \App\Models\Order::euros($order->total_cents) }}</strong></li></ul>
+@if($order->note)<p class="notice"><strong>Nota do cliente:</strong> {{ $order->note }}</p>@endif

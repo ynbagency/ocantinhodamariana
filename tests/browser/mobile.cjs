@@ -43,7 +43,7 @@ async function main(){
   }
   for(const width of [320,768,1280]){
    await page.setViewportSize({width,height:844});
-   for(const url of ['/operacao','/operacao/pratos-de-hoje','/operacao/conteudos','/operacao/fotografias','/operacao/fidelizacao','/operacao/definicoes']){
+   for(const url of ['/operacao','/operacao/pratos-de-hoje','/operacao/conteudos','/operacao/fotografias','/operacao/fidelizacao','/operacao/definicoes','/operacao/utilizadores','/operacao/conta']){
     await page.goto('http://127.0.0.1:8011'+url);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`Horizontal overflow at ${width}px on ${url}`);
    }

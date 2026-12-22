@@ -21,7 +21,7 @@
 @if($alerts->isNotEmpty())
 <section class="card operational-alerts" aria-labelledby="avisos"><h2 id="avisos">Precisa de atenção</h2>
 @foreach($alerts as $alert)
-@php($message=match($alert->type){'schedule_expired'=>'Um agendamento terminou sem publicar. Reveja os pratos de hoje.','schedule_failed'=>'Uma publicação agendada não foi concluída. Reveja e publique os pratos de hoje.','screen_offline'=>'A TV está sem contacto. Confirme se está ligada e, se necessário, contacte o apoio.','screen_stale'=>'A TV está ligada mas ainda mostra conteúdo antigo. Se continuar, contacte o apoio.','social_publish_failed'=>'Uma publicação nas redes sociais falhou. O site e o conteúdo da TV continuam disponíveis.',default=>$alert->message})
+@php($message=match($alert->type){'schedule_expired'=>'Um agendamento terminou sem publicar. Reveja os pratos de hoje.','schedule_failed'=>'Uma publicação agendada não foi concluída. Reveja e publique os pratos de hoje.','screen_offline'=>'A TV está sem contacto. Confirme se está ligada e, se necessário, contacte o apoio.','screen_stale'=>'A TV está ligada mas ainda mostra conteúdo antigo. Se continuar, contacte o apoio.','social_publish_failed'=>'Uma publicação nas redes sociais falhou. O site e o conteúdo da TV continuam disponíveis.','order_expired'=>'Uma encomenda online expirou sem resposta. Ligue ao cliente a partir de Encomendas.',default=>$alert->message})
 <p>{{ $message }} <small class="muted">{{ $alert->created_at->diffForHumans() }}</small></p>
 @endforeach
 <a class="btn soft" href="{{ route('operation.edit') }}">Rever pratos de hoje</a></section>

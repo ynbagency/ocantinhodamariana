@@ -4,7 +4,7 @@
 <h1 class="page-title">Grelhados e acompanhamentos ao quilo, para levar</h1>
 <p class="lead">{{$restaurantFacts['takeaway_note']??'Encomende por telefone e levante no restaurante.'}}</p>
 <p class="order-hint" data-order-hint hidden>Use + e − na lista abaixo para montar o pedido: vê o total estimado e pode copiá-lo antes de ligar.</p>
-<div class="actions" style="margin-top:var(--s-5)">@if($tel)<a class="btn primary" href="tel:{{ $tel }}">Ligar para encomendar · {{$restaurantFacts['phone']}}</a>@else<p class="notice">O telefone para encomendas ainda não foi confirmado.</p>@endif</div>
+<div class="actions" style="margin-top:var(--s-5)">@if(app(\App\Domain\Ordering\OrderSettings::class)->enabled())<a class="btn primary" href="{{ route('order.create') }}">Encomendar online</a>@endif @if($tel)<a class="btn primary" href="tel:{{ $tel }}">Ligar para encomendar · {{$restaurantFacts['phone']}}</a>@else<p class="notice">O telefone para encomendas ainda não foi confirmado.</p>@endif</div>
 @if($publication && collect($publication->payload['items']??[])->contains(fn($item)=>$item['available']??true))
 <h2 style="font-size:var(--t-xl);margin-top:var(--s-7)">Disponível hoje</h2>
 @foreach(($publication->payload['items']??[]) as $i)

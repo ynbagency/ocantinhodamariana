@@ -122,3 +122,29 @@
     });
   }
 })();
+
+/* 5. Encomenda online: botões de quantidade e total. Sem JavaScript, os campos numéricos funcionam na mesma. */
+(() => {
+  'use strict';
+  const form = document.querySelector('[data-order-form]');
+  if (!form) return;
+  const inputs = [...form.querySelectorAll('input[data-price]')], total = form.querySelector('[data-order-total]');
+  const qty = i => Math.min(20, Math.max(0, parseInt(i.value, 10) || 0));
+  const paint = () => {
+    const cents = inputs.reduce((sum, i) => sum + qty(i) * +i.dataset.price, 0);
+    total.hidden = cents === 0;
+    total.querySelector('strong').textContent = (cents / 100).toLocaleString('pt-PT', { minimumFractionDigits: 2 }) + ' €';
+  };
+  inputs.forEach(input => {
+    [[-1, '−', 'Menos'], [1, '+', 'Mais']].forEach(([d, sign, word]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = sign; b.setAttribute('aria-label', `${word} ${input.dataset.name}`);
+      b.addEventListener('click', () => { input.value = qty(input) + d; input.value = qty(input); paint(); });
+      d < 0 ? input.before(b) : input.after(b);
+    });
+    input.addEventListener('input', paint);
+  });
+  form.addEventListener('submit', () => { form.querySelector('.order-send').disabled = true; });
+  addEventListener('pageshow', () => { form.querySelector('.order-send').disabled = false; });
+  paint();
+})();

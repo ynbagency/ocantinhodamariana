@@ -14,6 +14,20 @@ For local setup, `--generate` creates a random 32-character password and writes 
 
 The current development database has a provisional administrator `admin@cantinho.local`. It is a local technical account, not an approved restaurant identity or a production bootstrap account. Its credential file is private and ignored.
 
+## Accounts
+
+Admins manage accounts in `/operacao/utilizadores`:
+- Invitations expire after 48 hours and work once. The account only exists after the person accepts and chooses a password. The link is emailed and also shown once to the admin.
+- Accounts are deactivated, never deleted. Deactivating ends open sessions.
+- Nobody can change their own role or access, so one active admin always remains.
+- An admin can create a recovery link or switch off two-factor login for someone else.
+
+Everyone has `/operacao/conta`: change password and two-factor login (TOTP, with 8 single-use recovery codes). `/recuperar` emails a 60-minute link and never reveals whether an account exists. Password recovery does not bypass the second step.
+
+If the only admin loses the phone and the codes: `php artisan cantinho:reset-two-factor <email>`.
+
+Roles are still `admin` and `operator`. The manager and support roles in MASTER_SPEC §20 are not implemented.
+
 ## Operator navigation
 
 All backoffice pages share navigation and logout: Início, Hoje, Conteúdos, Fotografias, Clientes and Definições. The active destination is marked. On mobile, navigation has two rows and the page has clearance below its content. A skip link and visible keyboard focus are provided.
@@ -28,6 +42,7 @@ cd tests/browser
 npx playwright install --with-deps chromium
 cd ../..
 node tests/browser/mobile.cjs
+node tests/browser/orders.cjs
 ```
 
 On Windows the test uses installed Chrome by default. Override `BROWSER_EXECUTABLE` to use another installed Chromium binary. Linux uses Playwright Chromium.

@@ -13,6 +13,7 @@
 @if($item->media)<img class="catalogue-photo" src="{{ $item->media->operatorUrl('web') }}" alt="{{ $item->name }}">@endif
 <fieldset class="span-2 allergen-fields"><legend>Alergénios</legend><p class="muted">Assinale apenas informação confirmada. Sem seleção, a informação fica por confirmar.</p><div class="allergen-grid">@foreach($allergenLabels as $code=>$label)<label class="availability-check"><input type="checkbox" name="allergens[]" value="{{ $code }}" @checked(in_array($code,old('allergens',$item->allergens??[])))>{{ $label }}</label>@endforeach</div></fieldset>
 <input type="hidden" name="active" value="0"><label class="availability-check"><input type="checkbox" name="active" value="1" @checked(old('active',$item->active))> Prato ativo na carta</label>
+@if($item->unit)<p class="muted">Vendido ao {{ $item->unit }}: não pode ser encomendado online, porque o preço depende da balança.</p>@else<input type="hidden" name="orderable" value="0"><label class="availability-check"><input type="checkbox" name="orderable" value="1" @checked(old('orderable',$item->orderable))> Pode ser encomendado online (precisa de preço)</label>@endif
 <div><button class="btn primary">Guardar prato</button></div></form>
 @endif
 @endsection

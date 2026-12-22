@@ -2,7 +2,7 @@
 
 Guia único para pôr o sistema a funcionar: servidor (staging e produção), Raspberry Pi da TV, redes sociais e lançamento. Os detalhes de cada peça estão em `OPERATIONS_RUNBOOK.md`, `RASPBERRY_PI.md`, `PI_INSTALLATION_CHECKLIST.md`, `SIGNAGE.md` e `SOCIAL.md`. Este documento diz **a ordem** e **os comandos**.
 
-> **Estado em 2026-12-22:** o núcleo está implementado (pratos do dia, carta, site, TV, redes sociais, fidelização ao balcão) e os 73 testes PHPUnit passam. Ficam de fora a fidelização do lado do cliente, as encomendas e a gestão de contas no backoffice (só por consola). **Nada deste guia foi ainda executado num servidor real nem num Raspberry Pi.** Cada passo tem uma verificação; só se avança com ela a verde.
+> **Estado em 2026-12-22:** o núcleo está implementado (pratos do dia, carta, site, TV, redes sociais, fidelização ao balcão, gestão de contas) e os 104 testes PHPUnit passam. As encomendas online existem mas estão desligadas por defeito (`ENCOMENDAS.md`). Fica de fora a fidelização do lado do cliente, à espera da decisão entre visitas e pontos. **Nada deste guia foi ainda executado num servidor real nem num Raspberry Pi.** Cada passo tem uma verificação; só se avança com ela a verde.
 
 ---
 
@@ -145,6 +145,13 @@ REDIS_DB=2
 REDIS_CACHE_DB=3
 
 META_ENABLED=false            # ligar só na fase 8
+
+MAIL_MAILER=smtp              # convites e recuperação de palavra-passe
+MAIL_HOST=<servidor SMTP>
+MAIL_PORT=587
+MAIL_USERNAME=<utilizador>
+MAIL_PASSWORD=<password>
+MAIL_FROM_ADDRESS=<remetente>
 BOOTSTRAP_ADMIN_EMAIL=        # deixar vazios: o admin é criado com cantinho:create-user (4.7),
 BOOTSTRAP_ADMIN_PASSWORD=     # para a password nunca ficar escrita no .env
 ```
@@ -190,7 +197,8 @@ sudo systemctl enable --now cantinho-staging-worker cantinho-staging-scheduler
 ```
 - `--generate` grava email, password e endereço de entrada em `storage/app/private/bootstrap/login-<hash>.txt`; entregar ao dono e apagar o ficheiro (o backup exclui-o).
 - Sem `--generate`, a consola pede a password duas vezes (mínimo 12 caracteres); nunca a passar como argumento.
-- Contas de operador (sem `--admin`) para quem só publica os pratos.
+- As outras contas criam-se por convite em `/operacao/utilizadores`. Cada administrador deve ligar a verificação em dois passos em «A minha conta».
+- A `APP_KEY` cifra os segredos dos dois passos: se mudar, é preciso `cantinho:reset-two-factor <email>` para cada conta.
 
 ### 4.8 Verificação do staging
 ```bash
@@ -199,7 +207,7 @@ php artisan cantinho:readiness              # lista o que ainda falta
 ```
 No browser: entrar em `/entrar`, publicar os pratos de hoje, confirmar site, pré-visualização da TV e o painel «Redes sociais» (estado «Não configurado» + publicar à mão).
 
-Esperado do `readiness` nesta fase: `[FAIL] signage screen provisioned` (fase 6) e `[FAIL] restaurant facts confirmed` (fase 9). Tudo o resto `[OK]`.
+Esperado do `readiness` nesta fase: `[FAIL] signage screen provisioned` (fase 6) e `[FAIL] restaurant facts confirmed` (fase 9). `email delivery configured` só fica `[OK]` com SMTP. Tudo o resto `[OK]`.
 
 ---
 

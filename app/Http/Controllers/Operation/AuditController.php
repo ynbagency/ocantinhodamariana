@@ -13,8 +13,9 @@ class AuditController
         'publicacao' => ['Publicação', ['daily-menu.', 'social.']],
         'carta' => ['Carta', ['menu.']],
         'conteudos' => ['Conteúdos e fotografias', ['editorial.', 'media.']],
+        'encomendas' => ['Encomendas', ['order.']],
         'clientes' => ['Clientes', ['loyalty.']],
-        'administracao' => ['Administração', ['restaurant.', 'screen.']],
+        'administracao' => ['Administração', ['restaurant.', 'screen.', 'user.', 'account.']],
     ];
 
     public const PERIODS = [7 => 'Últimos 7 dias', 30 => 'Últimos 30 dias', 90 => 'Últimos 90 dias', 365 => 'Último ano'];
@@ -50,6 +51,32 @@ class AuditController
         'restaurant.settings.updated' => 'alterou os dados do restaurante',
         'screen.created' => 'registou um ecrã',
         'screen.token_rotated' => 'gerou um novo código de acesso para um ecrã',
+        'screen.enabled' => 'ativou um ecrã',
+        'screen.disabled' => 'desativou um ecrã',
+        'order.accepted' => 'aceitou uma encomenda',
+        'order.preparing' => 'começou a preparar uma encomenda',
+        'order.ready' => 'marcou uma encomenda como pronta',
+        'order.collected' => 'entregou uma encomenda',
+        'order.cancelled' => 'cancelou uma encomenda',
+        'order.rejected' => 'recusou uma encomenda',
+        'order.paused' => 'pôs as encomendas em pausa',
+        'order.resumed' => 'voltou a aceitar encomendas',
+        'order.item_sold_out' => 'marcou um artigo como esgotado',
+        'order.item_available' => 'voltou a disponibilizar um artigo',
+        'order.settings_updated' => 'alterou as regras das encomendas',
+        'user.invited' => 'convidou uma pessoa',
+        'user.invitation_cancelled' => 'cancelou um convite',
+        'user.invitation_accepted' => 'aceitou o convite e criou a conta',
+        'user.role_changed' => 'mudou o papel de uma pessoa',
+        'user.disabled' => 'desativou uma conta',
+        'user.enabled' => 'voltou a ativar uma conta',
+        'user.two_factor_reset' => 'desligou os dois passos de uma conta',
+        'user.reset_link_created' => 'criou uma ligação de recuperação',
+        'account.password_changed' => 'mudou a própria palavra-passe',
+        'account.password_reset' => 'recuperou a palavra-passe',
+        'account.two_factor_enabled' => 'ligou a verificação em dois passos',
+        'account.two_factor_disabled' => 'desligou a verificação em dois passos',
+        'account.recovery_codes_regenerated' => 'criou novos códigos de recuperação',
     ];
 
     public function index(Request $request): View

@@ -28,6 +28,7 @@ class ProductionReadiness extends Command
         }));
         $checks['cache reachable'] = $this->probe(function () { $k = 'readiness:'.bin2hex(random_bytes(4)); Cache::put($k, 1, 10); throw_unless(Cache::get($k) === 1, \RuntimeException::class); Cache::forget($k); });
         $checks['queue not sync'] = config('queue.default') !== 'sync';
+        $checks['email delivery configured'] = !in_array(config('mail.default'), ['log', 'array', null], true);
         $checks['GD image extension'] = function_exists('imagecreatefromstring') && function_exists('imagejpeg');
         $checks['public storage link'] = is_link(public_path('storage')) || is_dir(public_path('storage'));
         $checks['admin account exists'] = $this->probe(fn () => throw_unless(User::where('role', 'admin')->exists(), \RuntimeException::class));

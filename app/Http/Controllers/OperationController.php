@@ -24,8 +24,15 @@ class OperationController
     {
         abort_unless($request->user()->isOperator(), 403);
         abort_unless(in_array($channel,['site','tv'],true),404);
-        $menu=DailyMenu::with('items')->whereDate('service_date',today())->first();
-        return view('operation.preview', compact('menu','channel'));
+        return view('operation.preview', compact('channel'));
+    }
+
+    /** Site preview: the real home page with the current draft. */
+    public function previewSiteScreen(Request $request, \App\Domain\Publishing\PublishDailyMenu $publisher, PublicSiteController $site)
+    {
+        abort_unless($request->user()->isOperator(), 403);
+        $menu=DailyMenu::whereDate('service_date',today())->first();
+        return $site->homeWith($menu?new Publication(['payload'=>$publisher->snapshot($menu,fn($media)=>$media->operatorUrl('web'))]):null);
     }
 
     /** TV preview from the current draft, rendered by the same SignageRenderer as the Raspberry Pi bundle. */

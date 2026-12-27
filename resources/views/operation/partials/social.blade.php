@@ -18,9 +18,9 @@
 @endforeach
 @if($canSendVersion)<form method="post" action="{{ route('operation.social.publish',$publication) }}" style="margin-top:12px">@csrf<button class="btn soft full">Enviar a versão {{ $publication->version }} para as redes</button></form>@endif
 
-<h3 style="margin-top:20px">Publicar à mão</h3>
+<details class="fold"><summary>Publicar à mão</summary>
 <p class="muted">Para quando as redes não estão configuradas ou um envio falha.</p>
 <img class="social-preview" src="{{ route('social.image',$publication) }}" alt="Imagem do post com os pratos do dia" width="1080" height="1350" loading="lazy">
 <label>Texto do post<textarea readonly rows="9" data-social-caption>{{ $caption }}</textarea></label>
-<div class="row-actions"><button type="button" class="btn soft" data-copy-caption>Copiar texto</button><a class="btn" href="{{ route('social.image',[$publication,'download'=>1]) }}" download>Descarregar imagem</a></div>
+<div class="row-actions"><button type="button" class="btn soft" data-copy-caption>Copiar texto</button><a class="btn" href="{{ route('social.image',[$publication,'download'=>1]) }}" download>Descarregar imagem</a></div></details>
 </section>

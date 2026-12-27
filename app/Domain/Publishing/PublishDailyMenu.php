@@ -9,6 +9,21 @@ use Illuminate\Support\Facades\DB;
 
 class PublishDailyMenu
 {
+    /** What the site shows for a menu. The preview passes $photoUrl because draft photos are not public yet. */
+    public function snapshot(DailyMenu $menu, ?callable $photoUrl = null): array
+    {
+        $photoUrl ??= fn ($media) => $media->publicUrl('web');
+        return [
+            'date' => $menu->service_date->toDateString(),
+            'price_cents' => $menu->price_cents,
+            'items' => $menu->items()->with('media')->orderBy('position')->get()->map(function ($item) use ($photoUrl) {
+                $values = $item->only(['category', 'name', 'description', 'available', 'position', 'menu_item_id', 'media_asset_id', 'allergens']);
+                $values['photo'] = $item->media ? ['web_url' => $photoUrl($item->media), 'focal_x' => (float) $item->media->focal_x, 'focal_y' => (float) $item->media->focal_y] : null;
+                return $values;
+            })->all(),
+        ];
+    }
+
     public function execute(DailyMenu $menu, ?array $snapshot = null, bool $preserveDraft = false): Publication
     {
         return DB::transaction(function () use ($menu, $snapshot, $preserveDraft) {
@@ -20,15 +35,7 @@ class PublishDailyMenu
             }
 
             $nextVersion = $menu->version + 1;
-            $payload = $snapshot ?? [
-                'date' => $menu->service_date->toDateString(),
-                'price_cents' => $menu->price_cents,
-                'items' => $menu->items()->with('media')->orderBy('position')->get()->map(function($item){
-                    $values=$item->only(['category','name','description','available','position','menu_item_id','media_asset_id','allergens']);
-                    $values['photo']=$item->media ? ['web_url'=>$item->media->publicUrl('web'),'focal_x'=>(float)$item->media->focal_x,'focal_y'=>(float)$item->media->focal_y] : null;
-                    return $values;
-                })->all(),
-            ];
+            $payload = $snapshot ?? $this->snapshot($menu);
 
             $publication = Publication::create([
                 'daily_menu_id' => $menu->id,

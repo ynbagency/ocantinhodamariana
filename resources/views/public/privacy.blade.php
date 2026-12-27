@@ -1,5 +1,6 @@
 @extends('public.layout')
 @section('title','Política de privacidade · O Cantinho da Mariana')
+@section('description','Que dados pessoais O Cantinho da Mariana recolhe, para quê, durante quanto tempo e quais são os seus direitos.')
 @section('content')
 @php
  $f=$restaurantFacts??[];

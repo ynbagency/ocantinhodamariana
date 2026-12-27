@@ -34,6 +34,10 @@ All backoffice pages share navigation and logout: Início, Hoje, Conteúdos, Fot
 
 The dashboard prioritises today's published menu and its edit action. It also shows pending draft/scheduled publication, last publication time, TV contact and publication destinations. Operator alerts use fixed actionable wording; raw error messages, contexts and tokens are not rendered. Recovered TV contact resolves its historical offline alert.
 
+## Previews and search engines
+
+`/operacao/preview/site` shows the real home page with the saved draft. `/robots.txt` only allows indexing when `APP_ENV=production`; any other environment, such as staging, is closed to search engines. `/sitemap.xml` lists the visible pages, sections and dishes.
+
 ## Automated browser verification
 
 ```bash

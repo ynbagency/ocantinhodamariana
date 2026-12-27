@@ -1,12 +1,13 @@
 @extends('public.layout')
 @section('title','Encomendar · O Cantinho da Mariana')
+@section('description','Encomende online para levar e pague ao levantar no restaurante.')
 @section('content')
 @php $tel=!empty($restaurantFacts['phone'])?preg_replace('/\s+/','',$restaurantFacts['phone']):null; @endphp
 <section class="section tight"><div class="wrap narrow">
 <h1 class="page-title">Encomendar para levar</h1>
 @if($closed)
 <p class="lead">{{ ['paused'=>'Hoje já não aceitamos mais encomendas online.','full'=>'Já não há horas de recolha disponíveis para hoje.'][$closed] ?? 'Neste momento não estamos a aceitar encomendas online.' }}</p>
-<div class="actions order-actions">@if($tel)<a class="btn primary" href="tel:{{ $tel }}">Ligar {{ $restaurantFacts['phone'] }}</a>@endif<a class="link-red" href="/takeaway">Ver a carta de takeaway</a></div>
+<div class="actions order-actions">@if($tel)<a class="btn primary" href="tel:{{ $tel }}">Ligar {{ $restaurantFacts['phone'] }}</a>@endif<a class="link-red" href="/takeaway">Ver os preços para levar</a></div>
 @else
 <p class="lead">Escolha, indique a hora e levante no balcão. Paga ao levantar.</p>
 @if($errors->any())<p class="notice order-error" role="alert">{{ $errors->first() }}</p>@endif

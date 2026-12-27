@@ -5,8 +5,9 @@ class RestaurantViewServiceProvider extends ServiceProvider {
  public function boot():void{
   View::composer(['public.*','errors.*'],function($view){
    // Error pages also render when the database is down: they must never throw a second error.
-   try{$facts=app(RestaurantFacts::class)->all();}catch(\Throwable){$facts=[];}
-   $view->with('restaurantFacts',$facts);
+   $facts=[];$openHours=null;$ordering=false;
+   try{$f=app(RestaurantFacts::class);$facts=$f->all();$openHours=$f->dailyHours();$ordering=app(\App\Domain\Ordering\OrderSettings::class)->enabled();}catch(\Throwable){}
+   $view->with(['restaurantFacts'=>$facts,'openHours'=>$openHours,'ordering'=>$ordering]);
   });
  }
 }

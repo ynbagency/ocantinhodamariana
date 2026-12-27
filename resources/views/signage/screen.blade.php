@@ -43,6 +43,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);cursor:no
 .dish{display:flex;align-items:baseline;gap:16px}
 .dish .n{font:600 44px/1.1 var(--f-body);color:var(--ink);min-width:0;overflow-wrap:anywhere;text-wrap:balance}
 .dish::after{content:"";flex:1;min-width:24px;border-bottom:3px dotted var(--rule);transform:translateY(-10px)}
+.dish.long::after{display:none}
 .soup .dish .n{font-weight:400}
 .tight .dish .n{font-size:40px}.tight .list{gap:12px}
 .pricebox{margin-top:auto;border-top:1px solid var(--rule);padding-top:24px;display:flex;flex-direction:column;gap:12px}
@@ -102,7 +103,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);cursor:no
   function over(){return today.scrollHeight>today.clientHeight+1}
   function fitList(){if(!document.getElementById('list'))return;today.classList.remove('tight','nocta');
     if(over())today.classList.add('tight');
-    if(over())today.classList.add('nocta')}
+    if(over())today.classList.add('nocta');
+    // Um nome em duas linhas já enche a largura: sem pontilhado solto no fim.
+    today.querySelectorAll('.dish').forEach(function(d){var n=d.querySelector('.n');d.classList.toggle('long',n.offsetHeight>parseFloat(getComputedStyle(n).fontSize)*1.7)})}
   (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fitList);
 
   var LOGO=@json($asset('img/logo-white.png')),GLYPH=@json($asset('img/grelhados.svg'));

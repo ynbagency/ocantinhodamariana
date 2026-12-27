@@ -30,7 +30,8 @@
 @if($isToday)<div class="grid grid2"><a class="btn" href="{{ route('operation.preview',['channel'=>'tv']) }}">Pré-visualizar TV</a><a class="btn" href="{{ route('operation.preview',['channel'=>'site']) }}">Pré-visualizar site</a></div>
 <p class="muted" style="margin-top:12px">As pré-visualizações usam o último rascunho guardado.</p>@endif
 </section>
-<section class="card"><h2>{{ $isToday?'Agendar para hoje':'Agendar publicação' }}</h2>
+@php($foldSchedule=$isToday && !$menu->scheduled_at && !$errors->has('scheduled_at'))
+<section class="card">@if($foldSchedule)<details class="fold"><summary>Agendar para mais tarde</summary>@else<h2>{{ $isToday?'Agendar para hoje':'Agendar publicação' }}</h2>@endif
 @if($menu->scheduled_at)
 <p role="status">Publicação agendada para as <strong>{{ $menu->scheduled_at->format('H:i') }}</strong>.</p>
 <form method="post" action="{{ route('operation.cancel-schedule') }}">@csrf @unless($isToday)<input type="hidden" name="data" value="{{ $date->toDateString() }}">@endunless<button class="btn">Cancelar agendamento</button></form>
@@ -40,7 +41,7 @@
 <button class="btn soft full">Agendar rascunho guardado</button></form>
 @endif
 <p class="muted" style="margin-top:12px">Guarde primeiro os pratos. Guardar novas alterações cancela o agendamento anterior.</p>
-</section>
+@if($foldSchedule)</details>@endif</section>
 @if($isToday)<section class="card"><h2>Menu publicado</h2>
 @if($publication)
 <p class="muted">Versão {{ $publication->version }} · {{ $publication->created_at->format('H:i') }}</p>

@@ -1,5 +1,7 @@
 @extends('public.layout')
 @section('title',$category->name.' · Carta · O Cantinho da Mariana')
+@section('description',$category->name.' n’O Cantinho da Mariana: '.$category->items->take(4)->pluck('name')->map(fn($n)=>\Illuminate\Support\Str::lcfirst($n))->join(', ',' e ').'. Preços com IVA.')
+@if($cover=$category->items->first(fn($i)=>$i->media))@section('image',url($cover->media->publicUrl('web')))@endif
 @section('content')
 @php
  $f=$restaurantFacts??[];
@@ -14,7 +16,8 @@
    @if($category->icon)<img class="cat-icon" src="/assets/{{ $category->icon }}.svg" alt="" width="48" height="48">@endif
    <h1 class="page-title">{{ $category->name }}</h1>
    @if($category->note)<p class="lead">{{ $category->note }}</p>@endif
-   <div class="actions">@if($tel)<a class="btn primary" href="tel:{{ $tel }}">Ligar para encomendar</a>@endif<a class="link-red" href="/takeaway">Para levar <span aria-hidden="true">→</span></a></div>
+   @php($online=$ordering && $category->items->contains(fn($i)=>$i->orderable && !$i->unit && $i->price_cents!==null))
+   <div class="actions">@if($online)<a class="btn primary" href="{{ route('order.create') }}">Encomendar online</a>@endif @if($tel)<a class="btn {{ $online?'outline':'primary' }}" href="tel:{{ $tel }}">Ligar para encomendar</a>@endif<a class="link-red" href="/takeaway">Para levar <span aria-hidden="true">→</span></a></div>
   </div>
  </div>
 </div></section>

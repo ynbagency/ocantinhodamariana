@@ -21,3 +21,6 @@ Nome, telefone e nota. `cantinho:purge-order-data` apaga-os ao fim de 30 dias (`
 
 ## Testes
 `tests/Feature/OrderingTest.php` e `tests/browser/orders.cjs` (restaurante e cliente ao mesmo tempo).
+
+## Um só caminho no site
+Com as encomendas ligadas, a página inicial e o take away abrem `/encomendar`. O que é vendido ao quilo fica sempre por telefone, porque o preço final é o da balança. Com elas desligadas, o site só mostra o telefone.

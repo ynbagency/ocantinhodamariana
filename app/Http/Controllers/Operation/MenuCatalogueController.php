@@ -9,7 +9,15 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 
 class MenuCatalogueController {
- public function index(){return view('operation.catalogue',['categories'=>MenuCategory::orderBy('position')->orderBy('name')->get(),'items'=>MenuItem::with('category','media')->orderBy('name')->paginate(30)]);}
+ public function index(Request $r){
+  $f=$r->validate(['q'=>'nullable|string|max:80','categoria'=>'nullable|integer']);
+  $q=trim($f['q']??'');$categoryId=$f['categoria']??null;
+  $items=MenuItem::with('category','media')
+   ->when($q!=='',fn($b)=>$b->whereLike('name','%'.addcslashes($q,'%_\\').'%'))
+   ->when($categoryId,fn($b)=>$b->where('menu_category_id',$categoryId))
+   ->orderBy('name')->paginate(30)->withQueryString();
+  return view('operation.catalogue',['categories'=>MenuCategory::orderBy('position')->orderBy('name')->get(),'items'=>$items,'q'=>$q,'categoryId'=>$categoryId]);
+ }
  public function category(Request $r,Audit $audit){$data=$r->validate(['name'=>'required|string|max:80','kind'=>'required|in:soup,dish,other','position'=>'required|integer|min:0|max:9999']);$category=MenuCategory::create($data+['active'=>true,'slug'=>$this->uniqueSlug($data['name'])]);$audit->write('menu.category.created',$category,[],$r);return back()->with('status','Categoria criada.');}
  public function updateCategory(Request $r,MenuCategory $category,Audit $audit){$data=$r->validate(['name'=>'required|string|max:80','kind'=>'required|in:soup,dish,other','position'=>'required|integer|min:0|max:9999','active'=>'required|boolean']);$category->update($data);$audit->write('menu.category.updated',$category,[],$r);return back()->with('status','Categoria atualizada.');}
  // Public tabs/anchors need a slug; categories created here must get one too.

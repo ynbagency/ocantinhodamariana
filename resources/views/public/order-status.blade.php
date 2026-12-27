@@ -1,5 +1,6 @@
 @extends('public.layout')
 @section('title','Encomenda '.$order->number().' · O Cantinho da Mariana')
+@section('private','1')
 @section('content')
 @php
  $tel=!empty($restaurantFacts['phone'])?preg_replace('/\s+/','',$restaurantFacts['phone']):null;

@@ -15,10 +15,10 @@
 <label>Fotografia<select name="media_asset_id"><option value="">Sem fotografia</option>@foreach($media as $asset)<option value="{{ $asset->id }}" @selected((string)old('media_asset_id',$editing->media_asset_id)===(string)$asset->id)>{{ $asset->title ?: 'Imagem '.$asset->id }}</option>@endforeach</select></label>
 <label class="span-2">Texto<textarea name="body" maxlength="600" rows="4">{{ old('body',$editing->body) }}</textarea></label>
 <label>Duração (s)<input type="number" name="duration_seconds" value="{{ old('duration_seconds',$editing->duration_seconds) }}" min="8" max="30"></label>
-<label>Peso<input type="number" name="weight" value="{{ old('weight',$editing->weight) }}" min="1" max="100"></label>
+<label>Prioridade <small>de 1 a 100; se houver conteúdos a mais, a TV escolhe os mais altos</small><input type="number" name="weight" value="{{ old('weight',$editing->weight) }}" min="1" max="100"></label>
 <label>Início<input type="datetime-local" name="starts_at" value="{{ old('starts_at',$editing->starts_at?->format('Y-m-d\TH:i')) }}"></label>
 <label>Fim<input type="datetime-local" name="ends_at" value="{{ old('ends_at',$editing->ends_at?->format('Y-m-d\TH:i')) }}"></label>
-<label><input type="checkbox" name="active" value="1" @checked(old('active',$editing->active))> Ativo</label>
+<label class="check"><input type="checkbox" name="active" value="1" @checked(old('active',$editing->active))> Ativo</label>
 <div class="actions"><button class="btn primary">{{ $isEdit?'Guardar alterações':'Guardar' }}</button>@if($isEdit)<a class="btn secondary" href="{{ route('operation.editorial') }}">Cancelar</a>@endif</div></form>
 @if($isEdit)<p style="margin-top:16px"><a class="btn sm danger" href="{{ route('operation.editorial.delete',$editing) }}">Apagar este conteúdo</a></p>@endif
 </section>

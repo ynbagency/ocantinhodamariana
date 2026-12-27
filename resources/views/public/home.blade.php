@@ -1,4 +1,7 @@
-@extends('public.layout') @section('title','O Cantinho da Mariana · Grelhados em Condeixa-a-Nova') @section('content')
+@extends('public.layout') @section('title','O Cantinho da Mariana · Grelhados em Condeixa-a-Nova')
+{{-- The hero pattern is the largest thing painted on phones: fetch it before the fonts. --}}
+@section('preload')<link rel="preload" href="/assets/icon-pattern-white.svg" as="image" type="image/svg+xml" fetchpriority="high">@endsection
+@section('content')
 @php
  $f=$restaurantFacts??[];
  $claim=$f['claim']??'Uma casa daqui. Com sabores que vieram de longe.';
@@ -7,14 +10,12 @@
  $heroLine='Grelhados em '.($f['locality']??'Condeixa-a-Nova').($hours?' · '.\Illuminate\Support\Str::lcfirst($hours):'');
  $dishes=collect($publication?->payload['items']??[])->filter(fn($item)=>$item['available']??true)->values();
  $price=$dishes->isNotEmpty()&&isset($publication->payload['price_cents'])?number_format($publication->payload['price_cents']/100,2,',','.').' €':null;
- // "Todos os dias, das 8h às 22h" → horas para o indicador "Aberto agora" (só se o horário for diário)
- $openHours=$hours&&str_contains(mb_strtolower($hours),'todos os dias')&&preg_match('/(\d{1,2})\s*h\D+?(\d{1,2})\s*h/u',$hours,$hm)?[(int)$hm[1],(int)$hm[2]]:null;
- // "Frango churrasco a 14,90 €/kg, Grelhada mista e Entrecosto." a partir da categoria Take Away
+ // "Frango churrasco a 14,90 €/kg, Grelhada mista e Entrecosto." a partir da categoria Take away
  $takeawayLine=null;
  if($takeaway&&$takeaway->items->isNotEmpty()){
   $first=$takeaway->items->first();
   $names=$takeaway->items->skip(1)->take(2)->pluck('name')->map(fn($n)=>\Illuminate\Support\Str::lower($n));
-  $takeawayLine=$first->name.($first->price_cents!==null?' a '.number_format($first->price_cents/100,2,',','.').' €'.($first->unit?'/'.$first->unit:''):'').($names->isNotEmpty()?', '.$names->join(', ',' e '):'').' e muito mais.';
+  $takeawayLine=$first->name.($first->price_cents!==null?' a '.number_format($first->price_cents/100,2,',','.').' €'.($first->unit?'/'.$first->unit:''):'').($names->isNotEmpty()?', '.$names->join(', '):'').' e muito mais.';
  }
  $story=$stories->first();
 @endphp
@@ -38,7 +39,7 @@
  </div>
  <aside class="k-price">
   @if($price)<span class="k-price-label">Menu do dia</span><span class="k-price-value">{{ $price }}</span>@else<span class="k-price-label">Mesa ou take away</span>@endif
-  @if($tel)<a class="btn red" href="tel:{{ $tel }}">Ligar {{ $f['phone'] }}</a>@else<a class="btn red" href="/contactos">Contactos</a>@endif
+  @if($tel)<a class="btn red" href="tel:{{ $tel }}">Ligar <span class="nowrap">{{ $f['phone'] }}</span></a>@else<a class="btn red" href="/contactos">Contactos</a>@endif
  </aside>
 </div></div></section>
 
@@ -62,11 +63,11 @@
 <section class="k-takeaway" aria-labelledby="takeaway-titulo"><div class="wrap">
  <div class="k-takeaway-text">
   <img src="/assets/take_away.svg" alt="" width="88" height="88">
-  <div><h2 id="takeaway-titulo">Take Away ao quilo</h2><p>{{ $takeawayLine }}</p></div>
+  <div><h2 id="takeaway-titulo">{{ $ordering?'Take away':'Take away ao quilo' }}</h2><p>{{ $takeawayLine }}@if($ordering) Os menus encomendam-se online; ao quilo, por telefone.@endif</p></div>
  </div>
  <div class="actions">
   <a class="btn outline" href="/takeaway">Ver preços</a>
-  @if($tel)<a class="btn red" href="tel:{{ $tel }}">Encomendar</a>@endif
+  @if($ordering)<a class="btn red" href="{{ route('order.create') }}">Encomendar online</a>@elseif($tel)<a class="btn red" href="tel:{{ $tel }}">Ligar para encomendar</a>@endif
  </div>
 </div></section>
 @endif

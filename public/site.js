@@ -50,76 +50,47 @@
   /* 3. Página da carta: pesquisa + índice que acompanha a leitura */
   const search = $('[data-carta-search]');
   if (search) {
-    const input = $('input', search), empty = $('[data-search-empty]', search);
+    const input = $('input', search), status = $('[data-search-status]', search);
     const sections = $$('.carta .carta-section');
     const links = new Map($$('.carta-index a').map(a => [a.hash.slice(1), a]));
-    sections.forEach(s => $$('.carta-item', s).forEach(li => { li.dataset.text = fold(li.textContent); }));
+    // Os pratos do dia também entram na pesquisa.
+    const groups = [...$$('[data-daily]'), ...sections].map(el => ({ el, items: $$('.carta-item, .public-dish', el).map(li => [li, fold(li.textContent)]) }));
     input.addEventListener('input', () => {
       const q = fold(input.value); let found = 0;
-      sections.forEach(s => {
+      groups.forEach(({ el, items }) => {
         let n = 0;
-        $$('.carta-item', s).forEach(li => { const hit = !q || li.dataset.text.includes(q); li.hidden = !hit; n += hit; });
-        s.hidden = n === 0; found += n;
-        const a = links.get(s.id); if (a) a.hidden = n === 0;
+        items.forEach(([li, text]) => { const hit = text.includes(q); li.hidden = !hit; n += hit; });
+        el.hidden = q !== '' && n === 0; found += n;
+        const a = links.get(el.id); if (a) a.hidden = el.hidden;
       });
-      empty.hidden = found > 0;
-      $('span', empty).textContent = input.value.trim();
+      const what = `“${input.value.trim()}”`;
+      status.textContent = !q ? '' : found === 0 ? `Nada encontrado para ${what}.` : `${found} ${found === 1 ? 'resultado' : 'resultados'} para ${what}.`;
+      // Leva a pesquisa ao topo, para os resultados ficarem à vista no telemóvel.
+      if (q) search.scrollIntoView({ block: 'start', behavior: 'instant' });
     });
-    search.hidden = false;
+    input.addEventListener('keydown', e => { if (e.key === 'Enter') input.blur(); }); // fecha o teclado do telemóvel
 
     const index = $('.carta-index .wrap');
     if (index && 'IntersectionObserver' in window) {
+      const inView = new Set();
       const io = new IntersectionObserver(entries => {
-        entries.forEach(e => {
-          if (!e.isIntersecting) return;
-          links.forEach(a => a.removeAttribute('aria-current'));
-          const a = links.get(e.target.id); if (!a) return;
-          a.setAttribute('aria-current', 'location');
-          index.scrollTo({ left: a.offsetLeft - index.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' });
-        });
+        entries.forEach(e => { e.isIntersecting ? inView.add(e.target.id) : inView.delete(e.target.id); });
+        // Em duas colunas há duas secções à mesma altura: vale a escolhida no índice, senão a primeira.
+        const id = inView.has(location.hash.slice(1)) ? location.hash.slice(1) : sections.find(s => inView.has(s.id))?.id;
+        const a = links.get(id); if (!a) return;
+        links.forEach(l => l.removeAttribute('aria-current'));
+        a.setAttribute('aria-current', 'location');
+        index.scrollTo({ left: a.offsetLeft - index.clientWidth / 2 + a.offsetWidth / 2, behavior: 'smooth' });
       }, { rootMargin: '-35% 0px -60% 0px' });
       sections.forEach(s => io.observe(s));
     }
   }
 
-  /* 4. Take away: simulador de encomenda (estimativa; o preço final é o da balança) */
-  const bar = $('[data-encomenda]');
-  if (bar) {
-    const order = new Map();
-    $('[data-order-hint]')?.removeAttribute('hidden');
-    const total = $('[data-order-total]', bar), count = $('[data-order-count]', bar), copy = $('[data-order-copy]', bar);
-    const qtyLabel = (q, unit) => unit === 'kg' ? q.toLocaleString('pt-PT') + ' kg' : String(q);
-    const render = () => {
-      let cents = 0, n = 0;
-      order.forEach(o => { if (o.q > 0) { cents += Math.round(o.price * o.q); n++; } });
-      total.textContent = euro(cents);
-      count.textContent = n === 1 ? '1 artigo' : `${n} artigos`;
-      bar.hidden = n === 0; document.body.classList.toggle('has-order-bar', n > 0);
-    };
-    $$('[data-takeaway] .carta-item[data-price]').forEach((li, i) => {
-      const o = { name: li.dataset.name, price: +li.dataset.price, unit: li.dataset.unit || '', q: 0 };
-      const step = o.unit === 'kg' ? 0.5 : 1;
-      order.set(i, o);
-      const box = document.createElement('div');
-      box.className = 'qty';
-      box.innerHTML = `<button type="button" data-d="-1"></button><output aria-live="polite">0</output><button type="button" data-d="1"></button>`;
-      const [minus, out, plus] = box.children;
-      minus.textContent = '−'; plus.textContent = '+';
-      minus.setAttribute('aria-label', `Menos ${o.name}`); plus.setAttribute('aria-label', `Mais ${o.name}`);
-      const set = q => {
-        o.q = Math.max(0, Math.round(q * 2) / 2);
-        out.textContent = qtyLabel(o.q, o.unit); minus.disabled = o.q === 0; li.classList.toggle('is-picked', o.q > 0); render();
-      };
-      box.addEventListener('click', e => { const d = e.target.closest('button')?.dataset.d; if (d) set(o.q + step * d); });
-      li.append(box); set(0);
-    });
-    copy.addEventListener('click', async () => {
-      const lines = [...order.values()].filter(o => o.q > 0).map(o => `- ${qtyLabel(o.q, o.unit)} ${o.name}`);
-      const msg = `Olá! Queria encomendar para levar:\n${lines.join('\n')}`;
-      try { await navigator.clipboard.writeText(msg); copy.textContent = 'Copiado!'; }
-      catch { copy.textContent = 'Não foi possível copiar'; }
-      setTimeout(() => { copy.textContent = 'Copiar pedido'; }, 2000);
-    });
+  /* 4. Telemóvel: o menu «Mais» fecha com Escape ou ao tocar fora */
+  const more = $('.pwa-more');
+  if (more) {
+    addEventListener('keydown', e => { if (e.key === 'Escape' && more.open) { more.open = false; $('summary', more).focus(); } });
+    addEventListener('click', e => { if (!more.contains(e.target)) more.open = false; });
   }
 })();
 

@@ -42,7 +42,7 @@
 @empty<p class="muted">Ainda não existem recompensas.</p>@endforelse
 @if($isAdmin)
 <p class="muted">Criar uma recompensa não ativa automaticamente uma regra comercial.</p>
-<form method="post" action="{{ route('operation.loyalty.reward') }}" class="form-grid">@csrf<label>Nome<input name="name" required maxlength="120"></label><label>Custo em visitas<input name="cost_units" type="number" min="1" max="1000" required></label><label><input type="checkbox" name="active" value="1"> Ativar</label><div><button class="btn secondary">Criar recompensa</button></div></form>
+<form method="post" action="{{ route('operation.loyalty.reward') }}" class="form-grid">@csrf<label>Nome<input name="name" required maxlength="120"></label><label>Custo em visitas<input name="cost_units" type="number" min="1" max="1000" required></label><label class="check"><input type="checkbox" name="active" value="1"> Ativar</label><div><button class="btn secondary">Criar recompensa</button></div></form>
 @endif
 </section>
 @endsection

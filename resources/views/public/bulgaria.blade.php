@@ -1,5 +1,6 @@
 @extends('public.layout')
 @section('title','Bulgária à Mesa · O Cantinho da Mariana')
+@section('description','Bulgária à Mesa: de onde vêm alguns sabores d’O Cantinho da Mariana, em Condeixa-a-Nova.')
 @section('content')
 @php $focal=fn($m)=>'object-position:'.(($m->focal_x??.5)*100).'% '.(($m->focal_y??.5)*100).'%'; @endphp
 <section class="section tight"><div class="wrap">

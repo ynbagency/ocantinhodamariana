@@ -16,7 +16,7 @@ class CantinhoMenuSeeder extends Seeder
 {
     private const INCLUI_GRELHADOS = 'Os menus incluem: 3 acompanhamentos à escolha, pão, azeitonas, sopa, bebida (água, refrigerante, copo de vinho* ou fino) e café. *O vinho Vivere não está incluído no menu.';
     private const INCLUI_RAPIDOS = 'Todos os menus rápidos incluem: sopa, bebida (água, refrigerante, copo de vinho ou fino) e café.';
-    private const INCLUI_MENUS_TAKEAWAY = 'Preços exclusivos para take-away. Os menus take-away incluem 3 acompanhamentos à escolha. Não incluem sopa, pão, azeitonas, bebida ou café.';
+    private const INCLUI_MENUS_TAKEAWAY = 'Preços exclusivos para take away. Os menus take away incluem 3 acompanhamentos à escolha. Não incluem sopa, pão, azeitonas, bebida ou café.';
 
     public function run(): void
     {
@@ -63,7 +63,7 @@ class CantinhoMenuSeeder extends Seeder
             ['sobremesas', 'Sobremesas', 'sobremesas', 'other', null, [
                 ['Mousse de chocolate', 2.50], ['Natas do céu', 2.50], ['Salada de frutas', 1.95], ['Gelatina', 1.95],
             ]],
-            ['takeaway', 'Take Away', 'take_away', 'dish', null, [
+            ['takeaway', 'Take away', 'take_away', 'dish', null, [
                 ['Frango churrasco', 14.90, 'kg'], ['Grelhada mista', 16.50, 'kg'], ['Entrecosto', 18.50, 'kg'],
                 ['Secretos de porco preto', 19.50, 'kg'], ['Plumas de porco preto', 19.50, 'kg'],
                 ['Espetadas', 15.50, 'kg'], ['Costeletas de porco', 15.50, 'kg'], ['Febras', 15.50, 'kg'],
@@ -72,7 +72,7 @@ class CantinhoMenuSeeder extends Seeder
                 ['Arroz de feijão', 6.50, 'kg'], ['Feijão preto', 7.00, 'kg'], ['Migas', 7.50, 'kg'],
                 ['Sopa pequena', 2.00], ['Sopa grande', 4.00],
             ]],
-            ['menus-takeaway', 'Menus Take Away', 'take_away', 'dish', self::INCLUI_MENUS_TAKEAWAY, [
+            ['menus-takeaway', 'Menus take away', 'take_away', 'dish', self::INCLUI_MENUS_TAKEAWAY, [
                 ['Frango no churrasco', 9.00], ['Grelhada mista', 11.00], ['Picanha', 13.00],
                 ['Secretos de porco', 13.00], ['Entrecosto', 11.00], ['Costeleta com ovo', 10.00],
                 ['Entremeada', 9.00], ['Alheira com ovo', 9.00], ['Hambúrguer com ovo', 9.00],

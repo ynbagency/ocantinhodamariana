@@ -5,6 +5,7 @@ use App\Domain\Ordering\OrderSettings;
 use App\Http\Controllers\Auth\LoginController;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
@@ -17,6 +18,8 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        Paginator::defaultView('operation.partials.pagination');
+
         RateLimiter::for('orders', fn (Request $r) => [Limit::perMinute(5)->by('orders:'.$r->ip()), Limit::perHour(20)->by('orders-hour:'.$r->ip())]);
 
         // Six digits are only safe if guesses are scarce: limited per account, whatever the IP.

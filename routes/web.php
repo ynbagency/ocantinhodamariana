@@ -38,6 +38,9 @@ Route::get('/contactos', [PublicSiteController::class, 'contacts'])->name('publi
 Route::get('/fidelizacao', [PublicSiteController::class, 'loyalty'])->name('public.loyalty');
 Route::get('/privacidade', [PublicSiteController::class, 'privacy'])->name('public.privacy');
 
+Route::get('/sitemap.xml', [PublicSiteController::class, 'sitemap'])->name('sitemap');
+Route::get('/robots.txt', [PublicSiteController::class, 'robots'])->name('robots');
+
 // Take-away orders (404 until an admin enables them)
 Route::get('/encomendar', [OrderController::class, 'create'])->name('order.create');
 Route::post('/encomendar', [OrderController::class, 'store'])->middleware('throttle:orders')->name('order.store');
@@ -65,6 +68,9 @@ Route::middleware(['auth', 'auth.session', 'operator'])->prefix('operacao')->nam
     Route::get('/preview/{channel}', [OperationController::class, 'preview'])->name('preview');
     // Raw TV page (same renderer as the Raspberry Pi bundle), shown scaled inside the preview iframe.
     Route::get('/preview-tv/ecra', [OperationController::class, 'previewTvScreen'])->name('preview.tv-screen');
+
+    // Home page with the current draft, shown inside the site preview iframe.
+    Route::get('/preview-site/ecra', [OperationController::class, 'previewSiteScreen'])->name('preview.site-screen');
 
     // Own account: password and two-factor login
     Route::get('/conta', [AccountController::class, 'show'])->name('account');
